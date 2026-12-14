@@ -6,21 +6,21 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ORGANIZ2A" />
-  <title>ORGANIZ2A // CARNET & EDT</title>
+  <title>ORGANIZ2A // UNDERGROUND TAPE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Permanent+Marker&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Permanent+Marker&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #141210;
-      --paper: #F1EBE0;
-      --paper-alt: #E5DEC9;
-      --ink: #141210;
-      --red: #D92B2B;
-      --green: #1C9E52;
-      --orange: #F26419;
-      --muted: #5E584F;
-      --tape: rgba(235, 224, 185, 0.72);
+      --bg: #0D0C0B;
+      --card-dark: #171513;
+      --paper: #EAE2D0;
+      --paper-worn: #DCD2BC;
+      --ink: #0D0C0B;
+      --red: #E02424;
+      --green: #1DB954;
+      --orange: #FF6B1A;
+      --muted: #5A544B;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,13 +30,12 @@
       color: var(--paper);
       font-family: 'Space Grotesk', sans-serif;
       min-height: 100vh;
-      padding: env(safe-area-inset-top, 16px) 14px calc(84px + env(safe-area-inset-bottom, 16px)) 14px;
-      /* Grain papier & texture atelier */
+      padding: env(safe-area-inset-top, 16px) 14px calc(88px + env(safe-area-inset-bottom, 16px)) 14px;
+      /* Tramage photocopie / vinyle underground */
       background-image:
-        radial-gradient(rgba(241, 235, 224, 0.055) 1px, transparent 0),
-        radial-gradient(rgba(217, 43, 43, 0.04) 1px, transparent 0);
-      background-size: 20px 20px, 37px 37px;
-      background-position: 0 0, 11px 13px;
+        radial-gradient(rgba(234, 226, 208, 0.08) 1px, transparent 0),
+        linear-gradient(to bottom, rgba(255,255,255,0.015) 50%, rgba(0,0,0,0.2) 50%);
+      background-size: 14px 14px, 100% 4px;
     }
 
     .container {
@@ -44,98 +43,154 @@
       margin: 0 auto;
     }
 
-    /* EN-TÊTE FAÇON POCHOIR / MARQUEUR */
-    header {
-      border: 2.5px solid var(--paper);
-      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-      background: #1A1715;
-      padding: 16px 18px;
+    /* COVER HEADER STYLE POCHETTE VINYLE / MIXTAPE 90s */
+    .cover-header {
+      background: var(--card-dark);
+      border: 3px solid var(--paper);
+      padding: 16px;
       margin-bottom: 22px;
       position: relative;
-      box-shadow: 5px 6px 0 var(--red);
+      box-shadow: 7px 7px 0 var(--red);
     }
 
-    .header-top {
+    .cover-top-strip {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      border-bottom: 2px solid var(--paper);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .catalog-num {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--orange);
+      text-transform: uppercase;
+    }
+
+    /* LOGO PARENTAL ADVISORY DETOURNÉ */
+    .pa-sticker {
+      border: 2px solid var(--paper);
+      background: #000;
+      color: var(--paper);
+      font-family: 'Anton', sans-serif;
+      text-align: center;
+      line-height: 0.95;
+      padding: 3px 7px;
+      letter-spacing: 0.04em;
+      transform: rotate(-1.5deg);
+    }
+
+    .pa-sticker .pa-top {
+      font-size: 0.68rem;
+      display: block;
+      border-bottom: 1px solid var(--paper);
+      padding-bottom: 1px;
+    }
+
+    .pa-sticker .pa-mid {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.52rem;
+      font-weight: 700;
+      display: block;
+      padding: 1px 0;
+      color: var(--green);
+    }
+
+    .pa-sticker .pa-bot {
+      font-size: 0.65rem;
+      display: block;
+      border-top: 1px solid var(--paper);
+      padding-top: 1px;
+    }
+
+    .cover-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
     .brand {
-      font-family: 'Permanent Marker', cursive;
-      font-size: clamp(1.85rem, 6vw, 2.6rem);
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2.4rem, 8vw, 3.6rem);
       letter-spacing: 0.02em;
-      line-height: 1;
+      line-height: 0.92;
+      text-transform: uppercase;
       color: var(--paper);
-      transform: rotate(-1.2deg);
-      display: inline-block;
+      text-shadow: 3px 3px 0 var(--red);
     }
 
-    .brand .accent-2 { color: var(--red); }
-    .brand .accent-a { color: var(--orange); }
+    .brand .num-2 { color: var(--orange); text-shadow: 3px 3px 0 #000; }
+    .brand .let-a { color: var(--green); text-shadow: 3px 3px 0 #000; }
 
-    .subtitle-hand {
-      font-family: 'Courier Prime', monospace;
-      font-size: 0.74rem;
-      color: var(--green);
-      margin-top: 4px;
-      letter-spacing: 0.04em;
+    .hand-tag {
+      font-family: 'Permanent Marker', cursive;
+      font-size: 0.92rem;
+      color: var(--paper);
+      background: var(--red);
+      padding: 2px 10px;
+      display: inline-block;
+      transform: rotate(-2deg);
+      margin-top: 6px;
     }
 
     .sync-badge {
       font-family: 'Courier Prime', monospace;
       font-weight: 700;
       font-size: 0.72rem;
-      padding: 4px 10px;
-      border: 1.5px dashed var(--green);
-      border-radius: 12px 4px 14px 5px;
+      padding: 5px 9px;
+      border: 2px solid var(--green);
+      background: rgba(29, 185, 84, 0.12);
       color: var(--green);
       text-transform: uppercase;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transform: rotate(0.8deg);
     }
 
     .sync-badge.offline {
       border-color: var(--orange);
+      background: rgba(255, 107, 26, 0.12);
       color: var(--orange);
     }
 
     .dot {
       width: 8px;
       height: 8px;
-      border-radius: 50%;
       background: currentColor;
       display: inline-block;
     }
 
     .toolbar {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1.5px dashed rgba(234, 226, 208, 0.35);
       flex-wrap: wrap;
     }
 
     button {
       font-family: 'Courier Prime', monospace;
       font-weight: 700;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
-      padding: 8px 13px;
+      padding: 8px 12px;
       border: 2px solid var(--paper);
-      border-radius: 14px 4px 12px 5px / 5px 12px 4px 14px;
-      background: transparent;
+      background: var(--bg);
       color: var(--paper);
       cursor: pointer;
-      transition: transform 0.12s ease;
+      transition: transform 0.1s ease;
     }
 
-    button:active {
-      transform: scale(0.97) rotate(-1deg);
-    }
+    button:active { transform: translate(2px, 2px); }
 
     button.btn-green {
       background: var(--green);
@@ -151,44 +206,43 @@
       box-shadow: 3px 3px 0 var(--paper);
     }
 
-    /* FEUILLE SCOTCHÉE : PROCHAIN COURS */
-    .hero-card {
+    /* CARTE PROCHAIN COURS FAÇON ÉTIQUETTE CASSETTE AUDIO / BOOTLEG */
+    .tape-card {
       background: var(--paper);
       color: var(--ink);
-      border: 2.5px solid var(--ink);
-      border-radius: 18px 6px 22px 8px / 7px 20px 6px 18px;
-      padding: 18px 16px 16px 16px;
-      margin-bottom: 26px;
-      box-shadow: 6px 7px 0 var(--orange);
+      border: 3px solid var(--ink);
+      margin-bottom: 22px;
+      box-shadow: 7px 7px 0 var(--orange);
       position: relative;
-      transform: rotate(-0.4deg);
     }
 
-    /* Ruban adhésif fait main */
-    .hero-card::before {
-      content: "";
-      position: absolute;
-      top: -11px;
-      left: 50%;
-      transform: translateX(-50%) rotate(-2deg);
-      width: 96px;
-      height: 22px;
-      background: var(--tape);
-      border-left: 1px dashed rgba(20, 18, 16, 0.25);
-      border-right: 1px dashed rgba(20, 18, 16, 0.25);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.25);
-    }
-
-    .hero-tag {
-      display: inline-block;
-      font-family: 'Permanent Marker', cursive;
+    .tape-strip {
       background: var(--ink);
-      color: var(--green);
-      font-size: 0.78rem;
-      padding: 2px 10px;
-      margin-bottom: 8px;
-      border-radius: 6px 2px 8px 3px;
-      letter-spacing: 0.04em;
+      color: var(--paper);
+      padding: 6px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .tape-strip .side-a {
+      background: var(--red);
+      color: var(--paper);
+      padding: 1px 6px;
+    }
+
+    .tape-body {
+      padding: 14px 16px;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 23px,
+        rgba(13, 12, 11, 0.12) 24px
+      );
     }
 
     .hero-main {
@@ -200,15 +254,11 @@
     }
 
     .hero-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: clamp(1.3rem, 4.5vw, 1.75rem);
-      line-height: 1.1;
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(1.5rem, 5vw, 2.1rem);
+      line-height: 1.02;
       text-transform: uppercase;
-      text-decoration: underline;
-      text-decoration-color: var(--red);
-      text-decoration-thickness: 3px;
-      text-underline-offset: 4px;
+      letter-spacing: 0.02em;
     }
 
     .hero-meta {
@@ -221,30 +271,72 @@
     .room-pill {
       background: var(--red);
       color: var(--paper);
-      padding: 2px 9px;
-      border-radius: 8px 3px 9px 3px;
+      padding: 2px 8px;
       display: inline-block;
       margin-left: 4px;
-      transform: rotate(-1.5deg);
+      font-weight: 700;
     }
 
     .countdown-box {
       background: var(--ink);
-      color: var(--orange);
-      font-family: 'Permanent Marker', cursive;
-      font-size: 1.15rem;
-      padding: 7px 14px;
-      border-radius: 12px 4px 10px 5px;
+      color: var(--green);
+      font-family: 'Anton', sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.05em;
+      padding: 6px 14px;
+      border: 2px solid var(--ink);
       white-space: nowrap;
-      transform: rotate(1.5deg);
     }
 
-    /* TITRE DE SECTION */
+    /* FILTRES FAÇON BOUTONS PLATINE / MIXER */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      margin: 18px 0 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      font-family: 'Anton', sans-serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.05em;
+      padding: 7px 14px;
+      border: 2px solid var(--paper);
+      background: var(--card-dark);
+      color: var(--paper);
+      opacity: 0.72;
+    }
+
+    .filter-btn.active {
+      opacity: 1;
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--ink);
+      box-shadow: 4px 4px 0 var(--green);
+    }
+
+    .filter-btn.active[data-filter="personal"] {
+      box-shadow: 4px 4px 0 var(--orange);
+    }
+
+    .filter-btn.active[data-filter="course"] {
+      box-shadow: 4px 4px 0 var(--red);
+    }
+
+    .filter-count {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+
+    /* SECTION TRACKLIST */
     .section-title {
-      font-family: 'Permanent Marker', cursive;
-      font-size: 1.2rem;
-      letter-spacing: 0.03em;
-      margin: 22px 0 14px 0;
+      font-family: 'Anton', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 16px 0 14px 0;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -254,46 +346,36 @@
     .section-title::after {
       content: "";
       flex: 1;
-      border-bottom: 2px dashed rgba(241, 235, 224, 0.35);
+      height: 2px;
+      background: repeating-linear-gradient(to right, var(--paper) 0, var(--paper) 6px, transparent 6px, transparent 10px);
+      opacity: 0.45;
     }
 
-    /* FICHES JOURS FAÇON CARNET COLLÉ */
+    /* FICHES JOURS FAÇON TRACKLIST DE POCHETTE */
     .day-card {
       background: var(--paper);
       color: var(--ink);
-      border: 2px solid var(--ink);
-      border-radius: 14px 5px 16px 6px / 6px 15px 5px 14px;
-      margin-bottom: 20px;
-      box-shadow: 5px 5px 0 var(--green);
-      position: relative;
-    }
-
-    .day-card:nth-child(even) {
-      transform: rotate(0.3deg);
-    }
-
-    .day-card:nth-child(odd) {
-      transform: rotate(-0.3deg);
+      border: 2.5px solid var(--ink);
+      margin-bottom: 18px;
+      box-shadow: 6px 6px 0 var(--green);
     }
 
     .day-card.today {
-      box-shadow: 6px 6px 0 var(--red);
-      border: 2.5px solid var(--red);
-      transform: rotate(0deg);
+      box-shadow: 7px 7px 0 var(--red);
+      border: 3px solid var(--red);
     }
 
     .day-header {
       background: var(--ink);
       color: var(--paper);
-      padding: 9px 14px;
-      border-radius: 11px 3px 0 0;
+      padding: 8px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-family: 'Courier Prime', monospace;
       font-weight: 700;
       text-transform: uppercase;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
     }
 
     .day-card.today .day-header {
@@ -302,41 +384,41 @@
     }
 
     .day-header-title {
-      font-family: 'Permanent Marker', cursive;
-      font-size: 0.98rem;
-      letter-spacing: 0.03em;
+      font-family: 'Anton', sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
     }
 
-    .event-list {
-      padding: 8px 12px;
-    }
+    .event-list { padding: 6px 12px; }
 
     .event-item {
       display: grid;
-      grid-template-columns: 88px 1fr auto;
+      grid-template-columns: 86px 1fr auto;
       gap: 10px;
       align-items: center;
       padding: 10px 6px;
-      border-bottom: 1.5px dashed rgba(20, 18, 16, 0.28);
+      border-bottom: 1.5px solid rgba(13, 12, 11, 0.22);
     }
 
-    .event-item:last-child {
-      border-bottom: none;
-    }
+    .event-item:last-child { border-bottom: none; }
 
-    /* COURS ANNULÉ / PROF ABSENT AU FEUTRE ROUGE */
+    /* COURS ANNULÉ / PROF ABSENT STYLE CENSURE / BOOTLEG */
     .event-item.canceled {
-      background: rgba(217, 43, 43, 0.09);
-      border: 1.5px dashed var(--red);
-      border-radius: 10px 4px 12px 4px;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(224, 36, 36, 0.08),
+        rgba(224, 36, 36, 0.08) 8px,
+        rgba(13, 12, 11, 0.04) 8px,
+        rgba(13, 12, 11, 0.04) 16px
+      );
+      border: 2px solid var(--red);
       margin: 5px 0;
       padding: 10px 8px;
-      opacity: 0.88;
     }
 
     .event-item.canceled .event-subject {
       text-decoration: line-through;
-      text-decoration-thickness: 2.5px;
+      text-decoration-thickness: 3px;
       color: var(--red);
     }
 
@@ -349,13 +431,12 @@
       display: inline-block;
       background: var(--red);
       color: var(--paper);
-      font-family: 'Permanent Marker', cursive;
-      font-size: 0.72rem;
+      font-family: 'Anton', sans-serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
       padding: 2px 8px;
-      border-radius: 6px 2px 7px 2px;
       margin-top: 4px;
-      letter-spacing: 0.04em;
-      transform: rotate(-1deg);
+      text-transform: uppercase;
     }
 
     .event-time {
@@ -386,7 +467,6 @@
       background: var(--ink);
       color: var(--paper);
       padding: 4px 8px;
-      border-radius: 8px 3px 9px 4px;
       white-space: nowrap;
       display: inline-block;
     }
@@ -409,7 +489,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(20, 18, 16, 0.88);
+      background: rgba(13, 12, 11, 0.9);
       display: none;
       align-items: center;
       justify-content: center;
@@ -422,23 +502,22 @@
     .modal {
       background: var(--paper);
       color: var(--ink);
-      border: 2.5px solid var(--ink);
-      border-radius: 18px 6px 20px 8px;
-      box-shadow: 7px 7px 0 var(--red);
+      border: 3px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--red);
       width: 100%;
       max-width: 440px;
       padding: 18px;
     }
 
     .modal h2 {
-      font-family: 'Permanent Marker', cursive;
-      font-size: 1.35rem;
+      font-family: 'Anton', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       margin-bottom: 14px;
     }
 
-    .form-group {
-      margin-bottom: 12px;
-    }
+    .form-group { margin-bottom: 12px; }
 
     .form-group label {
       display: block;
@@ -453,7 +532,6 @@
       width: 100%;
       padding: 9px 10px;
       border: 2px solid var(--ink);
-      border-radius: 10px 3px 9px 4px;
       background: #fff;
       font-family: 'Courier Prime', monospace;
       font-size: 0.88rem;
@@ -472,54 +550,83 @@
       font-size: 0.88rem;
       padding: 18px;
       border: 2px dashed var(--paper);
-      border-radius: 14px 4px 12px 5px;
       text-align: center;
-      opacity: 0.85;
+      opacity: 0.9;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <div class="header-top">
+    <!-- COVER STYLE POCHETTE RAP UNDERGROUND 90s -->
+    <header class="cover-header">
+      <div class="cover-top-strip">
+        <div class="catalog-num">CAT. N° 2A-94 // PARIS UNDERGROUND</div>
+        <div class="pa-sticker">
+          <span class="pa-top">PARENTAL ADVISORY</span>
+          <span class="pa-mid">EXPLICIT SCHEDULE</span>
+          <span class="pa-bot">RAW &amp; UNCUT EDT</span>
+        </div>
+      </div>
+
+      <div class="cover-title-row">
         <div>
-          <div class="brand">ORGANIZ<span class="accent-2">2</span><span class="accent-a">A</span></div>
-          <div class="subtitle-hand">// CARNET DE ROUTE & EDT LIVE</div>
+          <div class="brand">ORGANIZ<span class="num-2">2</span><span class="let-a">A</span></div>
+          <div class="hand-tag">BOOTLEG EDITION // FAIT MAISON</div>
         </div>
         <div id="syncStatus" class="sync-badge offline"><span class="dot"></span> CHARGEMENT...</div>
       </div>
+
       <div class="toolbar">
-        <button class="btn-green" onclick="openAddModal()">+ Noter un RDV</button>
+        <button class="btn-green" onclick="openAddModal()">+ Ajouter RDV</button>
         <button class="btn-orange" onclick="openIcsModal()">Notifs iPhone (.ics)</button>
         <button onclick="loadData(true)">Sync EDT</button>
       </div>
     </header>
 
-    <div id="heroBanner" class="hero-card">
-      <div class="hero-tag">PROCHAIN CRÉNEAU MAINTENU</div>
-      <div class="hero-main">
-        <div>
-          <div id="heroTitle" class="hero-title">Lecture du carnet...</div>
-          <div id="heroMeta" class="hero-meta"></div>
+    <!-- CASSETTE AUDIO : PROCHAIN CRÉNEAU -->
+    <div id="heroBanner" class="tape-card">
+      <div class="tape-strip">
+        <span><span class="side-a">FACE A</span> <span id="heroTag">PROCHAIN CRÉNEAU MAINTENU</span></span>
+        <span>90 MIN // CR02</span>
+      </div>
+      <div class="tape-body">
+        <div class="hero-main">
+          <div>
+            <div id="heroTitle" class="hero-title">Lecture de la bande...</div>
+            <div id="heroMeta" class="hero-meta"></div>
+          </div>
+          <div id="heroCountdown" class="countdown-box">--:--</div>
         </div>
-        <div id="heroCountdown" class="countdown-box">--:--</div>
       </div>
     </div>
 
-    <div class="section-title">01. JOURS AVEC COURS OU RDV</div>
+    <!-- SÉLECTEUR DE PISTES (FILTRES) -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">
+        TOUT VOIR <span id="countAll" class="filter-count">(0)</span>
+      </button>
+      <button class="filter-btn" data-filter="course" onclick="setFilter('course')">
+        COURS ONLY <span id="countCourse" class="filter-count">(0)</span>
+      </button>
+      <button class="filter-btn" data-filter="personal" onclick="setFilter('personal')">
+        RDV PERSO <span id="countPersonal" class="filter-count">(0)</span>
+      </button>
+    </div>
+
+    <div id="sectionTitle" class="section-title">TRACKLIST // JOURS ACTIFS</div>
     <div id="agendaContainer"></div>
   </div>
 
   <!-- MODAL AJOUT RDV -->
   <div id="addModal" class="modal-backdrop">
     <div class="modal">
-      <h2>Noter un Rendez-vous</h2>
+      <h2>Nouveau Rendez-vous</h2>
       <div class="form-group">
-        <label>Quoi ?</label>
-        <input type="text" id="rdvTitle" placeholder="Ex: Studio, Dentiste, Révision..." />
+        <label>Titre / Quoi ?</label>
+        <input type="text" id="rdvTitle" placeholder="Ex: Studio, Dentiste, Session..." />
       </div>
       <div class="form-group">
-        <label>Quand ?</label>
+        <label>Date</label>
         <input type="date" id="rdvDate" />
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
@@ -533,12 +640,12 @@
         </div>
       </div>
       <div class="form-group">
-        <label>Où ?</label>
+        <label>Spot / Lieu</label>
         <input type="text" id="rdvRoom" placeholder="Ex: Paris 14e, Maison..." />
       </div>
       <div class="modal-actions">
         <button onclick="closeAddModal()" style="color:var(--ink); border-color:var(--ink);">Annuler</button>
-        <button class="btn-green" onclick="saveRdv()">Coller dans l'agenda</button>
+        <button class="btn-green" onclick="saveRdv()">Graver sur la bande</button>
       </div>
     </div>
   </div>
@@ -548,10 +655,10 @@
     <div class="modal">
       <h2>Alertes iPhone 15 (.ics)</h2>
       <p style="font-size:0.86rem; margin-bottom:12px; line-height:1.45;">
-        Exporte tes <strong>cours maintenus</strong> (les profs absents sont ignorés) et tes RDV vers <strong>Calendrier Apple</strong> pour avoir les notifs sur l'écran verrouillé.
+        Exporte uniquement tes <strong>cours maintenus</strong> (les profs absents sont coupés au montage) et tes RDV vers <strong>Calendrier Apple</strong>.
       </p>
       <div class="form-group">
-        <label>Rappel avant chaque cours</label>
+        <label>Rappel avant chaque créneau</label>
         <select id="alarmMinutes">
           <option value="10">10 minutes avant</option>
           <option value="15" selected>15 minutes avant</option>
@@ -602,6 +709,7 @@
     };
 
     let allEvents = [];
+    let activeFilter = 'all';
 
     function toDateStr(d) {
       const y = d.getFullYear();
@@ -647,6 +755,34 @@
       return list;
     }
 
+    function setFilter(mode) {
+      activeFilter = mode;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === mode);
+      });
+
+      const titleMap = {
+        all: 'TRACKLIST // JOURS ACTIFS',
+        course: 'TRACKLIST // COURS ONLY',
+        personal: 'TRACKLIST // RDV PERSO'
+      };
+      document.getElementById('sectionTitle').textContent = titleMap[mode];
+
+      renderAgenda();
+      updateHero();
+    }
+
+    function updateFilterCounts() {
+      const todayStr = toDateStr(new Date());
+      const future = allEvents.filter(ev => ev.date >= todayStr);
+      const coursesCount = future.filter(ev => ev.type === 'course').length;
+      const personalCount = future.filter(ev => ev.type === 'personal').length;
+
+      document.getElementById('countAll').textContent = `(${future.length})`;
+      document.getElementById('countCourse').textContent = `(${coursesCount})`;
+      document.getElementById('countPersonal').textContent = `(${personalCount})`;
+    }
+
     async function loadData(forceRefresh = false) {
       const statusEl = document.getElementById('syncStatus');
       let courses = [];
@@ -671,14 +807,14 @@
             };
           });
           statusEl.className = 'sync-badge';
-          statusEl.innerHTML = `<span class="dot"></span> PRONOTE OK (${data.updated_at || 'LIVE'})`;
+          statusEl.innerHTML = `<span class="dot"></span> PRONOTE LIVE (${data.updated_at || 'OK'})`;
         } else {
           throw new Error('Vide');
         }
       } catch (err) {
         courses = buildFallbackEvents();
         statusEl.className = 'sync-badge offline';
-        statusEl.innerHTML = `<span class="dot"></span> GRILLE BTS (SECOURS)`;
+        statusEl.innerHTML = `<span class="dot"></span> GRILLE BTS (BACKUP)`;
       }
 
       const personal = getPersonalRdvs().map(r => ({ ...r, type: 'personal', canceled: false }));
@@ -687,6 +823,7 @@
         return a.start.localeCompare(b.start);
       });
 
+      updateFilterCounts();
       renderAgenda();
       updateHero();
     }
@@ -701,21 +838,36 @@
       const container = document.getElementById('agendaContainer');
       const todayStr = toDateStr(new Date());
 
-      const futureEvents = allEvents.filter(ev => ev.date >= todayStr);
+      const filteredEvents = allEvents.filter(ev => {
+        if (ev.date < todayStr) return false;
+        if (activeFilter === 'course') return ev.type === 'course';
+        if (activeFilter === 'personal') return ev.type === 'personal';
+        return true;
+      });
+
       const grouped = {};
-      futureEvents.forEach(ev => {
+      filteredEvents.forEach(ev => {
         if (!grouped[ev.date]) grouped[ev.date] = [];
         grouped[ev.date].push(ev);
       });
 
       const dates = Object.keys(grouped).sort();
       if (dates.length === 0) {
-        container.innerHTML = `<div class="empty-msg">AUCUN COURS OU RDV À VENIR.</div>`;
+        if (activeFilter === 'personal') {
+          container.innerHTML = `
+            <div class="empty-msg">
+              AUCUN RDV PERSONNEL GRAVÉ POUR L'INSTANT.<br/><br/>
+              <button class="btn-green" onclick="openAddModal()">+ Ajouter mon premier RDV</button>
+            </div>`;
+        } else {
+          container.innerHTML = `<div class="empty-msg">RIEN SUR CETTE PISTE.</div>`;
+        }
         return;
       }
 
       container.innerHTML = dates.map((dateStr, idx) => {
         const isToday = dateStr === todayStr;
+        const trackNum = String(idx + 1).padStart(2, '0');
         const itemsHtml = grouped[dateStr].map(ev => {
           const canceledClass = ev.canceled ? 'canceled' : '';
           const personalClass = ev.type === 'personal' ? 'personal' : '';
@@ -731,7 +883,7 @@
               <div class="event-time">${ev.start}<br/><span style="opacity:0.65">${ev.end}</span></div>
               <div>
                 <div class="event-subject">${ev.subject}</div>
-                <div class="event-sub">${ev.teacher || (ev.type === 'personal' ? 'RDV Perso' : '')}</div>
+                <div class="event-sub">${ev.teacher || (ev.type === 'personal' ? '★ RDV PERSO' : '')}</div>
                 ${absentTag}
               </div>
               <div style="text-align:right;">
@@ -745,8 +897,8 @@
         return `
           <div class="day-card ${isToday ? 'today' : ''}">
             <div class="day-header">
-              <span class="day-header-title">#${idx + 1} ${formatFrenchDate(dateStr)}</span>
-              <span>${isToday ? '★ AUJOURD\'HUI' : `${grouped[dateStr].length} CRÉNEAU(X)`}</span>
+              <span class="day-header-title">TRACK ${trackNum} // ${formatFrenchDate(dateStr)}</span>
+              <span>${isToday ? '★ LIVE TODAY' : `${grouped[dateStr].length} CUT(S)`}</span>
             </div>
             <div class="event-list">${itemsHtml}</div>
           </div>
@@ -759,8 +911,22 @@
       const todayStr = toDateStr(now);
       const nowMins = now.getHours() * 60 + now.getMinutes();
 
+      const tagEl = document.getElementById('heroTag');
+      const titleEl = document.getElementById('heroTitle');
+      const metaEl = document.getElementById('heroMeta');
+      const cdEl = document.getElementById('heroCountdown');
+
+      const tagLabels = {
+        all: 'PROCHAIN CRÉNEAU MAINTENU',
+        course: 'PROCHAIN COURS MAINTENU',
+        personal: 'PROCHAIN RDV PERSONNEL'
+      };
+      tagEl.textContent = tagLabels[activeFilter];
+
       const nextEv = allEvents.find(ev => {
         if (ev.canceled) return false;
+        if (activeFilter === 'course' && ev.type !== 'course') return false;
+        if (activeFilter === 'personal' && ev.type !== 'personal') return false;
         if (ev.date > todayStr) return true;
         if (ev.date === todayStr) {
           const [eh, em] = ev.end.split(':').map(Number);
@@ -769,14 +935,10 @@
         return false;
       });
 
-      const titleEl = document.getElementById('heroTitle');
-      const metaEl = document.getElementById('heroMeta');
-      const cdEl = document.getElementById('heroCountdown');
-
       if (!nextEv) {
-        titleEl.textContent = "Rien de prévu, t'es libre";
-        metaEl.textContent = "Aucun cours maintenu sur la période.";
-        cdEl.textContent = "LIBRE";
+        titleEl.textContent = activeFilter === 'personal' ? "Aucun RDV perso prévu" : "Rien de prévu, t'es libre";
+        metaEl.textContent = activeFilter === 'personal' ? "Clique sur « + Ajouter RDV » pour en noter un." : "Aucun cours maintenu sur la période.";
+        cdEl.textContent = "FREE";
         return;
       }
 
@@ -790,7 +952,7 @@
       const diffMs = startDt - now;
 
       if (diffMs <= 0) {
-        cdEl.textContent = "EN COURS";
+        cdEl.textContent = "ON AIR";
       } else {
         const totalMin = Math.floor(diffMs / 60000);
         const h = Math.floor(totalMin / 60);
