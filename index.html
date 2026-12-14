@@ -6,12 +6,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ORGANIZ2A" />
-  <title>ORGANIZ2A // HEAVY ROTATION</title>
-  <!-- Manifest Web App intégré pour les notifications natives iOS sur écran d'accueil -->
+  <title>ORGANIZ2A</title>
   <link rel="manifest" href='data:application/manifest+json,{"name":"ORGANIZ2A","short_name":"ORGANIZ2A","start_url":".","display":"standalone","background_color":"#060608","theme_color":"#060608"}' />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Permanent+Marker&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #060608;
@@ -31,7 +30,7 @@
       color: var(--paper);
       font-family: 'Space Grotesk', sans-serif;
       min-height: 100vh;
-      padding: env(safe-area-inset-top, 16px) 14px calc(84px + env(safe-area-inset-bottom, 16px)) 14px;
+      padding: env(safe-area-inset-top, 14px) 14px calc(84px + env(safe-area-inset-bottom, 16px)) 14px;
       position: relative;
       overflow-x: hidden;
     }
@@ -63,167 +62,79 @@
       z-index: 2;
     }
 
-    /* HEADER POCHETTE VINYLE 12" */
-    .cover-header {
-      background: var(--surface);
-      border: 3px solid var(--paper);
-      padding: 16px 16px 14px 16px;
-      margin-bottom: 22px;
-      box-shadow: 8px 8px 0 var(--flame);
-      position: relative;
+    /* HEADER ÉPURÉ : LOGO UNDERGROUND + BOUTONS UNIQUEMENT */
+    .minimal-header {
+      margin-bottom: 18px;
     }
 
-    .crop-mark {
-      position: absolute;
-      width: 10px;
-      height: 10px;
-      border-color: var(--lime);
-      border-style: solid;
-      pointer-events: none;
-    }
-    .crop-tl { top: 4px; left: 4px; border-width: 2px 0 0 2px; }
-    .crop-tr { top: 4px; right: 4px; border-width: 2px 2px 0 0; }
-    .crop-bl { bottom: 4px; left: 4px; border-width: 0 0 2px 2px; }
-    .crop-br { bottom: 4px; right: 4px; border-width: 0 2px 2px 0; }
-
-    .cover-meta-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 2px solid var(--paper);
-      padding-bottom: 8px;
-      margin-bottom: 14px;
-      gap: 8px;
-    }
-
-    .serial-code {
-      font-family: 'Courier Prime', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--lime);
-    }
-
-    .pa-box {
-      border: 2px solid var(--paper);
-      background: var(--ink);
-      color: var(--paper);
-      font-family: 'Anton', sans-serif;
-      text-align: center;
-      line-height: 0.95;
-      padding: 3px 7px;
-      transform: rotate(-1.5deg);
-    }
-
-    .pa-box .t1 { font-size: 0.66rem; display: block; border-bottom: 1px solid var(--paper); padding-bottom: 1px; }
-    .pa-box .t2 { font-family: 'Courier Prime', monospace; font-size: 0.52rem; font-weight: 700; display: block; color: var(--flame); padding: 1px 0; }
-    .pa-box .t3 { font-size: 0.64rem; display: block; border-top: 1px solid var(--paper); padding-top: 1px; }
-
-    .title-block {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      font-family: 'Anton', sans-serif;
-      font-size: clamp(2.8rem, 9.5vw, 4rem);
-      letter-spacing: 0.02em;
-      line-height: 0.88;
-      text-transform: uppercase;
-      color: var(--paper);
-      text-shadow: 4px 4px 0 var(--purple);
-    }
-
-    .brand .c2 { color: var(--flame); text-shadow: 4px 4px 0 var(--ink); }
-    .brand .ca { color: var(--lime); text-shadow: 4px 4px 0 var(--ink); }
-
-    .hype-sticker {
-      background: var(--lime);
-      color: var(--ink);
-      border: 2.5px solid var(--ink);
-      outline: 2px solid var(--paper);
-      border-radius: 50%;
-      width: 64px;
-      height: 64px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-family: 'Anton', sans-serif;
-      font-size: 0.68rem;
-      line-height: 1.02;
-      letter-spacing: 0.04em;
-      transform: rotate(10deg);
-      flex-shrink: 0;
-    }
-
-    .hype-sticker span {
-      font-family: 'Courier Prime', monospace;
-      font-size: 0.5rem;
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .status-row {
+    .logo-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-top: 12px;
-      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .logo-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      user-select: none;
+    }
+
+    .logo-word {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2.2rem, 7.5vw, 2.9rem);
+      letter-spacing: 0.02em;
+      line-height: 0.95;
+      color: var(--paper);
+      text-shadow: 3px 3px 0 var(--purple);
+    }
+
+    .logo-2a {
+      font-family: 'Permanent Marker', cursive;
+      font-size: clamp(1.55rem, 5.5vw, 2rem);
+      line-height: 1;
+      background: var(--flame);
+      color: var(--ink);
+      padding: 2px 8px 3px 7px;
+      border: 2px solid var(--paper);
+      box-shadow: 3px 3px 0 var(--lime);
+      transform: rotate(-4deg);
+      display: inline-block;
+      margin-left: 2px;
     }
 
     .sync-pill {
       font-family: 'Courier Prime', monospace;
       font-weight: 700;
-      font-size: 0.72rem;
-      padding: 4px 10px;
-      border: 2px solid var(--lime);
-      background: rgba(184, 255, 0, 0.12);
+      font-size: 0.68rem;
+      padding: 4px 8px;
+      border: 1.5px solid var(--lime);
+      background: rgba(184, 255, 0, 0.1);
       color: var(--lime);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      white-space: nowrap;
     }
 
     .sync-pill.offline {
       border-color: var(--flame);
-      background: rgba(255, 77, 0, 0.14);
+      background: rgba(255, 77, 0, 0.12);
       color: var(--flame);
     }
 
     .pulse-sq {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       background: currentColor;
       display: inline-block;
-    }
-
-    .barcode {
-      height: 20px;
-      width: 96px;
-      background: repeating-linear-gradient(
-        to right,
-        var(--paper) 0px, var(--paper) 2px,
-        transparent 2px, transparent 4px,
-        var(--paper) 4px, var(--paper) 5px,
-        transparent 5px, transparent 8px,
-        var(--paper) 8px, var(--paper) 11px,
-        transparent 11px, transparent 13px
-      );
-      opacity: 0.8;
     }
 
     .action-bar {
       display: flex;
       gap: 8px;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1.5px dashed rgba(239, 236, 230, 0.3);
       flex-wrap: wrap;
     }
 
@@ -702,33 +613,13 @@
 </head>
 <body>
   <div class="container">
-    <!-- COVER STYLE POCHETTE VINYLE RAP UNDERGROUND -->
-    <header class="cover-header">
-      <span class="crop-mark crop-tl"></span>
-      <span class="crop-mark crop-tr"></span>
-      <span class="crop-mark crop-bl"></span>
-      <span class="crop-mark crop-br"></span>
-
-      <div class="cover-meta-bar">
-        <div class="serial-code">PRESSING N° 2A // HEAVY ROTATION</div>
-        <div class="pa-box">
-          <span class="t1">PARENTAL ADVISORY</span>
-          <span class="t2">EXPLICIT SCHEDULE</span>
-          <span class="t3">UNCUT &amp; LIVE</span>
+    <!-- LOGO COMPACT UNDERGROUND + BOUTONS -->
+    <header class="minimal-header">
+      <div class="logo-row">
+        <div class="logo-mark" aria-label="ORGANIZ2A">
+          <span class="logo-word">ORGANIZ</span><span class="logo-2a">2A</span>
         </div>
-      </div>
-
-      <div class="title-block">
-        <div class="brand">ORGANIZ<span class="c2">2</span><span class="ca">A</span></div>
-        <div class="hype-sticker">
-          33 RPM
-          <span>RAW<br/>EDITION</span>
-        </div>
-      </div>
-
-      <div class="status-row">
-        <div id="syncStatus" class="sync-pill offline"><span class="pulse-sq"></span> LECTURE...</div>
-        <div class="barcode" title="CAT-2A-94"></div>
+        <div id="syncStatus" class="sync-pill offline"><span class="pulse-sq"></span> SYNC...</div>
       </div>
 
       <div class="action-bar">
@@ -960,7 +851,7 @@
       if (!('Notification' in window) || Notification.permission !== 'granted') return;
 
       const now = Date.now();
-      const leadMs = 15 * 60 * 1000; // 15 minutes avant
+      const leadMs = 15 * 60 * 1000;
 
       allEvents.forEach(ev => {
         if (ev.canceled) return;
@@ -970,7 +861,6 @@
         const triggerMs = startMs - leadMs;
         const delay = triggerMs - now;
 
-        // Programmer dans les 24 prochaines heures
         if (delay > 0 && delay < 24 * 60 * 60 * 1000) {
           const timerId = setTimeout(() => {
             new Notification(`Dans 15 min : ${ev.subject}`, {
@@ -1113,14 +1003,14 @@
             };
           });
           statusEl.className = 'sync-pill';
-          statusEl.innerHTML = `<span class="pulse-sq"></span> PRONOTE LIVE (${data.updated_at || 'OK'})`;
+          statusEl.innerHTML = `<span class="pulse-sq"></span> LIVE (${data.updated_at || 'OK'})`;
         } else {
           throw new Error('Vide');
         }
       } catch (err) {
         courses = buildFallbackEvents();
         statusEl.className = 'sync-pill offline';
-        statusEl.innerHTML = `<span class="pulse-sq"></span> GRILLE BTS (BACKUP)`;
+        statusEl.innerHTML = `<span class="pulse-sq"></span> BACKUP`;
       }
 
       const personal = getPersonalRdvs().map(r => ({ ...r, type: 'personal', canceled: false }));
