@@ -1,6 +1,15 @@
 {
-  "updated_at": "14/12 14:23",
+  "updated_at": "14/12 14:32",
   "period_name": "Semestre 1",
+  "official_overall": 16.25,
+  "official_averages": {
+    "CULT.ECO JUR. MANAG.": 13.15,
+    "ANGLAIS LV1": 15.54,
+    "CULTURE GENE.ET EXPR": 15.17,
+    "B1": 20.0,
+    "PARC. CERTIF. COMPL.": 15.0,
+    "MATHEMATIQUES": 18.0
+  },
   "courses": [
     {
       "date": "2026-12-14",
