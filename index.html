@@ -62,10 +62,7 @@
       z-index: 2;
     }
 
-    /* HEADER COMPACT */
-    .minimal-header {
-      margin-bottom: 16px;
-    }
+    .minimal-header { margin-bottom: 16px; }
 
     .logo-row {
       display: flex;
@@ -133,7 +130,7 @@
       display: inline-block;
     }
 
-    /* BARRE DE NAVIGATION FIXE EN BAS (POUCE iPHONE 15) */
+    /* BARRE DE NAVIGATION FIXE EN BAS (5 ONGLETS) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -142,17 +139,17 @@
       z-index: 40;
       background: #0B0B0F;
       border-top: 3px solid var(--paper);
-      padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)) 10px;
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px)) 6px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
     }
 
     .nav-tab {
       font-family: 'Anton', sans-serif;
-      font-size: 0.92rem;
-      letter-spacing: 0.05em;
-      padding: 8px 4px;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      padding: 8px 2px;
       border: 2px solid rgba(239, 236, 230, 0.45);
       background: var(--surface);
       color: var(--paper);
@@ -171,7 +168,7 @@
     .nav-tab-top {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
     }
 
     .nav-tab.active[data-page="courses"] {
@@ -202,13 +199,20 @@
       box-shadow: 0 -2px 0 var(--lime);
     }
 
+    .nav-tab.active[data-page="bus"] {
+      background: var(--lime);
+      color: var(--ink);
+      border-color: var(--ink);
+      box-shadow: 0 -2px 0 var(--purple);
+    }
+
     .nav-badge {
       font-family: 'Courier Prime', monospace;
-      font-size: 0.68rem;
+      font-size: 0.62rem;
       font-weight: 700;
       background: var(--ink);
       color: var(--paper);
-      padding: 0 4px;
+      padding: 0 3px;
     }
 
     .utility-bar {
@@ -261,7 +265,6 @@
       display: none;
     }
 
-    /* GESTION DES PAGES */
     .page-view { display: none; }
     .page-view.active { display: block; }
 
@@ -971,9 +974,7 @@
 
     .grade-item:last-child { border-bottom: none; }
 
-    .grade-item.simulated {
-      background: rgba(140, 43, 255, 0.12);
-    }
+    .grade-item.simulated { background: rgba(140, 43, 255, 0.12); }
 
     .grade-title {
       font-weight: 700;
@@ -1002,6 +1003,107 @@
       font-family: 'Courier Prime', monospace;
       font-size: 0.72rem;
       opacity: 0.8;
+    }
+
+    /* ================= PAGE 5 : BUS 62 ALÉSIA - DIDOT ================= */
+    .bus-header-card {
+      background: var(--paper);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      box-shadow: 7px 7px 0 var(--lime);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .bus-line-badge {
+      background: #D52B1E;
+      color: #fff;
+      font-family: 'Anton', sans-serif;
+      font-size: 1.8rem;
+      padding: 4px 14px;
+      border: 2.5px solid var(--ink);
+      line-height: 1;
+      display: inline-block;
+    }
+
+    .bus-dir-card {
+      background: var(--paper);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--purple);
+      margin-bottom: 18px;
+    }
+
+    .bus-dir-header {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 9px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bus-dir-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--lime);
+    }
+
+    .bus-passage-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      border-bottom: 1.5px solid rgba(6, 6, 8, 0.18);
+    }
+
+    .bus-passage-row:last-child { border-bottom: none; }
+
+    .bus-min-pill {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      background: var(--ink);
+      color: var(--lime);
+      padding: 4px 12px;
+      min-width: 82px;
+      text-align: center;
+    }
+
+    .bus-min-pill.imminent {
+      background: var(--flame);
+      color: var(--ink);
+    }
+
+    .bus-token-box {
+      background: var(--surface);
+      border: 2px dashed rgba(239, 236, 230, 0.45);
+      padding: 12px 14px;
+      margin-top: 16px;
+    }
+
+    .bus-token-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .bus-token-row input {
+      flex: 1;
+      padding: 8px 10px;
+      border: 2px solid var(--paper);
+      background: var(--bg);
+      color: var(--paper);
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.78rem;
     }
 
     /* MODALE AJOUT RDV */
@@ -1076,7 +1178,6 @@
 </head>
 <body>
   <div class="container">
-    <!-- HEADER COMPACT -->
     <header class="minimal-header">
       <div class="logo-row">
         <div class="logo-mark" onclick="switchPage('courses')" aria-label="ORGANIZ2A">
@@ -1085,7 +1186,6 @@
         <div id="syncStatus" class="sync-pill offline"><span class="pulse-sq"></span> SYNC...</div>
       </div>
 
-      <!-- BARRE SYNCHRO & NOTIFS iOS -->
       <div class="utility-bar">
         <button class="btn-lime" onclick="loadData(true)">Sync Pronote</button>
         <button id="notifBtn" class="btn-purple" onclick="enableNotifications()">Activer Notifs</button>
@@ -1094,7 +1194,7 @@
       <div id="notifFeedback" class="notif-feedback"></div>
     </header>
 
-    <!-- ==================== PAGE 1 : COURS (PAR DÉFAUT) ==================== -->
+    <!-- ==================== PAGE 1 : COURS ==================== -->
     <section id="page-courses" class="page-view active">
       <div id="heroBanner" class="cassette-card">
         <div class="cassette-top">
@@ -1183,7 +1283,6 @@
         <div id="globalAvgValue" class="avg-score-box">-- / 20</div>
       </div>
 
-      <!-- SIMULATEUR DE NOTE -->
       <div class="sim-box">
         <div class="sim-title">⚡ SIMULATEUR DE PROCHAIN DS</div>
         <div class="sim-grid">
@@ -1215,9 +1314,44 @@
 
       <div id="gradesBySubjectContainer"></div>
     </section>
+
+    <!-- ==================== PAGE 5 : TRANSPORTS BUS 62 ==================== -->
+    <section id="page-bus" class="page-view">
+      <div class="section-title">TRANSPORTS // TEMPS RÉEL</div>
+
+      <div class="bus-header-card">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span class="bus-line-badge">62</span>
+          <div>
+            <div style="font-family:'Anton',sans-serif; font-size:1.3rem; text-transform:uppercase; line-height:1.1;">
+              ARRÊT ALÉSIA - DIDOT
+            </div>
+            <div id="busLastUpdate" style="font-family:'Courier Prime',monospace; font-size:0.74rem; color:var(--muted); font-weight:700; margin-top:2px;">
+              RATP • PARIS 14E
+            </div>
+          </div>
+        </div>
+        <button class="btn-flame" onclick="fetchBus62(true)">Actualiser</button>
+      </div>
+
+      <div id="busResultsContainer"></div>
+
+      <div class="bus-token-box">
+        <div style="font-family:'Courier Prime',monospace; font-size:0.74rem; font-weight:700; color:var(--lime);">
+          🔑 CLÉ API ÎLE-DE-FRANCE MOBILITÉS (PRIM)
+        </div>
+        <div class="bus-token-row">
+          <input type="password" id="primApiKeyInput" placeholder="Colle ton jeton PRIM ici..." />
+          <button class="btn-lime" onclick="savePrimKey()">Enregistrer</button>
+        </div>
+        <div style="font-family:'Courier Prime',monospace; font-size:0.68rem; opacity:0.75; margin-top:6px;">
+          Sauvegardé uniquement en local sur ton iPhone (jamais publié sur GitHub).
+        </div>
+      </div>
+    </section>
   </div>
 
-  <!-- NAVIGATION FIXE EN BAS DE L'ÉCRAN -->
+  <!-- NAVIGATION FIXE EN BAS (5 ONGLETS) -->
   <nav class="bottom-nav">
     <button class="nav-tab active" data-page="courses" onclick="switchPage('courses')">
       <span class="nav-tab-top">COURS</span>
@@ -1230,6 +1364,9 @@
     </button>
     <button class="nav-tab" data-page="grades" onclick="switchPage('grades')">
       <span class="nav-tab-top">NOTES <span id="navGradesBadge" class="nav-badge">--</span></span>
+    </button>
+    <button class="nav-tab" data-page="bus" onclick="switchPage('bus')">
+      <span class="nav-tab-top">BUS 62</span>
     </button>
   </nav>
 
@@ -1268,7 +1405,8 @@
       </div>
     </div>
   </div>
-<script>
+
+  <script>
     const FALLBACK_WEEK = {
       1: [
         { start: "09:05", end: "10:05", subject: "AT. PROFESSIONNALIS.", room: "F001-DEV1", teacher: "SIMON M." },
@@ -1373,14 +1511,15 @@
         renderHomeworks();
       } else if (pageName === 'grades') {
         renderGradesPage();
+      } else if (pageName === 'bus') {
+        initBusPage();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function getPersonalRdvs() {
-      try {
-        return JSON.parse(localStorage.getItem('organiz2a_rdvs') || '[]');
-      } catch { return []; }
+      try { return JSON.parse(localStorage.getItem('organiz2a_rdvs') || '[]'); }
+      catch { return []; }
     }
 
     function savePersonalRdvs(list) {
@@ -1389,9 +1528,8 @@
     }
 
     function getDoneHomeworkMap() {
-      try {
-        return JSON.parse(localStorage.getItem('organiz2a_hw_done') || '{}');
-      } catch { return {}; }
+      try { return JSON.parse(localStorage.getItem('organiz2a_hw_done') || '{}'); }
+      catch { return {}; }
     }
 
     function saveDoneHomeworkMap(map) {
@@ -1409,7 +1547,7 @@
       document.getElementById('navHwBadge').textContent = todoCount;
 
       const displayAvg = officialOverallAvg !== null ? officialOverallAvg : computeAverages(allGrades, []).globalAvg;
-      document.getElementById('navGradesBadge').textContent = displayAvg !== null ? displayAvg.toFixed(2).replace('.', ',') : '--';
+      document.getElementById('navGradesBadge').textContent = displayAvg !== null ? displayAvg.toFixed(1).replace('.', ',') : '--';
     }
 
     function showNotifFeedback(msg, isError = false) {
@@ -1979,7 +2117,6 @@
       }).join('');
     }
 
-    /* ================= RENDU PAGE 4 : NOTES & SIMULATEUR ================= */
     function populateSimulatorSubjects() {
       const select = document.getElementById('simSubject');
       const subjectsSet = new Set();
@@ -2086,7 +2223,6 @@
       const baseOfficial = officialOverallAvg !== null ? officialOverallAvg : realStats.globalAvg;
       let displayedGlobal = baseOfficial;
 
-      // Si des notes sont simulées, on applique le delta exact sur la moyenne officielle Pronote
       if (simulatedGrades.length > 0 && baseOfficial !== null && realStats.globalAvg !== null && simStats.globalAvg !== null) {
         displayedGlobal = baseOfficial + (simStats.globalAvg - realStats.globalAvg);
       } else if (simulatedGrades.length > 0 && simStats.globalAvg !== null) {
@@ -2172,11 +2308,189 @@
       }).join('');
     }
 
+    /* ================= PAGE 5 : BUS 62 ALÉSIA - DIDOT ================= */
+    function getPrimApiKey() {
+      return localStorage.getItem('organiz2a_prim_key') || '';
+    }
+
+    function savePrimKey() {
+      const val = document.getElementById('primApiKeyInput').value.trim();
+      if (!val) return;
+      localStorage.setItem('organiz2a_prim_key', val);
+      fetchBus62(true);
+    }
+
+    function initBusPage() {
+      const input = document.getElementById('primApiKeyInput');
+      if (input && !input.value) {
+        input.value = getPrimApiKey();
+      }
+      fetchBus62(false);
+    }
+
+    async function discoverAlesiaDidotStopRefs() {
+      const cached = localStorage.getItem('organiz2a_alesia_refs');
+      if (cached) {
+        try {
+          const parsed = JSON.parse(cached);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        } catch {}
+      }
+
+      // Recherche automatique des codes STIF StopPoint / StopArea pour "Alésia - Didot" dans le référentiel IDFM OpenData
+      const url = 'https://data.iledefrance-mobilites.fr/api/explore/v2.1/catalog/datasets/arrets-lignes/records?where=stop_name%20like%20%22Al%C3%A9sia%20-%20Didot%22%20AND%20shortname%3D%2262%22&limit=10';
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Référentiel IDFM indisponible');
+      const data = await res.json();
+      const records = data.results || [];
+      const refs = [];
+      const seen = new Set();
+
+      records.forEach(r => {
+        const rawId = r.stop_id || r.zde_id || '';
+        const match = String(rawId).match(/(\d{4,})/);
+        if (match) {
+          const numId = match[1];
+          const stifRef = String(rawId).includes('StopArea')
+            ? `STIF:StopArea:SP:${numId}:`
+            : `STIF:StopPoint:Q:${numId}:`;
+          if (!seen.has(stifRef)) {
+            seen.add(stifRef);
+            refs.push(stifRef);
+          }
+        }
+      });
+
+      if (refs.length > 0) {
+        localStorage.setItem('organiz2a_alesia_refs', JSON.stringify(refs));
+      }
+      return refs;
+    }
+
+    async function fetchBus62(forceRefresh = false) {
+      const container = document.getElementById('busResultsContainer');
+      const updateEl = document.getElementById('busLastUpdate');
+      const apiKey = getPrimApiKey();
+
+      if (!apiKey) {
+        container.innerHTML = `
+          <div class="empty-msg">
+            🔑 COLLE TON JETON PRIM EN BAS DE CETTE PAGE ET CLIQUE SUR <strong>ENREGISTRER</strong> POUR AFFICHER LES PASSAGES DU BUS 62 À ALÉSIA - DIDOT.
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = `<div class="empty-msg">📡 RECHERCHE DES BUS 62 EN APPROCHE À ALÉSIA - DIDOT...</div>`;
+
+      try {
+        const stopRefs = await discoverAlesiaDidotStopRefs();
+        if (stopRefs.length === 0) {
+          throw new Error("Impossible d'identifier l'arrêt Alésia - Didot dans le référentiel IDFM.");
+        }
+
+        const allVisits = [];
+        for (const ref of stopRefs) {
+          const apiUrl = `https://prim.iledefrance-mobilites.fr/marketplace/stop-monitoring?MonitoringRef=${encodeURIComponent(ref)}`;
+          const resp = await fetch(apiUrl, {
+            headers: {
+              'apikey': apiKey,
+              'Accept': 'application/json'
+            }
+          });
+          if (!resp.ok) {
+            if (resp.status === 401 || resp.status === 403) {
+              throw new Error("Clé API PRIM refusée (vérifie que tu as bien souscrit à 'Prochains passages - requête unitaire').");
+            }
+            continue;
+          }
+          const json = await resp.json();
+          const deliveries = json?.Siri?.ServiceDelivery?.StopMonitoringDelivery || [];
+          deliveries.forEach(del => {
+            (del.MonitoredStopVisit || []).forEach(visit => {
+              const mvj = visit.MonitoredVehicleJourney || {};
+              const lineRef = mvj.LineRef?.value || '';
+              // Filtre uniquement la ligne 62 (code IDFM C01098 ou 62)
+              if (lineRef.includes('C01098') || lineRef.includes(':62:')) {
+                const dest = (mvj.DestinationName && mvj.DestinationName[0]?.value) || 'Direction inconnue';
+                const call = mvj.MonitoredCall || {};
+                const expectedIso = call.ExpectedDepartureTime || call.ExpectedArrivalTime || call.AimedDepartureTime;
+                if (expectedIso) {
+                  const expMs = new Date(expectedIso).getTime();
+                  const diffMin = Math.max(0, Math.round((expMs - Date.now()) / 60000));
+                  const timeStr = new Date(expectedIso).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+                  allVisits.push({
+                    destination: dest,
+                    minutes: diffMin,
+                    timeStr,
+                    status: call.DepartureStatus || call.ArrivalStatus || ''
+                  });
+                }
+              }
+            });
+          });
+        }
+
+        const nowTime = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        updateEl.textContent = `RATP • MIS À JOUR À ${nowTime}`;
+
+        if (allVisits.length === 0) {
+          container.innerHTML = `
+            <div class="empty-msg">
+              AUCUN PASSAGE TEMPS RÉEL DISPONIBLE POUR LE BUS 62 À CET INSTANT (FIN DE SERVICE OU PERTURBATION).
+            </div>`;
+          return;
+        }
+
+        // Regroupement par direction (Porte de France vs Porte de Saint-Cloud)
+        const byDir = {};
+        allVisits.sort((a, b) => a.minutes - b.minutes).forEach(v => {
+          const key = v.destination.toUpperCase();
+          if (!byDir[key]) byDir[key] = [];
+          // Évite les doublons exacts
+          if (!byDir[key].some(existing => existing.timeStr === v.timeStr)) {
+            byDir[key].push(v);
+          }
+        });
+
+        container.innerHTML = Object.keys(byDir).map(dirName => {
+          const rows = byDir[dirName].slice(0, 4).map((bus, idx) => {
+            const labelMin = bus.minutes === 0 ? 'À L\'ARRÊT' : `${bus.minutes} MIN`;
+            const isSoon = bus.minutes <= 4;
+            return `
+              <div class="bus-passage-row">
+                <div>
+                  <div style="font-weight:700; font-size:0.96rem;">BUS #${idx + 1} • PASSAGE À ${bus.timeStr}</div>
+                  <div style="font-family:'Courier Prime',monospace; font-size:0.74rem; color:var(--muted);">
+                    ${bus.status === 'delayed' ? '⚠ Retard signalé' : 'Temps réel RATP'}
+                  </div>
+                </div>
+                <div class="bus-min-pill ${isSoon ? 'imminent' : ''}">${labelMin}</div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div class="bus-dir-card">
+              <div class="bus-dir-header">
+                <span class="bus-dir-title">DIRECTION → ${dirName}</span>
+                <span style="font-family:'Courier Prime',monospace; font-size:0.74rem;">LIGNE 62</span>
+              </div>
+              <div>${rows}</div>
+            </div>
+          `;
+        }).join('');
+
+      } catch (err) {
+        container.innerHTML = `
+          <div class="empty-msg" style="border-color:var(--flame); color:var(--flame);">
+            ⚠ ${err.message}
+          </div>`;
+      }
+    }
+
     updateNotifButtonUI();
     loadData();
     setInterval(updateHero, 30000);
   </script>
-</body>
-</html>
 </body>
 </html>
