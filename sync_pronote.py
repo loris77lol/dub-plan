@@ -2,18 +2,18 @@ import os
 import json
 from datetime import datetime, timedelta
 import pronotepy
-from pronotepy.ent import monlycee_net
+from pronotepy.ent import ile_de_france
 
 PRONOTE_URL = os.environ["PRONOTE_URL"]
 ENT_USER = os.environ["PRONOTE_USER"]
 ENT_PASS = os.environ["PRONOTE_PASS"]
 
-# Connexion via l'ENT MonLycée.net (Île-de-France)
+# Connexion via l'ENT MonLycée.net / Île-de-France
 client = pronotepy.Client(
     PRONOTE_URL,
     username=ENT_USER,
     password=ENT_PASS,
-    ent=monlycee_net
+    ent=ile_de_france
 )
 
 if not client.logged_in:
