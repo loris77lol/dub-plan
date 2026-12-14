@@ -45,6 +45,11 @@ lessons = client.lessons(today, end_date)
 
 courses_data = []
 for lesson in lessons:
+    status_text = (lesson.status or "").strip()
+    is_canceled = bool(lesson.canceled) or any(
+        mot in status_text.lower()
+        for mot in ["absent", "annul", "libér", "supprim", "non assuré"]
+    )
     courses_data.append({
         "date": lesson.start.strftime("%Y-%m-%d"),
         "start": lesson.start.strftime("%H:%M"),
@@ -52,8 +57,8 @@ for lesson in lessons:
         "subject": lesson.subject.name if lesson.subject else "Cours",
         "room": lesson.classroom or "Salle non précisée",
         "teacher": lesson.teacher_name or "",
-        "canceled": bool(lesson.canceled),
-        "status": lesson.status or ""
+        "canceled": is_canceled,
+        "status": status_text
     })
 
 output = {
