@@ -82,40 +82,83 @@ for idx, hw in enumerate(homeworks):
 
 homework_data.sort(key=lambda x: x["date"])
 
-# 3. Récupération des notes de la période en cours
+# 3. Récupération de toutes les notes (toutes périodes + fallback moyennes Pronote)
 grades_data = []
-period_name = ""
-try:
-    period = client.current_period
-    period_name = getattr(period, "name", "Période en cours")
-    for g in getattr(period, "grades", []):
-        raw_val = str(getattr(g, "grade", "")).replace(",", ".").strip()
-        raw_out_of = str(getattr(g, "out_of", "20")).replace(",", ".").strip()
-        raw_coeff = str(getattr(g, "coefficient", "1")).replace(",", ".").strip()
-        try:
-            num_val = float(raw_val)
-            num_out_of = float(raw_out_of) if float(raw_out_of) > 0 else 20.0
-            num_coeff = float(raw_coeff) if float(raw_coeff) > 0 else 1.0
-            is_numeric = True
-        except ValueError:
-            num_val = None
-            num_out_of = 20.0
-            num_coeff = 1.0
-            is_numeric = False
+period_name = "Toutes périodes"
 
-        g_date = g.date.strftime("%Y-%m-%d") if getattr(g, "date", None) else ""
-        grades_data.append({
-            "date": g_date,
-            "subject": g.subject.name if getattr(g, "subject", None) else "Matière",
-            "title": (getattr(g, "comment", "") or "Évaluation").strip(),
-            "display_grade": str(getattr(g, "grade", "")),
-            "out_of": num_out_of,
-            "value": num_val,
-            "coefficient": num_coeff,
-            "is_numeric": is_numeric,
-            "is_bonus": bool(getattr(g, "is_bonus", False)),
-            "is_optionnal": bool(getattr(g, "is_optionnal", False))
-        })
+try:
+    periods = getattr(client, "periods", []) or []
+    periods_with_grades = [p for p in periods if getattr(p, "grades", [])]
+    target_periods = (
+        periods_with_grades
+        if periods_with_grades
+        else ([client.current_period] if getattr(client, "current_period", None) else [])
+    )
+
+    if target_periods:
+        period_name = target_periods[-1].name
+
+    seen_grades = set()
+    for period in target_periods:
+        for g in getattr(period, "grades", []):
+            raw_val = str(getattr(g, "grade", "")).replace(",", ".").strip()
+            raw_out_of = str(getattr(g, "out_of", "20")).replace(",", ".").strip()
+            raw_coeff = str(getattr(g, "coefficient", "1")).replace(",", ".").strip()
+            try:
+                num_val = float(raw_val)
+                num_out_of = float(raw_out_of) if float(raw_out_of) > 0 else 20.0
+                num_coeff = float(raw_coeff) if float(raw_coeff) > 0 else 1.0
+                is_numeric = True
+            except ValueError:
+                num_val = None
+                num_out_of = 20.0
+                num_coeff = 1.0
+                is_numeric = False
+
+            g_date = g.date.strftime("%Y-%m-%d") if getattr(g, "date", None) else ""
+            subj = g.subject.name if getattr(g, "subject", None) else "Matière"
+            title = (getattr(g, "comment", "") or "Évaluation").strip()
+            uid = f"{g_date}_{subj}_{title}_{raw_val}"
+            if uid in seen_grades:
+                continue
+            seen_grades.add(uid)
+
+            grades_data.append({
+                "date": g_date,
+                "subject": subj,
+                "title": title,
+                "display_grade": str(getattr(g, "grade", "")),
+                "out_of": num_out_of,
+                "value": num_val,
+                "coefficient": num_coeff,
+                "is_numeric": is_numeric,
+                "is_bonus": bool(getattr(g, "is_bonus", False)),
+                "is_optionnal": bool(getattr(g, "is_optionnal", False))
+            })
+
+    # Fallback : si aucune note détaillée n'est remontée, on prend les moyennes par matière
+    if not grades_data and target_periods:
+        for avg_item in getattr(target_periods[-1], "averages", []):
+            raw_student = str(getattr(avg_item, "student", "")).replace(",", ".").strip()
+            raw_out = str(getattr(avg_item, "out_of", "20")).replace(",", ".").strip()
+            try:
+                num_val = float(raw_student)
+                num_out = float(raw_out) if float(raw_out) > 0 else 20.0
+                subj = avg_item.subject.name if getattr(avg_item, "subject", None) else "Matière"
+                grades_data.append({
+                    "date": today.strftime("%Y-%m-%d"),
+                    "subject": subj,
+                    "title": "Moyenne Pronote",
+                    "display_grade": str(getattr(avg_item, "student", "")),
+                    "out_of": num_out,
+                    "value": num_val,
+                    "coefficient": 1.0,
+                    "is_numeric": True,
+                    "is_bonus": False,
+                    "is_optionnal": False
+                })
+            except ValueError:
+                pass
 except Exception as e:
     print(f"Avertissement notes Pronote : {e}")
 
