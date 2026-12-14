@@ -1,5 +1,6 @@
 {
-  "updated_at": "14/12 13:36",
+  "updated_at": "14/12 14:18",
+  "period_name": "Semestre 1",
   "courses": [
     {
       "date": "2026-12-14",
@@ -256,6 +257,236 @@
       "subject": "B1",
       "description": "Finir les activités PT précédentes\nFaire les activités 12, 13 et 14",
       "done_pronote": false
+    }
+  ],
+  "grades": [
+    {
+      "date": "2026-12-02",
+      "subject": "PARC. CERTIF. COMPL.",
+      "title": "QCM EBIOS RM",
+      "display_grade": "Absent",
+      "out_of": 20.0,
+      "value": null,
+      "coefficient": 1.0,
+      "is_numeric": false,
+      "is_bonus": false,
+      "is_optionnal": false
+    },
+    {
+      "date": "2026-11-26",
+      "subject": "B1",
+      "title": "Evaluation IP 2",
+      "display_grade": "20",
+      "out_of": 20.0,
+      "value": 20.0,
+      "coefficient": 1.0,
+      "is_numeric": true,
+      "is_bonus": false,
+      "is_optionnal": false
+    },
+    {
+      "date": "2026-11-23",
+      "subject": "CULTURE GENE.ET EXPR",
+      "title": "Prise de notes podcast",
+      "display_grade": "4",
+      "out_of": 5.0,
+      "value": 4.0,
+      "coefficient": 0.5,
+      "is_numeric": true,
+      "is_bonus": false,
+      "is_optionnal": false
+    },
+    {
+      "date": "2026-11-20",
+      "subject": "CULT.ECO JUR. MANAG.",
+      "title": "Évaluation",
+      "display_grade": "28,5",
+      "out_of": 40.0,
+      "value": 28.5,
+      "coefficient": 1.5,
+      "is_numeric": true,
+      "is_bonus": false,
+      "is_optionnal": false
+    },
+    {
+      "date": "2026-11-19",
+      "subject": "B1",
+      "title": "Eval réseau IP 1",
+      "display_grade": "18",
+      "out_of": 20.0,
+      "value": 18.0,
+      "coefficient": 1.0,
+      "is_numeric": true,
+      "is_bonus": false,
+      "is_optionnal": false
+    },
+    {
+      "date": "2026-11-18",
+      "subject": "CULTURE GENE.ET EXPR",
+      "title": "Vers l'essai - Argumenter sur l'IA",
+      "display_grade": "6",
+      "out_of": 10.0,
+      "value": 6.0,
+      "coefficient": 1.0,
+      "is_numeric": true,
+      "is_bonus": false,
+      "is_optionnal": false
+    },
+    {
+      "date": "2026-11-16",
+      "subject": "ANGLAIS LV1",
+      "title": "CO distanciel 13/11",
+      "display_grade": "2,75",
+      "out_of": 5.0,
+      "value": 2.75,
+      "coefficient": 0.5,
+      "is_numeric": true,
+      "is_bonus": false,
+      "is_optionnal": false
+    },
+    {
+      "date": "2026-11-16",
+      "subject": "B1",
+      "title": "DS Php",
+      "display_grade": "20",
+      "out_of": 20.0,
+      "value": 20.0,
+      "coefficient": 1.0,
+      "is_numeric": true,
+      "is_bonus": false,
+      "is_optionnal": false
+    },
+    {
+      "date": "2026-11-12",
+      "subject": "PARC. CERTIF. COMPL.",
+      "title": "QCM Atelier RGPD",
+      "display_grade": "15",
+      "out_of": 20.0,
+      "value": 15.0,
+      "coefficient": 1.0,
+      "is_numeric": true,
+      "is_bonus": false,
+      "is_optionnal": false
+    },
+    {
+      "date": "2026-11-12",
+      "subject": "B1",
+      "title": "Controle OS et Linux",
+      "display_grade": "13,5",
+      "out_of": 20.0,
+      "value": 13.5,
+      "coefficient": 1.0,
+      "is_numeric": true,
+      "is_bonus": false,
+      "is_optionnal": false
+    },
+    {
+      "date": "2026-11-02",
+      "subject": "CULTURE GENE.ET EXPR",
+      "title": "Décrire et interpréter une image",
+      "display_grade": "7",
+      "out_of": 10.0,
+      "value": 7.0,
+      "coefficient": 2.0,
+      "is_numeric": true,
+      "is_bonus": false,
+      "is_optionnal": false
+    },
+    {
+      "date": "2026-10-16",
+      "subject": "ANGLAIS LV1",
+      "title": "EO pair work thème 1",
+      "display_grade": "13",
+      "out_of": 16.0,
+      "value": 13.0,
+      "coefficient": 1.0,
+      "is_numeric": true,
+      "is_bonus": false,
+      "is_optionnal": false
+    },
+    {
+      "date": "2026-10-16",
+      "subject": "MATHEMATIQUES",
+      "title": "DS1 - Systèmes de numération",
+      "display_grade": "18",
+      "out_of": 20.0,
+      "value": 18.0,
+      "coefficient": 2.0,
+      "is_numeric": true,
+      "is_bonus": false,
+      "is_optionnal": false
+    },
+    {
+      "date": "2026-09-27",
+      "subject": "CULTURE GENE.ET EXPR",
+      "title": "Conception d'un corpus en groupe",
+      "display_grade": "16",
+      "out_of": 20.0,
+      "value": 16.0,
+      "coefficient": 1.0,
+      "is_numeric": true,
+      "is_bonus": false,
+      "is_optionnal": false
+    },
+    {
+      "date": "2026-09-25",
+      "subject": "ANGLAIS LV1",
+      "title": "vidéos compte -rendu",
+      "display_grade": "NonRendu",
+      "out_of": 20.0,
+      "value": null,
+      "coefficient": 1.0,
+      "is_numeric": false,
+      "is_bonus": false,
+      "is_optionnal": false
+    },
+    {
+      "date": "2026-09-24",
+      "subject": "B1",
+      "title": "QCM Composants du PC",
+      "display_grade": "16",
+      "out_of": 20.0,
+      "value": 16.0,
+      "coefficient": 1.0,
+      "is_numeric": true,
+      "is_bonus": false,
+      "is_optionnal": false
+    },
+    {
+      "date": "2026-09-21",
+      "subject": "CULTURE GENE.ET EXPR",
+      "title": "Répondre à une question de confrontation",
+      "display_grade": "8,5",
+      "out_of": 10.0,
+      "value": 8.5,
+      "coefficient": 2.0,
+      "is_numeric": true,
+      "is_bonus": false,
+      "is_optionnal": false
+    },
+    {
+      "date": "2026-09-17",
+      "subject": "CULT.ECO JUR. MANAG.",
+      "title": "CEJM : Introduction",
+      "display_grade": "12,5",
+      "out_of": 20.0,
+      "value": 12.5,
+      "coefficient": 1.5,
+      "is_numeric": true,
+      "is_bonus": false,
+      "is_optionnal": false
+    },
+    {
+      "date": "2026-09-11",
+      "subject": "CULT.ECO JUR. MANAG.",
+      "title": "et assiduité",
+      "display_grade": "12",
+      "out_of": 20.0,
+      "value": 12.0,
+      "coefficient": 2.0,
+      "is_numeric": true,
+      "is_bonus": false,
+      "is_optionnal": false
     }
   ]
 }
