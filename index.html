@@ -62,7 +62,7 @@
       z-index: 2;
     }
 
-    /* HEADER ÉPURÉ : LOGO UNDERGROUND + BOUTONS UNIQUEMENT */
+    /* HEADER COMPACT + MENU 3 PAGES */
     .minimal-header {
       margin-bottom: 18px;
     }
@@ -80,11 +80,12 @@
       align-items: center;
       gap: 4px;
       user-select: none;
+      cursor: pointer;
     }
 
     .logo-word {
       font-family: 'Anton', sans-serif;
-      font-size: clamp(2.2rem, 7.5vw, 2.9rem);
+      font-size: clamp(2.1rem, 7.2vw, 2.8rem);
       letter-spacing: 0.02em;
       line-height: 0.95;
       color: var(--paper);
@@ -93,7 +94,7 @@
 
     .logo-2a {
       font-family: 'Permanent Marker', cursive;
-      font-size: clamp(1.55rem, 5.5vw, 2rem);
+      font-size: clamp(1.5rem, 5.2vw, 1.95rem);
       line-height: 1;
       background: var(--flame);
       color: var(--ink);
@@ -105,10 +106,16 @@
       margin-left: 2px;
     }
 
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .sync-pill {
       font-family: 'Courier Prime', monospace;
       font-weight: 700;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       padding: 4px 8px;
       border: 1.5px solid var(--lime);
       background: rgba(184, 255, 0, 0.1);
@@ -132,7 +139,64 @@
       display: inline-block;
     }
 
-    .action-bar {
+    /* BARRE DE NAVIGATION PRINCIPALE (COURS / AGENDA / DEVOIRS) */
+    .main-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .nav-tab {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      padding: 10px 8px;
+      border: 2.5px solid var(--paper);
+      background: var(--surface);
+      color: var(--paper);
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease;
+    }
+
+    .nav-tab:active { transform: translate(2px, 2px); }
+
+    .nav-tab.active[data-page="courses"] {
+      background: var(--lime);
+      color: var(--ink);
+      border-color: var(--ink);
+      box-shadow: 4px 4px 0 var(--flame);
+    }
+
+    .nav-tab.active[data-page="agenda"] {
+      background: var(--purple);
+      color: var(--paper);
+      border-color: var(--paper);
+      box-shadow: 4px 4px 0 var(--lime);
+    }
+
+    .nav-tab.active[data-page="homework"] {
+      background: var(--flame);
+      color: var(--ink);
+      border-color: var(--ink);
+      box-shadow: 4px 4px 0 var(--paper);
+    }
+
+    .nav-badge {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 1px 5px;
+    }
+
+    .utility-bar {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
@@ -141,9 +205,9 @@
     button {
       font-family: 'Courier Prime', monospace;
       font-weight: 700;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
-      padding: 8px 12px;
+      padding: 7px 11px;
       border: 2px solid var(--paper);
       background: var(--bg);
       color: var(--paper);
@@ -182,12 +246,16 @@
       display: none;
     }
 
-    /* CASSETTE AUDIO CrO2 : PROCHAIN CRÉNEAU */
+    /* GESTION DES PAGES */
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+
+    /* ================= PAGE 1 : COURS ================= */
     .cassette-card {
       background: var(--paper);
       color: var(--ink);
       border: 3px solid var(--ink);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       box-shadow: 8px 8px 0 var(--purple);
       position: relative;
     }
@@ -305,7 +373,6 @@
       white-space: nowrap;
     }
 
-    /* SÉLECTEUR DE SEMAINES */
     .week-bar-label {
       font-family: 'Courier Prime', monospace;
       font-size: 0.72rem;
@@ -320,7 +387,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .week-btn {
@@ -351,49 +418,6 @@
       box-shadow: 3px 3px 0 var(--paper);
     }
 
-    /* FILTRES TABLE DE MIXAGE */
-    .filter-bar {
-      display: flex;
-      gap: 8px;
-      margin: 6px 0 14px 0;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      font-family: 'Anton', sans-serif;
-      font-size: 0.94rem;
-      letter-spacing: 0.05em;
-      padding: 7px 14px;
-      border: 2px solid var(--paper);
-      background: var(--surface);
-      color: var(--paper);
-      opacity: 0.68;
-    }
-
-    .filter-btn.active {
-      opacity: 1;
-      background: var(--paper);
-      color: var(--ink);
-      border-color: var(--ink);
-      box-shadow: 4px 4px 0 var(--lime);
-    }
-
-    .filter-btn.active[data-filter="course"] {
-      box-shadow: 4px 4px 0 var(--flame);
-    }
-
-    .filter-btn.active[data-filter="personal"] {
-      box-shadow: 4px 4px 0 var(--purple);
-    }
-
-    .filter-count {
-      font-family: 'Courier Prime', monospace;
-      font-size: 0.76rem;
-      font-weight: 700;
-      margin-left: 4px;
-    }
-
-    /* TITRE TRACKLIST */
     .section-title {
       font-family: 'Anton', sans-serif;
       font-size: 1.25rem;
@@ -414,7 +438,6 @@
       opacity: 0.4;
     }
 
-    /* CARTES TRACKS / JOURNÉES */
     .day-card {
       background: var(--paper);
       color: var(--ink);
@@ -465,7 +488,6 @@
 
     .event-item:last-child { border-bottom: none; }
 
-    /* COURS ANNULÉ / PROF ABSENT */
     .event-item.canceled {
       background: repeating-linear-gradient(
         -45deg,
@@ -534,18 +556,242 @@
       display: inline-block;
     }
 
-    .event-item.personal .event-room {
+    /* ================= PAGE 2 : AGENDA & CALENDRIER ================= */
+    .agenda-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .calendar-box {
+      background: var(--paper);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      box-shadow: 7px 7px 0 var(--purple);
+      margin-bottom: 20px;
+    }
+
+    .cal-header {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cal-month-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--lime);
+    }
+
+    .cal-nav-btn {
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      border-color: var(--paper);
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      background: rgba(6, 6, 8, 0.18);
+      padding: 6px;
+    }
+
+    .cal-dow {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 4px 0;
+      background: var(--paper);
+      color: var(--muted);
+    }
+
+    .cal-cell {
+      background: var(--paper);
+      min-height: 44px;
+      padding: 5px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      font-size: 0.85rem;
+      position: relative;
+    }
+
+    .cal-cell.empty {
+      background: rgba(239, 236, 230, 0.5);
+      cursor: default;
+    }
+
+    .cal-cell.today {
+      background: var(--lime);
+      color: var(--ink);
+    }
+
+    .cal-cell.selected {
+      outline: 2.5px solid var(--flame);
+      z-index: 2;
+    }
+
+    .cal-dots {
+      display: flex;
+      gap: 3px;
+      margin-top: 3px;
+    }
+
+    .cal-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--purple);
+      display: inline-block;
+    }
+
+    .rdv-card {
+      background: var(--paper);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--flame);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rdv-badge-2h {
+      display: inline-block;
       background: var(--purple);
       color: var(--paper);
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      margin-top: 5px;
     }
 
     .del-btn {
       background: transparent;
-      border: 1.5px solid var(--flame);
+      border: 2px solid var(--flame);
       color: var(--flame);
-      padding: 2px 6px;
-      font-size: 0.72rem;
-      margin-left: 6px;
+      padding: 4px 8px;
+      font-size: 0.74rem;
+    }
+
+    /* ================= PAGE 3 : DEVOIRS PRONOTE ================= */
+    .hw-filter-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hw-filter-btn {
+      font-family: 'Anton', sans-serif;
+      font-size: 0.94rem;
+      letter-spacing: 0.05em;
+      padding: 7px 14px;
+      border: 2px solid var(--paper);
+      background: var(--surface);
+      color: var(--paper);
+      opacity: 0.7;
+    }
+
+    .hw-filter-btn.active {
+      opacity: 1;
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--ink);
+      box-shadow: 4px 4px 0 var(--flame);
+    }
+
+    .hw-card {
+      background: var(--paper);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--lime);
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      align-items: flex-start;
+      transition: opacity 0.15s ease;
+    }
+
+    .hw-card.done {
+      opacity: 0.58;
+      box-shadow: 4px 4px 0 var(--muted);
+    }
+
+    .hw-card.done .hw-desc,
+    .hw-card.done .hw-subject {
+      text-decoration: line-through;
+    }
+
+    .hw-check {
+      width: 28px;
+      height: 28px;
+      border: 2.5px solid var(--ink);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Anton', sans-serif;
+      font-size: 1.1rem;
+      cursor: pointer;
+      user-select: none;
+      margin-top: 2px;
+    }
+
+    .hw-card.done .hw-check {
+      background: var(--lime);
+      color: var(--ink);
+    }
+
+    .hw-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .hw-subject {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .hw-due {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--lime);
+      padding: 2px 8px;
+    }
+
+    .hw-desc {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.84rem;
+      line-height: 1.4;
+      color: var(--ink);
+      white-space: pre-line;
     }
 
     /* MODALE AJOUT RDV */
@@ -620,74 +866,119 @@
 </head>
 <body>
   <div class="container">
-    <!-- LOGO COMPACT UNDERGROUND + BOUTONS -->
+    <!-- HEADER COMPACT + NAVIGATION 3 PAGES -->
     <header class="minimal-header">
       <div class="logo-row">
-        <div class="logo-mark" aria-label="ORGANIZ2A">
+        <div class="logo-mark" onclick="switchPage('courses')" aria-label="ORGANIZ2A">
           <span class="logo-word">ORGANIZ</span><span class="logo-2a">2A</span>
         </div>
-        <div id="syncStatus" class="sync-pill offline"><span class="pulse-sq"></span> SYNC...</div>
+        <div class="header-right">
+          <div id="syncStatus" class="sync-pill offline"><span class="pulse-sq"></span> SYNC...</div>
+        </div>
       </div>
 
-      <div class="action-bar">
-        <button class="btn-flame" onclick="openAddModal()">+ Noter un RDV</button>
-        <button class="btn-lime" onclick="loadData(true)">Sync EDT</button>
+      <!-- MENU DES 3 PAGES -->
+      <nav class="main-nav">
+        <button class="nav-tab active" data-page="courses" onclick="switchPage('courses')">
+          COURS
+        </button>
+        <button class="nav-tab" data-page="agenda" onclick="switchPage('agenda')">
+          AGENDA <span id="navAgendaBadge" class="nav-badge">0</span>
+        </button>
+        <button class="nav-tab" data-page="homework" onclick="switchPage('homework')">
+          DEVOIRS <span id="navHwBadge" class="nav-badge">0</span>
+        </button>
+      </nav>
+
+      <!-- BARRE SYNCHRO & NOTIFS iOS -->
+      <div class="utility-bar">
+        <button class="btn-lime" onclick="loadData(true)">Sync Pronote</button>
         <button id="notifBtn" class="btn-purple" onclick="enableNotifications()">Activer Notifs</button>
         <button onclick="sendTestNotification()">Test Notif</button>
       </div>
       <div id="notifFeedback" class="notif-feedback"></div>
     </header>
 
-    <!-- CASSETTE AUDIO : PROCHAIN CRÉNEAU -->
-    <div id="heroBanner" class="cassette-card">
-      <div class="cassette-top">
-        <span><span class="side-badge">FACE A</span> <span id="heroTag">PROCHAIN CRÉNEAU MAINTENU</span></span>
-        <span>CrO2 // 90 MIN</span>
-      </div>
-      <div class="reels-strip">
-        <span class="reel"></span>
-        <div class="tape-window"></div>
-        <span class="reel"></span>
-      </div>
-      <div class="cassette-body">
-        <div class="hero-grid">
-          <div>
-            <div id="heroTitle" class="hero-title">Chargement de la bande...</div>
-            <div id="heroMeta" class="hero-meta"></div>
+    <!-- ==================== PAGE 1 : COURS (PAR DÉFAUT) ==================== -->
+    <section id="page-courses" class="page-view active">
+      <div id="heroBanner" class="cassette-card">
+        <div class="cassette-top">
+          <span><span class="side-badge">FACE A</span> <span>PROCHAIN COURS MAINTENU</span></span>
+          <span>CrO2 // 90 MIN</span>
+        </div>
+        <div class="reels-strip">
+          <span class="reel"></span>
+          <div class="tape-window"></div>
+          <span class="reel"></span>
+        </div>
+        <div class="cassette-body">
+          <div class="hero-grid">
+            <div>
+              <div id="heroTitle" class="hero-title">Chargement de la bande...</div>
+              <div id="heroMeta" class="hero-meta"></div>
+            </div>
+            <div id="heroCountdown" class="countdown-box">--:--</div>
           </div>
-          <div id="heroCountdown" class="countdown-box">--:--</div>
         </div>
       </div>
-    </div>
 
-    <!-- SÉLECTEUR DE SEMAINES (CETTE SEMAINE / +1 / +2) -->
-    <div class="week-bar-label">// CHOIX DE LA SEMAINE</div>
-    <div id="weekBar" class="week-bar"></div>
+      <div class="week-bar-label">// CHOIX DE LA SEMAINE</div>
+      <div id="weekBar" class="week-bar"></div>
 
-    <!-- SÉLECTEUR DE PISTES -->
-    <div class="filter-bar">
-      <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">
-        TOUT VOIR <span id="countAll" class="filter-count">(0)</span>
-      </button>
-      <button class="filter-btn" data-filter="course" onclick="setFilter('course')">
-        COURS ONLY <span id="countCourse" class="filter-count">(0)</span>
-      </button>
-      <button class="filter-btn" data-filter="personal" onclick="setFilter('personal')">
-        RDV PERSO <span id="countPersonal" class="filter-count">(0)</span>
-      </button>
-    </div>
+      <div class="section-title">TRACKLIST // EMPLOI DU TEMPS</div>
+      <div id="agendaContainer"></div>
+    </section>
 
-    <div id="sectionTitle" class="section-title">TRACKLIST // JOURS ACTIFS</div>
-    <div id="agendaContainer"></div>
+    <!-- ==================== PAGE 2 : AGENDA & CALENDRIER ==================== -->
+    <section id="page-agenda" class="page-view">
+      <div class="agenda-top-bar">
+        <div class="section-title" style="margin:0; flex:1;">CALENDRIER &amp; RDV PERSO</div>
+        <button class="btn-flame" onclick="openAddModal()">+ Ajouter un RDV</button>
+      </div>
+
+      <div class="calendar-box">
+        <div class="cal-header">
+          <button class="cal-nav-btn" onclick="changeCalMonth(-1)">◀</button>
+          <div id="calMonthTitle" class="cal-month-title">MOIS</div>
+          <button class="cal-nav-btn" onclick="changeCalMonth(1)">▶</button>
+        </div>
+        <div id="calGrid" class="cal-grid"></div>
+      </div>
+
+      <div class="agenda-top-bar">
+        <div id="rdvListTitle" class="section-title" style="margin:0; flex:1;">TOUS LES RDV À VENIR</div>
+        <button id="showAllRdvBtn" style="display:none;" onclick="clearSelectedCalDate()">Voir tout</button>
+      </div>
+      <div id="rdvListContainer"></div>
+    </section>
+
+    <!-- ==================== PAGE 3 : DEVOIRS PRONOTE ==================== -->
+    <section id="page-homework" class="page-view">
+      <div class="section-title">DEVOIRS // PRONOTE SYNC</div>
+
+      <div class="hw-filter-bar">
+        <button class="hw-filter-btn active" data-hwfilter="todo" onclick="setHwFilter('todo')">
+          À FAIRE <span id="hwTodoCount">(0)</span>
+        </button>
+        <button class="hw-filter-btn" data-hwfilter="done" onclick="setHwFilter('done')">
+          FAITS <span id="hwDoneCount">(0)</span>
+        </button>
+        <button class="hw-filter-btn" data-hwfilter="all" onclick="setHwFilter('all')">
+          TOUT <span id="hwAllCount">(0)</span>
+        </button>
+      </div>
+
+      <div id="homeworkContainer"></div>
+    </section>
   </div>
 
-  <!-- MODAL AJOUT RDV -->
+  <!-- MODAL AJOUT RDV (SUR LA PAGE AGENDA) -->
   <div id="addModal" class="modal-backdrop">
     <div class="modal">
       <h2>Nouveau Rendez-vous</h2>
       <div class="form-group">
         <label>Titre / Quoi ?</label>
-        <input type="text" id="rdvTitle" placeholder="Ex: Studio, Dentiste, Session..." />
+        <input type="text" id="rdvTitle" placeholder="Ex: Studio, Dentiste, Code..." />
       </div>
       <div class="form-group">
         <label>Date</label>
@@ -704,12 +995,15 @@
         </div>
       </div>
       <div class="form-group">
-        <label>Spot / Lieu</label>
-        <input type="text" id="rdvRoom" placeholder="Ex: Paris 14e, Maison..." />
+        <label>Lieu / Note</label>
+        <input type="text" id="rdvRoom" placeholder="Ex: Paris 14e..." />
+      </div>
+      <div style="font-family:'Courier Prime',monospace; font-size:0.74rem; color:var(--purple); font-weight:700;">
+        🔔 Rappel automatique programmé 2h00 avant le rendez-vous.
       </div>
       <div class="modal-actions">
         <button onclick="closeAddModal()" style="color:var(--ink); border-color:var(--ink);">Annuler</button>
-        <button class="btn-flame" onclick="saveRdv()">Graver sur la bande</button>
+        <button class="btn-flame" onclick="saveRdv()">Enregistrer le RDV</button>
       </div>
     </div>
   </div>
@@ -749,10 +1043,19 @@
       ]
     };
 
-    let allEvents = [];
-    let activeFilter = 'all';
-    let selectedWeekOffset = 0; // 0 = cette semaine, 1 = semaine +1, 2 = semaine +2
+    let allCourses = [];
+    let allHomeworks = [];
+    let selectedWeekOffset = 0;
+    let currentPage = 'courses';
     let scheduledTimers = [];
+
+    // État Calendrier / Agenda
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth();
+    let selectedCalDate = null;
+
+    // État Devoirs
+    let hwFilter = 'todo';
 
     function toDateStr(d) {
       const y = d.getFullYear();
@@ -784,16 +1087,64 @@
       return dt.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' });
     }
 
+    function formatFrenchDate(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+    }
+
+    /* ================= NAVIGATION ENTRE LES 3 PAGES ================= */
+    function switchPage(pageName) {
+      currentPage = pageName;
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === pageName);
+      });
+      document.querySelectorAll('.page-view').forEach(sec => {
+        sec.classList.toggle('active', sec.id === `page-${pageName}`);
+      });
+
+      if (pageName === 'agenda') {
+        renderCalendar();
+        renderRdvList();
+      } else if (pageName === 'homework') {
+        renderHomeworks();
+      }
+    }
+
+    /* ================= STOCKAGE LOCAL (RDV & DEVOIRS COCHÉS) ================= */
     function getPersonalRdvs() {
       try {
-        return JSON.parse(localStorage.getItem('organiz2a_rdvs') || localStorage.getItem('dubplan_rdvs') || '[]');
+        return JSON.parse(localStorage.getItem('organiz2a_rdvs') || '[]');
       } catch { return []; }
     }
 
     function savePersonalRdvs(list) {
       localStorage.setItem('organiz2a_rdvs', JSON.stringify(list));
+      updateBadges();
     }
 
+    function getDoneHomeworkMap() {
+      try {
+        return JSON.parse(localStorage.getItem('organiz2a_hw_done') || '{}');
+      } catch { return {}; }
+    }
+
+    function saveDoneHomeworkMap(map) {
+      localStorage.setItem('organiz2a_hw_done', JSON.stringify(map));
+      updateBadges();
+    }
+
+    function updateBadges() {
+      const todayStr = toDateStr(new Date());
+      const upcomingRdvs = getPersonalRdvs().filter(r => r.date >= todayStr);
+      document.getElementById('navAgendaBadge').textContent = upcomingRdvs.length;
+
+      const doneMap = getDoneHomeworkMap();
+      const todoCount = allHomeworks.filter(hw => !doneMap[hw.id]).length;
+      document.getElementById('navHwBadge').textContent = todoCount;
+    }
+
+    /* ================= NOTIFICATIONS iOS (15 MIN COURS / 2H RDV) ================= */
     function showNotifFeedback(msg, isError = false) {
       const el = document.getElementById('notifFeedback');
       el.style.display = 'block';
@@ -825,8 +1176,8 @@
         const perm = await Notification.requestPermission();
         updateNotifButtonUI();
         if (perm === 'granted') {
-          scheduleUpcomingNotifications();
-          showNotifFeedback('✔ Alertes iOS activées (15 min avant chaque cours maintenu & RDV).');
+          scheduleAllNotifications();
+          showNotifFeedback('✔ Notifs actives : 15 min avant les cours & 2h avant les RDV.');
         } else {
           showNotifFeedback('✖ Autorisation refusée. Active-la dans Réglages > ORGANIZ2A > Notifications.', true);
         }
@@ -852,35 +1203,55 @@
     function triggerDelayedTest() {
       showNotifFeedback('⏳ Envoi dans 3 sec... Verrouille ton iPhone pour tester l\'écran verrouillé !');
       setTimeout(() => {
-        new Notification('ORGANIZ2A // TEST LIVE', {
-          body: 'Signal OK ! Tu recevras tes alertes 15 min avant chaque cours maintenu.',
+        new Notification('ORGANIZ2A // TEST NOTIF', {
+          body: 'Signal OK ! Alertes programmées : 15 min avant tes cours et 2h avant tes RDV.',
           tag: 'organiz2a-test'
         });
         showNotifFeedback('✔ Notification de test envoyée sur ton iPhone !');
       }, 3000);
     }
 
-    function scheduleUpcomingNotifications() {
+    function scheduleAllNotifications() {
       scheduledTimers.forEach(id => clearTimeout(id));
       scheduledTimers = [];
       if (!('Notification' in window) || Notification.permission !== 'granted') return;
 
       const now = Date.now();
-      const leadMs = 15 * 60 * 1000;
+      const maxWindow = 48 * 60 * 60 * 1000;
 
-      allEvents.forEach(ev => {
+      // 1. Notifications 15 min avant chaque cours maintenu
+      const courseLeadMs = 15 * 60 * 1000;
+      allCourses.forEach(ev => {
         if (ev.canceled) return;
         const [y, m, d] = ev.date.split('-').map(Number);
         const [sh, sm] = ev.start.split(':').map(Number);
         const startMs = new Date(y, m - 1, d, sh, sm, 0).getTime();
-        const triggerMs = startMs - leadMs;
-        const delay = triggerMs - now;
+        const delay = (startMs - courseLeadMs) - now;
 
-        if (delay > 0 && delay < 24 * 60 * 60 * 1000) {
+        if (delay > 0 && delay < maxWindow) {
           const timerId = setTimeout(() => {
-            new Notification(`Dans 15 min : ${ev.subject}`, {
+            new Notification(`Cours dans 15 min : ${ev.subject}`, {
               body: `${ev.start}–${ev.end} • Salle ${ev.room}`,
-              tag: `organiz2a-${ev.date}-${ev.start}`
+              tag: `organiz2a-course-${ev.date}-${ev.start}`
+            });
+          }, delay);
+          scheduledTimers.push(timerId);
+        }
+      });
+
+      // 2. Notifications 2 heures avant chaque RDV Agenda
+      const rdvLeadMs = 2 * 60 * 60 * 1000;
+      getPersonalRdvs().forEach(rdv => {
+        const [y, m, d] = rdv.date.split('-').map(Number);
+        const [sh, sm] = rdv.start.split(':').map(Number);
+        const startMs = new Date(y, m - 1, d, sh, sm, 0).getTime();
+        const delay = (startMs - rdvLeadMs) - now;
+
+        if (delay > 0 && delay < maxWindow) {
+          const timerId = setTimeout(() => {
+            new Notification(`RDV dans 2h : ${rdv.subject}`, {
+              body: `À ${rdv.start} • ${rdv.room || 'Agenda perso'}`,
+              tag: `organiz2a-rdv-${rdv.id}`
             });
           }, delay);
           scheduledTimers.push(timerId);
@@ -888,6 +1259,7 @@
       });
     }
 
+    /* ================= CHARGEMENT DONNÉES PRONOTE (COURS + DEVOIRS) ================= */
     function buildFallbackEventsForMonday(mondayDt, isBackupTag = true) {
       const list = [];
       for (let i = 0; i < 7; i++) {
@@ -905,8 +1277,7 @@
               room: c.room,
               teacher: c.teacher,
               canceled: false,
-              status: isBackupTag ? "Grille type" : "",
-              type: "course"
+              status: isBackupTag ? "Grille type" : ""
             });
           });
         }
@@ -914,6 +1285,88 @@
       return list;
     }
 
+    async function loadData(forceRefresh = false) {
+      const statusEl = document.getElementById('syncStatus');
+      let courses = [];
+      let homeworks = [];
+      let isLive = false;
+
+      try {
+        const res = await fetch(`./edt.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+
+        if (Array.isArray(data.courses) && data.courses.length > 0) {
+          courses = data.courses.map(c => {
+            const st = (c.status || '').trim();
+            const canceled = Boolean(c.canceled) || /absent|annul|libér|supprim/i.test(st);
+            return {
+              date: c.date,
+              start: c.start,
+              end: c.end,
+              subject: c.subject || 'Cours',
+              room: c.room || 'Salle ?',
+              teacher: c.teacher || '',
+              canceled: canceled,
+              status: st || (canceled ? 'Cours annulé' : '')
+            };
+          });
+          isLive = true;
+          statusEl.className = 'sync-pill';
+          statusEl.innerHTML = `<span class="pulse-sq"></span> LIVE (${data.updated_at || 'OK'})`;
+        } else {
+          throw new Error('Vide');
+        }
+
+        if (Array.isArray(data.homework)) {
+          const doneMap = getDoneHomeworkMap();
+          homeworks = data.homework.map((hw, idx) => {
+            const id = hw.id || `${hw.date}_${hw.subject}_${idx}`;
+            // Si l'utilisateur n'a pas encore touché la case localement, on reprend l'état Pronote
+            if (doneMap[id] === undefined && hw.done_pronote) {
+              doneMap[id] = true;
+            }
+            return {
+              id,
+              date: hw.date,
+              subject: hw.subject || 'Devoir',
+              description: hw.description || ''
+            };
+          });
+          saveDoneHomeworkMap(doneMap);
+        }
+      } catch (err) {
+        statusEl.className = 'sync-pill offline';
+        statusEl.innerHTML = `<span class="pulse-sq"></span> BACKUP`;
+      }
+
+      const existingMondays = new Set(courses.map(c => getMondayStr(c.date)));
+      [0, 1, 2].forEach(offset => {
+        const monDt = getWeekMondayByOffset(offset);
+        const monStr = toDateStr(monDt);
+        if (!existingMondays.has(monStr)) {
+          courses = courses.concat(buildFallbackEventsForMonday(monDt, isLive));
+        }
+      });
+
+      allCourses = courses.sort((a, b) => {
+        if (a.date !== b.date) return a.date.localeCompare(b.date);
+        return a.start.localeCompare(b.start);
+      });
+
+      allHomeworks = homeworks.sort((a, b) => a.date.localeCompare(b.date));
+
+      renderWeekSelector();
+      renderCoursesAgenda();
+      updateHero();
+      renderCalendar();
+      renderRdvList();
+      renderHomeworks();
+      updateBadges();
+      scheduleAllNotifications();
+    }
+
+    /* ================= RENDU PAGE 1 : COURS ================= */
     function renderWeekSelector() {
       const bar = document.getElementById('weekBar');
       const labels = ['CETTE SEMAINE', 'SEMAINE +1', 'SEMAINE +2'];
@@ -935,139 +1388,28 @@
     function setWeek(offset) {
       selectedWeekOffset = offset;
       renderWeekSelector();
-      updateFilterCounts();
-      renderAgenda();
+      renderCoursesAgenda();
     }
 
-    function setFilter(mode) {
-      activeFilter = mode;
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.filter === mode);
-      });
-
-      const titleMap = {
-        all: 'TRACKLIST // JOURS ACTIFS',
-        course: 'TRACKLIST // COURS ONLY',
-        personal: 'TRACKLIST // RDV PERSO'
-      };
-      document.getElementById('sectionTitle').textContent = titleMap[mode];
-
-      renderAgenda();
-      updateHero();
-    }
-
-    function getScopeEvents() {
+    function renderCoursesAgenda() {
+      const container = document.getElementById('agendaContainer');
       const todayStr = toDateStr(new Date());
       const targetMondayStr = toDateStr(getWeekMondayByOffset(selectedWeekOffset));
 
-      return allEvents.filter(ev => {
+      const filtered = allCourses.filter(ev => {
         if (ev.date < todayStr) return false;
         return getMondayStr(ev.date) === targetMondayStr;
       });
-    }
-
-    function updateFilterCounts() {
-      const scoped = getScopeEvents();
-      const coursesCount = scoped.filter(ev => ev.type === 'course').length;
-      const personalCount = scoped.filter(ev => ev.type === 'personal').length;
-
-      document.getElementById('countAll').textContent = `(${scoped.length})`;
-      document.getElementById('countCourse').textContent = `(${coursesCount})`;
-      document.getElementById('countPersonal').textContent = `(${personalCount})`;
-    }
-
-    async function loadData(forceRefresh = false) {
-      const statusEl = document.getElementById('syncStatus');
-      let courses = [];
-      let isLive = false;
-
-      try {
-        const res = await fetch(`./edt.json?t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        if (Array.isArray(data.courses) && data.courses.length > 0) {
-          courses = data.courses.map(c => {
-            const st = (c.status || '').trim();
-            const canceled = Boolean(c.canceled) || /absent|annul|libér|supprim/i.test(st);
-            return {
-              date: c.date,
-              start: c.start,
-              end: c.end,
-              subject: c.subject || 'Cours',
-              room: c.room || 'Salle ?',
-              teacher: c.teacher || '',
-              canceled: canceled,
-              status: st || (canceled ? 'Cours annulé' : ''),
-              type: 'course'
-            };
-          });
-          isLive = true;
-          statusEl.className = 'sync-pill';
-          statusEl.innerHTML = `<span class="pulse-sq"></span> LIVE (${data.updated_at || 'OK'})`;
-        } else {
-          throw new Error('Vide');
-        }
-      } catch (err) {
-        statusEl.className = 'sync-pill offline';
-        statusEl.innerHTML = `<span class="pulse-sq"></span> BACKUP`;
-      }
-
-      // Garantir que les 3 semaines (0, +1, +2) ont des données même si edt.json ne couvre qu'une semaine
-      const existingMondays = new Set(courses.map(c => getMondayStr(c.date)));
-      [0, 1, 2].forEach(offset => {
-        const monDt = getWeekMondayByOffset(offset);
-        const monStr = toDateStr(monDt);
-        if (!existingMondays.has(monStr)) {
-          courses = courses.concat(buildFallbackEventsForMonday(monDt, isLive));
-        }
-      });
-
-      const personal = getPersonalRdvs().map(r => ({ ...r, type: 'personal', canceled: false }));
-      allEvents = [...courses, ...personal].sort((a, b) => {
-        if (a.date !== b.date) return a.date.localeCompare(b.date);
-        return a.start.localeCompare(b.start);
-      });
-
-      renderWeekSelector();
-      updateFilterCounts();
-      renderAgenda();
-      updateHero();
-      scheduleUpcomingNotifications();
-    }
-
-    function formatFrenchDate(dateStr) {
-      const [y, m, d] = dateStr.split('-').map(Number);
-      const dt = new Date(y, m - 1, d);
-      return dt.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
-    }
-
-    function renderAgenda() {
-      const container = document.getElementById('agendaContainer');
-      const todayStr = toDateStr(new Date());
-
-      const filteredEvents = getScopeEvents().filter(ev => {
-        if (activeFilter === 'course') return ev.type === 'course';
-        if (activeFilter === 'personal') return ev.type === 'personal';
-        return true;
-      });
 
       const grouped = {};
-      filteredEvents.forEach(ev => {
+      filtered.forEach(ev => {
         if (!grouped[ev.date]) grouped[ev.date] = [];
         grouped[ev.date].push(ev);
       });
 
       const dates = Object.keys(grouped).sort();
       if (dates.length === 0) {
-        if (activeFilter === 'personal') {
-          container.innerHTML = `
-            <div class="empty-msg">
-              AUCUN RDV PERSONNEL SUR CETTE SEMAINE.<br/><br/>
-              <button class="btn-flame" onclick="openAddModal()">+ Noter un RDV</button>
-            </div>`;
-        } else {
-          container.innerHTML = `<div class="empty-msg">AUCUN COURS SUR CETTE SEMAINE (VACANCES / FÉRIÉ).</div>`;
-        }
+        container.innerHTML = `<div class="empty-msg">AUCUN COURS SUR CETTE SEMAINE (VACANCES / FÉRIÉ).</div>`;
         return;
       }
 
@@ -1076,25 +1418,20 @@
         const trackNum = String(idx + 1).padStart(2, '0');
         const itemsHtml = grouped[dateStr].map(ev => {
           const canceledClass = ev.canceled ? 'canceled' : '';
-          const personalClass = ev.type === 'personal' ? 'personal' : '';
           const absentTag = ev.canceled
             ? `<div class="absent-badge">✖ ${ev.status || 'PROF ABSENT / ANNULÉ'}</div>`
             : (ev.status ? `<div class="event-sub" style="color:var(--flame);font-weight:700;">• ${ev.status}</div>` : '');
-          const delAction = ev.type === 'personal'
-            ? `<button class="del-btn" onclick="deleteRdv('${ev.id}')">X</button>`
-            : '';
 
           return `
-            <div class="event-item ${canceledClass} ${personalClass}">
+            <div class="event-item ${canceledClass}">
               <div class="event-time">${ev.start}<br/><span style="opacity:0.65">${ev.end}</span></div>
               <div>
                 <div class="event-subject">${ev.subject}</div>
-                <div class="event-sub">${ev.teacher || (ev.type === 'personal' ? '★ RDV PERSO' : '')}</div>
+                <div class="event-sub">${ev.teacher}</div>
                 ${absentTag}
               </div>
               <div style="text-align:right;">
                 <span class="event-room">${ev.room}</span>
-                ${delAction}
               </div>
             </div>
           `;
@@ -1104,7 +1441,7 @@
           <div class="day-card ${isToday ? 'today' : ''}">
             <div class="day-header">
               <span class="day-header-title">TRACK ${trackNum} // ${formatFrenchDate(dateStr)}</span>
-              <span>${isToday ? '★ LIVE TODAY' : `${grouped[dateStr].length} CUT(S)`}</span>
+              <span>${isToday ? '★ LIVE TODAY' : `${grouped[dateStr].length} COURS`}</span>
             </div>
             <div class="event-list">${itemsHtml}</div>
           </div>
@@ -1117,22 +1454,12 @@
       const todayStr = toDateStr(now);
       const nowMins = now.getHours() * 60 + now.getMinutes();
 
-      const tagEl = document.getElementById('heroTag');
       const titleEl = document.getElementById('heroTitle');
       const metaEl = document.getElementById('heroMeta');
       const cdEl = document.getElementById('heroCountdown');
 
-      const tagLabels = {
-        all: 'PROCHAIN CRÉNEAU MAINTENU',
-        course: 'PROCHAIN COURS MAINTENU',
-        personal: 'PROCHAIN RDV PERSONNEL'
-      };
-      tagEl.textContent = tagLabels[activeFilter];
-
-      const nextEv = allEvents.find(ev => {
+      const nextEv = allCourses.find(ev => {
         if (ev.canceled) return false;
-        if (activeFilter === 'course' && ev.type !== 'course') return false;
-        if (activeFilter === 'personal' && ev.type !== 'personal') return false;
         if (ev.date > todayStr) return true;
         if (ev.date === todayStr) {
           const [eh, em] = ev.end.split(':').map(Number);
@@ -1142,8 +1469,8 @@
       });
 
       if (!nextEv) {
-        titleEl.textContent = activeFilter === 'personal' ? "Aucun RDV perso prévu" : "Rien de prévu, t'es libre";
-        metaEl.textContent = activeFilter === 'personal' ? "Clique sur « + Noter un RDV » pour en ajouter un." : "Aucun cours maintenu sur la période.";
+        titleEl.textContent = "Rien de prévu, t'es libre";
+        metaEl.textContent = "Aucun cours maintenu sur la période.";
         cdEl.textContent = "FREE";
         return;
       }
@@ -1167,8 +1494,122 @@
       }
     }
 
+    /* ================= RENDU PAGE 2 : AGENDA & CALENDRIER ================= */
+    function changeCalMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    }
+
+    function selectCalDate(dateStr) {
+      selectedCalDate = (selectedCalDate === dateStr) ? null : dateStr;
+      renderCalendar();
+      renderRdvList();
+    }
+
+    function clearSelectedCalDate() {
+      selectedCalDate = null;
+      renderCalendar();
+      renderRdvList();
+    }
+
+    function renderCalendar() {
+      const titleEl = document.getElementById('calMonthTitle');
+      const gridEl = document.getElementById('calGrid');
+      const monthDt = new Date(calYear, calMonth, 1);
+      titleEl.textContent = monthDt.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+
+      const rdvs = getPersonalRdvs();
+      const rdvsByDate = {};
+      rdvs.forEach(r => {
+        if (!rdvsByDate[r.date]) rdvsByDate[r.date] = [];
+        rdvsByDate[r.date].push(r);
+      });
+
+      const dows = ['LUN', 'MAR', 'MER', 'JEU', 'VEN', 'SAM', 'DIM'];
+      let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join('');
+
+      const firstDow = monthDt.getDay();
+      const startBlank = firstDow === 0 ? 6 : firstDow - 1;
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const todayStr = toDateStr(new Date());
+
+      for (let i = 0; i < startBlank; i++) {
+        html += `<div class="cal-cell empty"></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dStr = toDateStr(new Date(calYear, calMonth, day));
+        const isToday = dStr === todayStr;
+        const isSelected = dStr === selectedCalDate;
+        const count = (rdvsByDate[dStr] || []).length;
+        const dots = count > 0
+          ? `<div class="cal-dots">${Array(Math.min(count, 3)).fill('<span class="cal-dot"></span>').join('')}</div>`
+          : `<div class="cal-dots"></div>`;
+
+        html += `
+          <div class="cal-cell ${isToday ? 'today' : ''} ${isSelected ? 'selected' : ''}" onclick="selectCalDate('${dStr}')">
+            <span>${day}</span>
+            ${dots}
+          </div>
+        `;
+      }
+
+      gridEl.innerHTML = html;
+    }
+
+    function renderRdvList() {
+      const container = document.getElementById('rdvListContainer');
+      const titleEl = document.getElementById('rdvListTitle');
+      const showAllBtn = document.getElementById('showAllRdvBtn');
+      const todayStr = toDateStr(new Date());
+
+      let list = getPersonalRdvs().sort((a, b) => {
+        if (a.date !== b.date) return a.date.localeCompare(b.date);
+        return a.start.localeCompare(b.start);
+      });
+
+      if (selectedCalDate) {
+        titleEl.textContent = `RDV DU ${formatFrenchDate(selectedCalDate).toUpperCase()}`;
+        showAllBtn.style.display = 'inline-block';
+        list = list.filter(r => r.date === selectedCalDate);
+      } else {
+        titleEl.textContent = 'TOUS LES RDV À VENIR';
+        showAllBtn.style.display = 'none';
+        list = list.filter(r => r.date >= todayStr);
+      }
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="empty-msg">
+            AUCUN RENDEZ-VOUS SUR CETTE PÉRIODE.<br/><br/>
+            <button class="btn-flame" onclick="openAddModal()">+ Ajouter un RDV</button>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(rdv => `
+        <div class="rdv-card">
+          <div>
+            <div style="font-family:'Courier Prime',monospace; font-size:0.78rem; font-weight:700; color:var(--muted);">
+              ${formatFrenchDate(rdv.date).toUpperCase()} • ${rdv.start}–${rdv.end}
+            </div>
+            <div style="font-weight:700; font-size:1.05rem; text-transform:uppercase; margin-top:2px;">
+              ${rdv.subject}
+            </div>
+            <div style="font-family:'Courier Prime',monospace; font-size:0.78rem; margin-top:2px;">
+              📍 ${rdv.room || 'Perso'}
+            </div>
+            <div class="rdv-badge-2h">🔔 NOTIF 2H AVANT (${rdv.start})</div>
+          </div>
+          <button class="del-btn" onclick="deleteRdv('${rdv.id}')">SUPPR.</button>
+        </div>
+      `).join('');
+    }
+
     function openAddModal() {
-      document.getElementById('rdvDate').value = toDateStr(new Date());
+      document.getElementById('rdvDate').value = selectedCalDate || toDateStr(new Date());
       document.getElementById('addModal').classList.add('open');
     }
 
@@ -1189,13 +1630,81 @@
       savePersonalRdvs(list);
       closeAddModal();
       document.getElementById('rdvTitle').value = '';
-      loadData();
+      renderCalendar();
+      renderRdvList();
+      scheduleAllNotifications();
     }
 
     function deleteRdv(id) {
       const list = getPersonalRdvs().filter(r => r.id !== id);
       savePersonalRdvs(list);
-      loadData();
+      renderCalendar();
+      renderRdvList();
+      scheduleAllNotifications();
+    }
+
+    /* ================= RENDU PAGE 3 : DEVOIRS PRONOTE ================= */
+    function setHwFilter(mode) {
+      hwFilter = mode;
+      document.querySelectorAll('.hw-filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.hwfilter === mode);
+      });
+      renderHomeworks();
+    }
+
+    function toggleHomeworkDone(hwId) {
+      const doneMap = getDoneHomeworkMap();
+      doneMap[hwId] = !doneMap[hwId];
+      saveDoneHomeworkMap(doneMap);
+      renderHomeworks();
+    }
+
+    function renderHomeworks() {
+      const container = document.getElementById('homeworkContainer');
+      const doneMap = getDoneHomeworkMap();
+
+      const todoList = allHomeworks.filter(hw => !doneMap[hw.id]);
+      const doneList = allHomeworks.filter(hw => Boolean(doneMap[hw.id]));
+
+      document.getElementById('hwTodoCount').textContent = `(${todoList.length})`;
+      document.getElementById('hwDoneCount').textContent = `(${doneList.length})`;
+      document.getElementById('hwAllCount').textContent = `(${allHomeworks.length})`;
+
+      let visibleList = allHomeworks;
+      if (hwFilter === 'todo') visibleList = todoList;
+      if (hwFilter === 'done') visibleList = doneList;
+
+      if (allHomeworks.length === 0) {
+        container.innerHTML = `
+          <div class="empty-msg">
+            AUCUN DEVOIR SYNCHRONISÉ POUR LE MOMENT.<br/>
+            Vérifie que <code>sync_pronote.py</code> est bien à jour et lance ton workflow GitHub Actions.
+          </div>`;
+        return;
+      }
+
+      if (visibleList.length === 0) {
+        container.innerHTML = `<div class="empty-msg">AUCUN DEVOIR DANS CETTE CATÉGORIE.</div>`;
+        return;
+      }
+
+      container.innerHTML = visibleList.map(hw => {
+        const isDone = Boolean(doneMap[hw.id]);
+        return `
+          <div class="hw-card ${isDone ? 'done' : ''}">
+            <div class="hw-check" onclick="toggleHomeworkDone('${hw.id}')" title="Marquer fait / non fait">
+              ${isDone ? '✔' : ''}
+            </div>
+            <div>
+              <div class="hw-top">
+                <span class="hw-subject">${hw.subject}</span>
+                <span class="hw-due">POUR LE ${formatFrenchDate(hw.date).toUpperCase()}</span>
+              </div>
+              <div class="hw-desc">${hw.description || 'Aucune consigne détaillée.'}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     updateNotifButtonUI();
