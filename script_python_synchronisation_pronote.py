@@ -2,59 +2,46 @@ import os
 import json
 from datetime import datetime, timedelta
 import pronotepy
+from pronotepy.ent import monlycee_net
 
-def main():
-    # Récupération des identifiants depuis les Secrets GitHub
-    pronote_url = os.environ.get("PRONOTE_URL", "").strip()
-    username = os.environ.get("PRONOTE_USER", "").strip()
-    password = os.environ.get("PRONOTE_PASS", "").strip()
+PRONOTE_URL = os.environ["PRONOTE_URL"]
+ENT_USER = os.environ["PRONOTE_USER"]
+ENT_PASS = os.environ["PRONOTE_PASS"]
 
-    if not pronote_url or not username or not password:
-        raise ValueError("Variables PRONOTE_URL, PRONOTE_USER ou PRONOTE_PASS manquantes.")
+# Connexion via l'ENT MonLycée.net (Île-de-France)
+client = pronotepy.Client(
+    PRONOTE_URL,
+    username=ENT_USER,
+    password=ENT_PASS,
+    ent=monlycee_net
+)
 
-    print("Connexion directe à Pronote...")
-    client = pronotepy.Client(pronote_url, username=username, password=password)
+if not client.logged_in:
+    raise RuntimeError("Échec de la connexion via MonLycée.net. Vérifie tes identifiants ou une éventuelle 2FA.")
 
-    if not client.logged_in:
-        raise RuntimeError("Échec de connexion à Pronote. Vérifiez l'URL et les identifiants.")
+today = datetime.now().date()
+end_date = today + timedelta(days=14)
+lessons = client.lessons(today, end_date)
 
-    # Extraction des cours d'aujourd'hui jusqu'à +21 jours
-    today = datetime.now().date()
-    end_date = today + timedelta(days=21)
-    lessons = client.lessons(today, end_date)
+courses_data = []
+for lesson in lessons:
+    courses_data.append({
+        "date": lesson.start.strftime("%Y-%m-%d"),
+        "start": lesson.start.strftime("%H:%M"),
+        "end": lesson.end.strftime("%H:%M"),
+        "subject": lesson.subject.name if lesson.subject else "Cours",
+        "room": lesson.classroom or "Salle non précisée",
+        "teacher": lesson.teacher_name or "",
+        "canceled": bool(lesson.canceled),
+        "status": lesson.status or ""
+    })
 
-    formatted_lessons = []
-    for lesson in lessons:
-        subject_name = lesson.subject.name if lesson.subject else "Cours"
-        room_name = ", ".join(lesson.classrooms) if lesson.classrooms else ""
-        teacher_name = ", ".join(lesson.teachers) if lesson.teachers else ""
+output = {
+    "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
+    "courses": courses_data
+}
 
-        formatted_lessons.append({
-            "id": f"prn-{lesson.id}",
-            "date": lesson.start.strftime("%Y-%m-%d"),
-            "startTime": lesson.start.strftime("%H:%M"),
-            "endTime": lesson.end.strftime("%H:%M"),
-            "title": subject_name,
-            "room": room_name,
-            "prof": teacher_name,
-            "canceled": bool(lesson.canceled),
-            "status": lesson.status or ""
-        })
+with open("edt.json", "w", encoding="utf-8") as f:
+    json.dump(output, f, ensure_ascii=False, indent=2)
 
-    # Tri chronologique
-    formatted_lessons.sort(key=lambda x: (x["date"], x["startTime"]))
-
-    payload = {
-        "updated_at": datetime.now().strftime("%d/%m %H:%M"),
-        "range_start": today.strftime("%Y-%m-%d"),
-        "range_end": end_date.strftime("%Y-%m-%d"),
-        "lessons": formatted_lessons
-    }
-
-    with open("edt.json", "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
-
-    print(f"Synchronisation réussie : {len(formatted_lessons)} créneaux enregistrés dans edt.json.")
-
-if __name__ == "__main__":
-    main()
+print(f"Synchronisation réussie : {len(courses_data)} créneaux exportés.")
