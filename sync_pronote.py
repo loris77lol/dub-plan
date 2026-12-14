@@ -40,7 +40,7 @@ with open(STATE_FILE, "w", encoding="utf-8") as f:
     json.dump(new_creds, f, indent=2)
 
 today = datetime.now().date()
-end_date = today + timedelta(days=14)
+end_date = today + timedelta(days=21)
 lessons = client.lessons(today, end_date)
 
 courses_data = []
