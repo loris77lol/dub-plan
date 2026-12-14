@@ -6,21 +6,22 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ORGANIZ2A" />
-  <title>ORGANIZ2A // UNDERGROUND EDITION</title>
+  <title>ORGANIZ2A // HEAVY ROTATION</title>
+  <!-- Manifest Web App intégré pour les notifications natives iOS sur écran d'accueil -->
+  <link rel="manifest" href='data:application/manifest+json,{"name":"ORGANIZ2A","short_name":"ORGANIZ2A","start_url":".","display":"standalone","background_color":"#060608","theme_color":"#060608"}' />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Permanent+Marker&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070709;
-      --surface: #121216;
-      --paper: #EAE2D0;
-      --paper-dark: #D5CBB7;
-      --ink: #070709;
-      --acid: #E6FF00;
-      --magenta: #FF2A7A;
-      --cyan: #00E5FF;
-      --muted: #524F49;
+      --bg: #060608;
+      --surface: #111115;
+      --paper: #EFECE6;
+      --ink: #060608;
+      --flame: #FF4D00;
+      --lime: #B8FF00;
+      --purple: #8C2BFF;
+      --muted: #55524C;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -35,14 +36,13 @@
       overflow-x: hidden;
     }
 
-    /* GRAIN ANALOGIQUE + TRAMAGE PHOTOCOPIE */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 99;
-      opacity: 0.055;
+      opacity: 0.06;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
@@ -52,8 +52,8 @@
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      background-image: radial-gradient(rgba(234, 226, 208, 0.075) 1px, transparent 0);
-      background-size: 16px 16px;
+      background-image: radial-gradient(rgba(239, 236, 230, 0.08) 1px, transparent 0);
+      background-size: 15px 15px;
     }
 
     .container {
@@ -68,17 +68,16 @@
       background: var(--surface);
       border: 3px solid var(--paper);
       padding: 16px 16px 14px 16px;
-      margin-bottom: 24px;
-      box-shadow: 8px 8px 0 var(--acid);
+      margin-bottom: 22px;
+      box-shadow: 8px 8px 0 var(--flame);
       position: relative;
     }
 
-    /* REPÈRES DE COUPE IMPRIMERIE */
     .crop-mark {
       position: absolute;
       width: 10px;
       height: 10px;
-      border-color: var(--magenta);
+      border-color: var(--lime);
       border-style: solid;
       pointer-events: none;
     }
@@ -102,10 +101,9 @@
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.08em;
-      color: var(--acid);
+      color: var(--lime);
     }
 
-    /* TIMBRE PARENTAL ADVISORY */
     .pa-box {
       border: 2px solid var(--paper);
       background: var(--ink);
@@ -118,7 +116,7 @@
     }
 
     .pa-box .t1 { font-size: 0.66rem; display: block; border-bottom: 1px solid var(--paper); padding-bottom: 1px; }
-    .pa-box .t2 { font-family: 'Courier Prime', monospace; font-size: 0.52rem; font-weight: 700; display: block; color: var(--cyan); padding: 1px 0; }
+    .pa-box .t2 { font-family: 'Courier Prime', monospace; font-size: 0.52rem; font-weight: 700; display: block; color: var(--flame); padding: 1px 0; }
     .pa-box .t3 { font-size: 0.64rem; display: block; border-top: 1px solid var(--paper); padding-top: 1px; }
 
     .title-block {
@@ -129,11 +127,6 @@
       flex-wrap: wrap;
     }
 
-    .brand-wrap {
-      position: relative;
-      display: inline-block;
-    }
-
     .brand {
       font-family: 'Anton', sans-serif;
       font-size: clamp(2.8rem, 9.5vw, 4rem);
@@ -141,17 +134,17 @@
       line-height: 0.88;
       text-transform: uppercase;
       color: var(--paper);
-      text-shadow: 4px 4px 0 var(--magenta);
+      text-shadow: 4px 4px 0 var(--purple);
     }
 
-    .brand .c2 { color: var(--acid); text-shadow: 4px 4px 0 var(--ink); }
-    .brand .ca { color: var(--cyan); text-shadow: 4px 4px 0 var(--ink); }
+    .brand .c2 { color: var(--flame); text-shadow: 4px 4px 0 var(--ink); }
+    .brand .ca { color: var(--lime); text-shadow: 4px 4px 0 var(--ink); }
 
-    /* STICKER ROND DISQUAIRE */
     .hype-sticker {
-      background: var(--magenta);
+      background: var(--lime);
       color: var(--ink);
-      border: 2px solid var(--paper);
+      border: 2.5px solid var(--ink);
+      outline: 2px solid var(--paper);
       border-radius: 50%;
       width: 64px;
       height: 64px;
@@ -161,17 +154,16 @@
       justify-content: center;
       text-align: center;
       font-family: 'Anton', sans-serif;
-      font-size: 0.66rem;
+      font-size: 0.68rem;
       line-height: 1.02;
       letter-spacing: 0.04em;
-      transform: rotate(11deg);
-      box-shadow: 3px 3px 0 var(--ink);
+      transform: rotate(10deg);
       flex-shrink: 0;
     }
 
     .hype-sticker span {
       font-family: 'Courier Prime', monospace;
-      font-size: 0.52rem;
+      font-size: 0.5rem;
       font-weight: 700;
       margin-top: 2px;
     }
@@ -190,18 +182,18 @@
       font-weight: 700;
       font-size: 0.72rem;
       padding: 4px 10px;
-      border: 2px solid var(--cyan);
-      background: rgba(0, 229, 255, 0.1);
-      color: var(--cyan);
+      border: 2px solid var(--lime);
+      background: rgba(184, 255, 0, 0.12);
+      color: var(--lime);
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
 
     .sync-pill.offline {
-      border-color: var(--acid);
-      background: rgba(230, 255, 0, 0.1);
-      color: var(--acid);
+      border-color: var(--flame);
+      background: rgba(255, 77, 0, 0.14);
+      color: var(--flame);
     }
 
     .pulse-sq {
@@ -211,7 +203,6 @@
       display: inline-block;
     }
 
-    /* CODE-BARRES DÉCORATIF */
     .barcode {
       height: 20px;
       width: 96px;
@@ -224,24 +215,24 @@
         var(--paper) 8px, var(--paper) 11px,
         transparent 11px, transparent 13px
       );
-      opacity: 0.75;
+      opacity: 0.8;
     }
 
     .action-bar {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       margin-top: 14px;
       padding-top: 12px;
-      border-top: 1.5px dashed rgba(234, 226, 208, 0.3);
+      border-top: 1.5px dashed rgba(239, 236, 230, 0.3);
       flex-wrap: wrap;
     }
 
     button {
       font-family: 'Courier Prime', monospace;
       font-weight: 700;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
-      padding: 9px 14px;
+      padding: 8px 12px;
       border: 2px solid var(--paper);
       background: var(--bg);
       color: var(--paper);
@@ -251,18 +242,33 @@
 
     button:active { transform: translate(2px, 2px); }
 
-    button.btn-acid {
-      background: var(--acid);
+    button.btn-flame {
+      background: var(--flame);
       border-color: var(--ink);
       color: var(--ink);
-      box-shadow: 4px 4px 0 var(--paper);
+      box-shadow: 3px 3px 0 var(--paper);
     }
 
-    button.btn-cyan {
-      background: var(--cyan);
+    button.btn-lime {
+      background: var(--lime);
       border-color: var(--ink);
       color: var(--ink);
-      box-shadow: 4px 4px 0 var(--paper);
+      box-shadow: 3px 3px 0 var(--paper);
+    }
+
+    button.btn-purple {
+      background: var(--purple);
+      border-color: var(--paper);
+      color: var(--paper);
+      box-shadow: 3px 3px 0 var(--lime);
+    }
+
+    .notif-feedback {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.72rem;
+      color: var(--lime);
+      margin-top: 8px;
+      display: none;
     }
 
     /* CASSETTE AUDIO CrO2 : PROCHAIN CRÉNEAU */
@@ -270,8 +276,8 @@
       background: var(--paper);
       color: var(--ink);
       border: 3px solid var(--ink);
-      margin-bottom: 24px;
-      box-shadow: 8px 8px 0 var(--magenta);
+      margin-bottom: 22px;
+      box-shadow: 8px 8px 0 var(--purple);
       position: relative;
     }
 
@@ -288,16 +294,15 @@
     }
 
     .side-badge {
-      background: var(--acid);
+      background: var(--flame);
       color: var(--ink);
       padding: 1px 6px;
       margin-right: 6px;
       font-weight: 700;
     }
 
-    /* BOBINES DE CASSETTE ANIMÉES */
     .reels-strip {
-      background: #1B1A1E;
+      background: #17171C;
       padding: 6px 14px;
       display: flex;
       align-items: center;
@@ -318,8 +323,8 @@
       flex: 1;
       height: 12px;
       margin: 0 14px;
-      background: #09090B;
-      border: 1.5px solid rgba(234, 226, 208, 0.35);
+      background: #060608;
+      border: 1.5px solid rgba(239, 236, 230, 0.35);
       position: relative;
       overflow: hidden;
     }
@@ -328,8 +333,8 @@
       content: "";
       position: absolute;
       inset: 3px 15%;
-      background: repeating-linear-gradient(to right, var(--magenta) 0, var(--magenta) 8px, var(--acid) 8px, var(--acid) 16px);
-      opacity: 0.75;
+      background: repeating-linear-gradient(to right, var(--purple) 0, var(--purple) 8px, var(--lime) 8px, var(--lime) 16px);
+      opacity: 0.85;
     }
 
     @keyframes spinReel {
@@ -343,7 +348,7 @@
         to bottom,
         transparent,
         transparent 22px,
-        rgba(7, 7, 9, 0.12) 23px
+        rgba(6, 6, 8, 0.12) 23px
       );
     }
 
@@ -371,7 +376,7 @@
     }
 
     .room-tag {
-      background: var(--magenta);
+      background: var(--purple);
       color: var(--paper);
       padding: 2px 8px;
       display: inline-block;
@@ -380,7 +385,7 @@
 
     .countdown-box {
       background: var(--ink);
-      color: var(--acid);
+      color: var(--lime);
       font-family: 'Anton', sans-serif;
       font-size: 1.4rem;
       letter-spacing: 0.05em;
@@ -389,11 +394,50 @@
       white-space: nowrap;
     }
 
+    /* SÉLECTEUR DE SEMAINES */
+    .week-bar-label {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--lime);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .week-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .week-btn {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border: 2px solid var(--paper);
+      background: var(--surface);
+      color: var(--paper);
+      white-space: nowrap;
+      opacity: 0.75;
+    }
+
+    .week-btn.active {
+      opacity: 1;
+      background: var(--flame);
+      color: var(--ink);
+      border-color: var(--ink);
+      box-shadow: 3px 3px 0 var(--paper);
+    }
+
     /* FILTRES TABLE DE MIXAGE */
     .filter-bar {
       display: flex;
       gap: 8px;
-      margin: 18px 0 14px 0;
+      margin: 6px 0 14px 0;
       flex-wrap: wrap;
     }
 
@@ -413,15 +457,15 @@
       background: var(--paper);
       color: var(--ink);
       border-color: var(--ink);
-      box-shadow: 4px 4px 0 var(--acid);
+      box-shadow: 4px 4px 0 var(--lime);
     }
 
     .filter-btn.active[data-filter="course"] {
-      box-shadow: 4px 4px 0 var(--magenta);
+      box-shadow: 4px 4px 0 var(--flame);
     }
 
     .filter-btn.active[data-filter="personal"] {
-      box-shadow: 4px 4px 0 var(--cyan);
+      box-shadow: 4px 4px 0 var(--purple);
     }
 
     .filter-count {
@@ -437,11 +481,11 @@
       font-size: 1.25rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      margin: 16px 0 14px 0;
+      margin: 14px 0 14px 0;
       display: flex;
       align-items: center;
       gap: 10px;
-      color: var(--acid);
+      color: var(--lime);
     }
 
     .section-title::after {
@@ -458,12 +502,12 @@
       color: var(--ink);
       border: 2.5px solid var(--ink);
       margin-bottom: 18px;
-      box-shadow: 6px 6px 0 var(--cyan);
+      box-shadow: 6px 6px 0 var(--purple);
     }
 
     .day-card.today {
-      box-shadow: 7px 7px 0 var(--acid);
-      border: 3px solid var(--acid);
+      box-shadow: 7px 7px 0 var(--lime);
+      border: 3px solid var(--lime);
     }
 
     .day-header {
@@ -480,7 +524,7 @@
     }
 
     .day-card.today .day-header {
-      background: var(--acid);
+      background: var(--lime);
       color: var(--ink);
     }
 
@@ -498,21 +542,21 @@
       gap: 10px;
       align-items: center;
       padding: 10px 6px;
-      border-bottom: 1.5px solid rgba(7, 7, 9, 0.22);
+      border-bottom: 1.5px solid rgba(6, 6, 8, 0.22);
     }
 
     .event-item:last-child { border-bottom: none; }
 
-    /* COURS ANNULÉ / PROF ABSENT STYLE CENSURE MAGENTA */
+    /* COURS ANNULÉ / PROF ABSENT */
     .event-item.canceled {
       background: repeating-linear-gradient(
         -45deg,
-        rgba(255, 42, 122, 0.12),
-        rgba(255, 42, 122, 0.12) 8px,
-        rgba(7, 7, 9, 0.04) 8px,
-        rgba(7, 7, 9, 0.04) 16px
+        rgba(255, 77, 0, 0.13),
+        rgba(255, 77, 0, 0.13) 8px,
+        rgba(6, 6, 8, 0.04) 8px,
+        rgba(6, 6, 8, 0.04) 16px
       );
-      border: 2px solid var(--magenta);
+      border: 2px solid var(--flame);
       margin: 5px 0;
       padding: 10px 8px;
     }
@@ -520,7 +564,7 @@
     .event-item.canceled .event-subject {
       text-decoration: line-through;
       text-decoration-thickness: 3px;
-      color: var(--magenta);
+      color: var(--flame);
     }
 
     .event-item.canceled .event-time {
@@ -530,7 +574,7 @@
 
     .absent-badge {
       display: inline-block;
-      background: var(--magenta);
+      background: var(--flame);
       color: var(--paper);
       font-family: 'Anton', sans-serif;
       font-size: 0.74rem;
@@ -573,14 +617,14 @@
     }
 
     .event-item.personal .event-room {
-      background: var(--cyan);
-      color: var(--ink);
+      background: var(--purple);
+      color: var(--paper);
     }
 
     .del-btn {
       background: transparent;
-      border: 1.5px solid var(--magenta);
-      color: var(--magenta);
+      border: 1.5px solid var(--flame);
+      color: var(--flame);
       padding: 2px 6px;
       font-size: 0.72rem;
       margin-left: 6px;
@@ -590,7 +634,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(7, 7, 9, 0.92);
+      background: rgba(6, 6, 8, 0.92);
       display: none;
       align-items: center;
       justify-content: center;
@@ -604,7 +648,7 @@
       background: var(--paper);
       color: var(--ink);
       border: 3px solid var(--ink);
-      box-shadow: 8px 8px 0 var(--acid);
+      box-shadow: 8px 8px 0 var(--flame);
       width: 100%;
       max-width: 440px;
       padding: 18px;
@@ -666,7 +710,7 @@
       <span class="crop-mark crop-br"></span>
 
       <div class="cover-meta-bar">
-        <div class="serial-code">PRESSING N° 2A // RAW BOOTLEG TAPE</div>
+        <div class="serial-code">PRESSING N° 2A // HEAVY ROTATION</div>
         <div class="pa-box">
           <span class="t1">PARENTAL ADVISORY</span>
           <span class="t2">EXPLICIT SCHEDULE</span>
@@ -675,12 +719,10 @@
       </div>
 
       <div class="title-block">
-        <div class="brand-wrap">
-          <div class="brand">ORGANIZ<span class="c2">2</span><span class="ca">A</span></div>
-        </div>
+        <div class="brand">ORGANIZ<span class="c2">2</span><span class="ca">A</span></div>
         <div class="hype-sticker">
           33 RPM
-          <span>HEAVY<br/>ROTATION</span>
+          <span>RAW<br/>EDITION</span>
         </div>
       </div>
 
@@ -690,9 +732,12 @@
       </div>
 
       <div class="action-bar">
-        <button class="btn-acid" onclick="openAddModal()">+ Noter un RDV</button>
-        <button class="btn-cyan" onclick="loadData(true)">Sync EDT</button>
+        <button class="btn-flame" onclick="openAddModal()">+ Noter un RDV</button>
+        <button class="btn-lime" onclick="loadData(true)">Sync EDT</button>
+        <button id="notifBtn" class="btn-purple" onclick="enableNotifications()">Activer Notifs</button>
+        <button onclick="sendTestNotification()">Test Notif</button>
       </div>
+      <div id="notifFeedback" class="notif-feedback"></div>
     </header>
 
     <!-- CASSETTE AUDIO : PROCHAIN CRÉNEAU -->
@@ -716,6 +761,10 @@
         </div>
       </div>
     </div>
+
+    <!-- SÉLECTEUR DE SEMAINES -->
+    <div class="week-bar-label">// CHOIX DE LA SEMAINE</div>
+    <div id="weekBar" class="week-bar"></div>
 
     <!-- SÉLECTEUR DE PISTES -->
     <div class="filter-bar">
@@ -762,7 +811,7 @@
       </div>
       <div class="modal-actions">
         <button onclick="closeAddModal()" style="color:var(--ink); border-color:var(--ink);">Annuler</button>
-        <button class="btn-acid" onclick="saveRdv()">Graver sur la bande</button>
+        <button class="btn-flame" onclick="saveRdv()">Graver sur la bande</button>
       </div>
     </div>
   </div>
@@ -804,12 +853,29 @@
 
     let allEvents = [];
     let activeFilter = 'all';
+    let selectedWeekKey = 'all';
+    let scheduledTimers = [];
 
     function toDateStr(d) {
       const y = d.getFullYear();
       const m = String(d.getMonth() + 1).padStart(2, '0');
       const day = String(d.getDate()).padStart(2, '0');
       return `${y}-${m}-${day}`;
+    }
+
+    function getMondayStr(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const day = dt.getDay();
+      const diff = day === 0 ? -6 : 1 - day;
+      dt.setDate(dt.getDate() + diff);
+      return toDateStr(dt);
+    }
+
+    function formatShortDay(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' });
     }
 
     function getPersonalRdvs() {
@@ -822,10 +888,105 @@
       localStorage.setItem('organiz2a_rdvs', JSON.stringify(list));
     }
 
+    function showNotifFeedback(msg, isError = false) {
+      const el = document.getElementById('notifFeedback');
+      el.style.display = 'block';
+      el.style.color = isError ? 'var(--flame)' : 'var(--lime)';
+      el.textContent = msg;
+    }
+
+    function updateNotifButtonUI() {
+      const btn = document.getElementById('notifBtn');
+      if (!('Notification' in window)) {
+        btn.textContent = 'Notifs Non Supportées';
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        btn.textContent = 'Notifs iOS : ON ★';
+      } else if (Notification.permission === 'denied') {
+        btn.textContent = 'Notifs Bloquées';
+      } else {
+        btn.textContent = 'Activer Notifs';
+      }
+    }
+
+    async function enableNotifications() {
+      if (!('Notification' in window)) {
+        showNotifFeedback('⚠ Ouvre ORGANIZ2A depuis l\'icône sur ton écran d\'accueil iPhone pour activer les notifs.', true);
+        return;
+      }
+      try {
+        const perm = await Notification.requestPermission();
+        updateNotifButtonUI();
+        if (perm === 'granted') {
+          scheduleUpcomingNotifications();
+          showNotifFeedback('✔ Alertes iOS activées (15 min avant chaque cours maintenu & RDV).');
+        } else {
+          showNotifFeedback('✖ Autorisation refusée. Active-la dans Réglages > ORGANIZ2A > Notifications.', true);
+        }
+      } catch (e) {
+        showNotifFeedback('⚠ Ouvre l\'app depuis l\'écran d\'accueil iPhone pour autoriser les notifications.', true);
+      }
+    }
+
+    function sendTestNotification() {
+      if (!('Notification' in window)) {
+        showNotifFeedback('⚠ Lance ORGANIZ2A depuis l\'icône de ton écran d\'accueil iPhone.', true);
+        return;
+      }
+      if (Notification.permission !== 'granted') {
+        enableNotifications().then(() => {
+          if (Notification.permission === 'granted') triggerDelayedTest();
+        });
+        return;
+      }
+      triggerDelayedTest();
+    }
+
+    function triggerDelayedTest() {
+      showNotifFeedback('⏳ Envoi dans 3 sec... Verrouille ton iPhone pour tester l\'écran verrouillé !');
+      setTimeout(() => {
+        new Notification('ORGANIZ2A // TEST LIVE', {
+          body: 'Signal OK ! Tu recevras tes alertes 15 min avant chaque cours maintenu.',
+          tag: 'organiz2a-test'
+        });
+        showNotifFeedback('✔ Notification de test envoyée sur ton iPhone !');
+      }, 3000);
+    }
+
+    function scheduleUpcomingNotifications() {
+      scheduledTimers.forEach(id => clearTimeout(id));
+      scheduledTimers = [];
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+
+      const now = Date.now();
+      const leadMs = 15 * 60 * 1000; // 15 minutes avant
+
+      allEvents.forEach(ev => {
+        if (ev.canceled) return;
+        const [y, m, d] = ev.date.split('-').map(Number);
+        const [sh, sm] = ev.start.split(':').map(Number);
+        const startMs = new Date(y, m - 1, d, sh, sm, 0).getTime();
+        const triggerMs = startMs - leadMs;
+        const delay = triggerMs - now;
+
+        // Programmer dans les 24 prochaines heures
+        if (delay > 0 && delay < 24 * 60 * 60 * 1000) {
+          const timerId = setTimeout(() => {
+            new Notification(`Dans 15 min : ${ev.subject}`, {
+              body: `${ev.start}–${ev.end} • Salle ${ev.room}`,
+              tag: `organiz2a-${ev.date}-${ev.start}`
+            });
+          }, delay);
+          scheduledTimers.push(timerId);
+        }
+      });
+    }
+
     function buildFallbackEvents() {
       const list = [];
       const now = new Date();
-      for (let i = 0; i < 14; i++) {
+      for (let i = 0; i < 21; i++) {
         const d = new Date(now);
         d.setDate(now.getDate() + i);
         const dow = d.getDay();
@@ -849,6 +1010,49 @@
       return list;
     }
 
+    function renderWeekSelector() {
+      const bar = document.getElementById('weekBar');
+      const todayStr = toDateStr(new Date());
+      const currentMonday = getMondayStr(todayStr);
+
+      const weekSet = new Set([currentMonday]);
+      allEvents.forEach(ev => {
+        if (ev.date >= todayStr) {
+          weekSet.add(getMondayStr(ev.date));
+        }
+      });
+
+      const mondays = Array.from(weekSet).sort();
+      if (selectedWeekKey !== 'all' && !mondays.includes(selectedWeekKey)) {
+        selectedWeekKey = 'all';
+      }
+
+      const buttons = [
+        `<button class="week-btn ${selectedWeekKey === 'all' ? 'active' : ''}" onclick="setWeek('all')">TOUTES LES SEMAINES</button>`
+      ];
+
+      mondays.forEach((monStr, idx) => {
+        const [y, m, d] = monStr.split('-').map(Number);
+        const sun = new Date(y, m - 1, d + 6);
+        const sunStr = toDateStr(sun);
+        const label = idx === 0
+          ? `CETTE SEMAINE (${formatShortDay(monStr)})`
+          : `SEM. +${idx} (${formatShortDay(monStr)} → ${formatShortDay(sunStr)})`;
+        buttons.push(
+          `<button class="week-btn ${selectedWeekKey === monStr ? 'active' : ''}" onclick="setWeek('${monStr}')">${label}</button>`
+        );
+      });
+
+      bar.innerHTML = buttons.join('');
+    }
+
+    function setWeek(weekKey) {
+      selectedWeekKey = weekKey;
+      renderWeekSelector();
+      updateFilterCounts();
+      renderAgenda();
+    }
+
     function setFilter(mode) {
       activeFilter = mode;
       document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -866,13 +1070,21 @@
       updateHero();
     }
 
-    function updateFilterCounts() {
+    function getScopeEvents() {
       const todayStr = toDateStr(new Date());
-      const future = allEvents.filter(ev => ev.date >= todayStr);
-      const coursesCount = future.filter(ev => ev.type === 'course').length;
-      const personalCount = future.filter(ev => ev.type === 'personal').length;
+      return allEvents.filter(ev => {
+        if (ev.date < todayStr) return false;
+        if (selectedWeekKey !== 'all' && getMondayStr(ev.date) !== selectedWeekKey) return false;
+        return true;
+      });
+    }
 
-      document.getElementById('countAll').textContent = `(${future.length})`;
+    function updateFilterCounts() {
+      const scoped = getScopeEvents();
+      const coursesCount = scoped.filter(ev => ev.type === 'course').length;
+      const personalCount = scoped.filter(ev => ev.type === 'personal').length;
+
+      document.getElementById('countAll').textContent = `(${scoped.length})`;
       document.getElementById('countCourse').textContent = `(${coursesCount})`;
       document.getElementById('countPersonal').textContent = `(${personalCount})`;
     }
@@ -917,9 +1129,11 @@
         return a.start.localeCompare(b.start);
       });
 
+      renderWeekSelector();
       updateFilterCounts();
       renderAgenda();
       updateHero();
+      scheduleUpcomingNotifications();
     }
 
     function formatFrenchDate(dateStr) {
@@ -932,8 +1146,7 @@
       const container = document.getElementById('agendaContainer');
       const todayStr = toDateStr(new Date());
 
-      const filteredEvents = allEvents.filter(ev => {
-        if (ev.date < todayStr) return false;
+      const filteredEvents = getScopeEvents().filter(ev => {
         if (activeFilter === 'course') return ev.type === 'course';
         if (activeFilter === 'personal') return ev.type === 'personal';
         return true;
@@ -950,11 +1163,11 @@
         if (activeFilter === 'personal') {
           container.innerHTML = `
             <div class="empty-msg">
-              AUCUN RDV PERSONNEL GRAVÉ POUR L'INSTANT.<br/><br/>
-              <button class="btn-acid" onclick="openAddModal()">+ Noter mon premier RDV</button>
+              AUCUN RDV PERSONNEL SUR CETTE PÉRIODE.<br/><br/>
+              <button class="btn-flame" onclick="openAddModal()">+ Noter un RDV</button>
             </div>`;
         } else {
-          container.innerHTML = `<div class="empty-msg">RIEN SUR CETTE PISTE.</div>`;
+          container.innerHTML = `<div class="empty-msg">RIEN SUR CETTE PISTE POUR CETTE SEMAINE.</div>`;
         }
         return;
       }
@@ -967,7 +1180,7 @@
           const personalClass = ev.type === 'personal' ? 'personal' : '';
           const absentTag = ev.canceled
             ? `<div class="absent-badge">✖ ${ev.status || 'PROF ABSENT / ANNULÉ'}</div>`
-            : (ev.status ? `<div class="event-sub" style="color:var(--magenta);font-weight:700;">• ${ev.status}</div>` : '');
+            : (ev.status ? `<div class="event-sub" style="color:var(--flame);font-weight:700;">• ${ev.status}</div>` : '');
           const delAction = ev.type === 'personal'
             ? `<button class="del-btn" onclick="deleteRdv('${ev.id}')">X</button>`
             : '';
@@ -1086,6 +1299,7 @@
       loadData();
     }
 
+    updateNotifButtonUI();
     loadData();
     setInterval(updateHero, 30000);
   </script>
