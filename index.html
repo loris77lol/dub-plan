@@ -1268,8 +1268,7 @@
       </div>
     </div>
   </div>
-
-  <script>
+<script>
     const FALLBACK_WEEK = {
       1: [
         { start: "09:05", end: "10:05", subject: "AT. PROFESSIONNALIS.", room: "F001-DEV1", teacher: "SIMON M." },
@@ -1307,6 +1306,8 @@
     let allCourses = [];
     let allHomeworks = [];
     let allGrades = [];
+    let officialOverallAvg = null;
+    let officialSubjectAvgs = {};
     let periodName = "PÉRIODE EN COURS";
     let simulatedGrades = [];
 
@@ -1356,7 +1357,6 @@
       return dt.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
     }
 
-    /* ================= NAVIGATION ENTRE LES 4 PAGES ================= */
     function switchPage(pageName) {
       currentPage = pageName;
       document.querySelectorAll('.nav-tab').forEach(btn => {
@@ -1377,7 +1377,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /* ================= STOCKAGE LOCAL ================= */
     function getPersonalRdvs() {
       try {
         return JSON.parse(localStorage.getItem('organiz2a_rdvs') || '[]');
@@ -1409,11 +1408,10 @@
       const todoCount = allHomeworks.filter(hw => !doneMap[hw.id]).length;
       document.getElementById('navHwBadge').textContent = todoCount;
 
-      const stats = computeAverages(allGrades, []);
-      document.getElementById('navGradesBadge').textContent = stats.globalAvg !== null ? stats.globalAvg.toFixed(1) : '--';
+      const displayAvg = officialOverallAvg !== null ? officialOverallAvg : computeAverages(allGrades, []).globalAvg;
+      document.getElementById('navGradesBadge').textContent = displayAvg !== null ? displayAvg.toFixed(2).replace('.', ',') : '--';
     }
 
-    /* ================= NOTIFICATIONS iOS ================= */
     function showNotifFeedback(msg, isError = false) {
       const el = document.getElementById('notifFeedback');
       el.style.display = 'block';
@@ -1526,7 +1524,6 @@
       });
     }
 
-    /* ================= CHARGEMENT DONNÉES PRONOTE ================= */
     function buildFallbackEventsForMonday(mondayDt, isBackupTag = true) {
       const list = [];
       for (let i = 0; i < 7; i++) {
@@ -1565,6 +1562,8 @@
         const data = await res.json();
 
         if (data.period_name) periodName = data.period_name;
+        officialOverallAvg = (typeof data.official_overall === 'number') ? data.official_overall : null;
+        officialSubjectAvgs = (data.official_averages && typeof data.official_averages === 'object') ? data.official_averages : {};
 
         if (Array.isArray(data.courses) && data.courses.length > 0) {
           courses = data.courses.map(c => {
@@ -1642,7 +1641,6 @@
       scheduleAllNotifications();
     }
 
-    /* ================= RENDU PAGE 1 : COURS ================= */
     function renderWeekSelector() {
       const bar = document.getElementById('weekBar');
       const labels = ['CETTE SEMAINE', 'SEMAINE +1', 'SEMAINE +2'];
@@ -1770,7 +1768,6 @@
       }
     }
 
-    /* ================= RENDU PAGE 2 : AGENDA & CALENDRIER ================= */
     function changeCalMonth(delta) {
       calMonth += delta;
       if (calMonth < 0) { calMonth = 11; calYear--; }
@@ -1919,7 +1916,6 @@
       scheduleAllNotifications();
     }
 
-    /* ================= RENDU PAGE 3 : DEVOIRS PRONOTE ================= */
     function setHwFilter(mode) {
       hwFilter = mode;
       document.querySelectorAll('.hw-filter-btn').forEach(btn => {
@@ -1988,6 +1984,7 @@
       const select = document.getElementById('simSubject');
       const subjectsSet = new Set();
       allGrades.forEach(g => subjectsSet.add(g.subject));
+      Object.keys(officialSubjectAvgs).forEach(s => subjectsSet.add(s));
       allCourses.forEach(c => subjectsSet.add(c.subject));
       const subjects = Array.from(subjectsSet).sort();
 
@@ -2058,7 +2055,12 @@
 
       Object.keys(bySubject).forEach(subj => {
         const entry = bySubject[subj];
-        if (entry.coeffSum > 0) {
+        const hasSimInSubj = simGrades.some(s => s.subject === subj);
+        if (!hasSimInSubj && typeof officialSubjectAvgs[subj] === 'number') {
+          subjectAvgs[subj] = officialSubjectAvgs[subj];
+          globalSum += officialSubjectAvgs[subj];
+          globalCount += 1;
+        } else if (entry.coeffSum > 0) {
           const avg = entry.weightedSum / entry.coeffSum;
           subjectAvgs[subj] = avg;
           globalSum += avg;
@@ -2076,31 +2078,39 @@
     }
 
     function renderGradesPage() {
-      document.getElementById('periodLabel').textContent = periodName.toUpperCase();
+      document.getElementById('periodLabel').textContent = `${periodName.toUpperCase()} • PRONOTE`;
 
       const realStats = computeAverages(allGrades, []);
       const simStats = computeAverages(allGrades, simulatedGrades);
+
+      const baseOfficial = officialOverallAvg !== null ? officialOverallAvg : realStats.globalAvg;
+      let displayedGlobal = baseOfficial;
+
+      // Si des notes sont simulées, on applique le delta exact sur la moyenne officielle Pronote
+      if (simulatedGrades.length > 0 && baseOfficial !== null && realStats.globalAvg !== null && simStats.globalAvg !== null) {
+        displayedGlobal = baseOfficial + (simStats.globalAvg - realStats.globalAvg);
+      } else if (simulatedGrades.length > 0 && simStats.globalAvg !== null) {
+        displayedGlobal = simStats.globalAvg;
+      }
 
       const globalEl = document.getElementById('globalAvgValue');
       const deltaEl = document.getElementById('avgSimDelta');
       const tagsEl = document.getElementById('simTagsContainer');
       const clearBtn = document.getElementById('clearSimBtn');
 
-      if (simStats.globalAvg === null) {
+      if (displayedGlobal === null) {
         globalEl.textContent = '-- / 20';
         deltaEl.textContent = '';
       } else {
-        globalEl.textContent = `${simStats.globalAvg.toFixed(2)} / 20`;
-        if (simulatedGrades.length > 0 && realStats.globalAvg !== null) {
-          const diff = simStats.globalAvg - realStats.globalAvg;
+        globalEl.textContent = `${displayedGlobal.toFixed(2).replace('.', ',')} / 20`;
+        if (simulatedGrades.length > 0 && baseOfficial !== null) {
+          const diff = displayedGlobal - baseOfficial;
           const sign = diff >= 0 ? '+' : '';
           deltaEl.style.color = diff >= 0 ? '#1F6E00' : 'var(--flame)';
-          deltaEl.textContent = `RÉELLE : ${realStats.globalAvg.toFixed(2)}/20 (${sign}${diff.toFixed(2)} pts avec simulation)`;
-        } else if (simulatedGrades.length > 0) {
-          deltaEl.style.color = 'var(--purple)';
-          deltaEl.textContent = 'MOYENNE BASÉE SUR TES NOTES SIMULÉES';
+          deltaEl.textContent = `OFFICIELLE : ${baseOfficial.toFixed(2).replace('.', ',')}/20 (${sign}${diff.toFixed(2).replace('.', ',')} pts)`;
         } else {
-          deltaEl.textContent = '';
+          deltaEl.style.color = 'var(--muted)';
+          deltaEl.textContent = 'MOYENNE GÉNÉRALE PRONOTE';
         }
       }
 
@@ -2119,7 +2129,7 @@
         container.innerHTML = `
           <div class="empty-msg">
             AUCUNE NOTE SYNCHRONISÉE POUR LE MOMENT.<br/>
-            Mets à jour <code>sync_pronote.py</code>, lance ton workflow GitHub Actions, ou teste déjà le simulateur ci-dessus !
+            Lance ton workflow GitHub Actions puis appuie sur <strong>Sync Pronote</strong>.
           </div>`;
         return;
       }
@@ -2129,10 +2139,10 @@
         const realAvg = realStats.subjectAvgs[subj];
         const isLow = avg !== null && avg < 10;
 
-        let avgBadgeText = avg !== null ? `${avg.toFixed(2)} / 20` : 'N/A';
+        let avgBadgeText = avg !== null ? `${avg.toFixed(2).replace('.', ',')} / 20` : 'N/A';
         if (avg !== null && realAvg !== null && Math.abs(avg - realAvg) >= 0.005) {
           const d = avg - realAvg;
-          avgBadgeText += ` (${d >= 0 ? '+' : ''}${d.toFixed(2)})`;
+          avgBadgeText += ` (${d >= 0 ? '+' : ''}${d.toFixed(2).replace('.', ',')})`;
         }
 
         const itemsHtml = simStats.bySubject[subj].items.map(g => `
@@ -2166,5 +2176,7 @@
     loadData();
     setInterval(updateHero, 30000);
   </script>
+</body>
+</html>
 </body>
 </html>
