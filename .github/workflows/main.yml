@@ -24,16 +24,16 @@ jobs:
         run: pip install pronotepy
 
       - name: Synchroniser l'emploi du temps Pronote
-          env:
-            PRONOTE_URL: ${{ secrets.PRONOTE_URL }}
-            PRONOTE_LOGIN: ${{ secrets.PRONOTE_LOGIN }}
-            PRONOTE_TOKEN: ${{ secrets.PRONOTE_TOKEN }}
-            PRONOTE_PIN: ${{ secrets.PRONOTE_PIN }}
-          run: python sync_pronote.py
+        env:
+          PRONOTE_URL: ${{ secrets.PRONOTE_URL }}
+          PRONOTE_LOGIN: ${{ secrets.PRONOTE_LOGIN }}
+          PRONOTE_TOKEN: ${{ secrets.PRONOTE_TOKEN }}
+          PRONOTE_PIN: ${{ secrets.PRONOTE_PIN }}
+        run: python sync_pronote.py
 
-        - name: Enregistrer edt.json et le jeton renouvelé
-          run: |
-            git config user.name "DUB-PLAN Bot"
-            git config user.email "bot@users.noreply.github.com"
-            git add edt.json token_state.json
-            git diff --staged --quiet || (git commit -m "Mise à jour auto EDT Pronote" && git push)
+      - name: Enregistrer edt.json et le jeton renouvelé
+        run: |
+          git config user.name "DUB-PLAN Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add edt.json token_state.json
+          git diff --staged --quiet || (git commit -m "Mise à jour auto EDT Pronote" && git push)
