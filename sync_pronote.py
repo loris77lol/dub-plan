@@ -2,22 +2,42 @@ import os
 import json
 from datetime import datetime, timedelta
 import pronotepy
-from pronotepy.ent import ile_de_france
 
-PRONOTE_URL = os.environ["PRONOTE_URL"]
-ENT_USER = os.environ["PRONOTE_USER"]
-ENT_PASS = os.environ["PRONOTE_PASS"]
+STATE_FILE = "token_state.json"
 
-# Connexion via l'ENT MonLycée.net / Île-de-France
-client = pronotepy.Client(
-    PRONOTE_URL,
-    username=ENT_USER,
-    password=ENT_PASS,
-    ent=ile_de_france
-)
+# Charge le jeton renouvelé s'il existe déjà, sinon utilise les secrets initiaux
+if os.path.exists(STATE_FILE):
+    with open(STATE_FILE, "r", encoding="utf-8") as f:
+        creds = json.load(f)
+else:
+    creds = {
+        "url": os.environ["PRONOTE_URL"],
+        "username": os.environ["PRONOTE_LOGIN"],
+        "password": os.environ["PRONOTE_TOKEN"],
+        "uuid": "dub-plan-bot-iphone15"
+    }
+
+# Si c'est la toute première connexion avec le QR code (avant échange du token)
+if "pin" not in creds and not os.path.exists(STATE_FILE):
+    client = pronotepy.Client.qrcode_login(
+        qr_code={
+            "url": os.environ["PRONOTE_URL"],
+            "login": os.environ["PRONOTE_LOGIN"],
+            "jeton": os.environ["PRONOTE_TOKEN"]
+        },
+        pin=os.environ["PRONOTE_PIN"],
+        uuid="dub-plan-bot-iphone15"
+    )
+else:
+    client = pronotepy.Client.token_login(**creds)
 
 if not client.logged_in:
-    raise RuntimeError("Échec de la connexion via MonLycée.net. Vérifie tes identifiants ou une éventuelle 2FA.")
+    raise RuntimeError("Échec de connexion avec le jeton Pronote.")
+
+# Sauvegarde obligatoire du nouveau jeton pour la prochaine exécution
+new_creds = client.export_credentials()
+with open(STATE_FILE, "w", encoding="utf-8") as f:
+    json.dump(new_creds, f, indent=2)
 
 today = datetime.now().date()
 end_date = today + timedelta(days=14)
