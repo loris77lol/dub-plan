@@ -1005,7 +1005,42 @@
       opacity: 0.8;
     }
 
-    /* ================= PAGE 5 : BUS 62 ALÉSIA - DIDOT ================= */
+    /* ================= PAGE 5 : BUS 62 SÉLECTEUR D'ARRÊT ================= */
+    .stop-selector-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stop-choice-btn {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 10px 8px;
+      border: 2px solid var(--paper);
+      background: var(--surface);
+      color: var(--paper);
+      text-align: center;
+      line-height: 1.25;
+      opacity: 0.75;
+    }
+
+    .stop-choice-btn span {
+      display: block;
+      font-size: 0.65rem;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .stop-choice-btn.active {
+      opacity: 1;
+      background: var(--purple);
+      color: var(--paper);
+      border-color: var(--lime);
+      box-shadow: 3px 3px 0 var(--lime);
+    }
+
     .bus-header-card {
       background: var(--paper);
       color: var(--ink);
@@ -1319,11 +1354,23 @@
     <section id="page-bus" class="page-view">
       <div class="section-title">TRANSPORTS // TEMPS RÉEL</div>
 
+      <!-- SÉLECTEUR D'ARRÊT DE DÉPART -->
+      <div class="stop-selector-grid">
+        <button id="stopBtn-alesia" class="stop-choice-btn active" onclick="selectBusStop('alesia')">
+          ALÉSIA - DIDOT
+          <span>ALLER (CHEZ MOI)</span>
+        </button>
+        <button id="stopBtn-convention" class="stop-choice-btn" onclick="selectBusStop('convention')">
+          CONVENTION - LECOURBE
+          <span>RETOUR</span>
+        </button>
+      </div>
+
       <div class="bus-header-card">
         <div style="display:flex; align-items:center; gap:12px;">
           <span class="bus-line-badge">62</span>
           <div>
-            <div style="font-family:'Anton',sans-serif; font-size:1.3rem; text-transform:uppercase; line-height:1.1;">
+            <div id="busStopTitle" style="font-family:'Anton',sans-serif; font-size:1.3rem; text-transform:uppercase; line-height:1.1;">
               ARRÊT ALÉSIA - DIDOT
             </div>
             <div id="busLastUpdate" style="font-family:'Courier Prime',monospace; font-size:0.74rem; color:var(--muted); font-weight:700; margin-top:2px;">
@@ -2308,7 +2355,41 @@
       }).join('');
     }
 
-    /* ================= PAGE 5 : BUS 62 ALÉSIA - DIDOT ================= */
+    /* ================= PAGE 5 : BUS 62 (ALÉSIA-DIDOT / CONVENTION-LECOURBE) ================= */
+    const BUS_STOPS = {
+      alesia: {
+        key: 'alesia',
+        title: 'ARRÊT ALÉSIA - DIDOT',
+        searchName: 'Alésia - Didot',
+        district: 'PARIS 14E • CHEZ MOI'
+      },
+      convention: {
+        key: 'convention',
+        title: 'ARRÊT CONVENTION - LECOURBE',
+        searchName: 'Convention - Lecourbe',
+        district: 'PARIS 15E • RETOUR'
+      }
+    };
+
+    let selectedBusStopKey = localStorage.getItem('organiz2a_selected_bus_stop') || 'alesia';
+    if (!BUS_STOPS[selectedBusStopKey]) selectedBusStopKey = 'alesia';
+
+    function selectBusStop(stopKey) {
+      if (!BUS_STOPS[stopKey]) return;
+      selectedBusStopKey = stopKey;
+      localStorage.setItem('organiz2a_selected_bus_stop', stopKey);
+      updateBusStopUI();
+      fetchBus62(true);
+    }
+
+    function updateBusStopUI() {
+      const stopCfg = BUS_STOPS[selectedBusStopKey];
+      document.getElementById('stopBtn-alesia').classList.toggle('active', selectedBusStopKey === 'alesia');
+      document.getElementById('stopBtn-convention').classList.toggle('active', selectedBusStopKey === 'convention');
+      document.getElementById('busStopTitle').textContent = stopCfg.title;
+      document.getElementById('busLastUpdate').textContent = `RATP • ${stopCfg.district}`;
+    }
+
     function getPrimApiKey() {
       return localStorage.getItem('organiz2a_prim_key') || '';
     }
@@ -2325,11 +2406,14 @@
       if (input && !input.value) {
         input.value = getPrimApiKey();
       }
+      updateBusStopUI();
       fetchBus62(false);
     }
 
-    async function discoverAlesiaDidotStopRefs() {
-      const cached = localStorage.getItem('organiz2a_alesia_refs');
+    async function discoverStopRefs(stopKey) {
+      const stopCfg = BUS_STOPS[stopKey];
+      const cacheKey = `organiz2a_stop_refs_${stopKey}`;
+      const cached = localStorage.getItem(cacheKey);
       if (cached) {
         try {
           const parsed = JSON.parse(cached);
@@ -2337,8 +2421,8 @@
         } catch {}
       }
 
-      // Recherche automatique des codes STIF StopPoint / StopArea pour "Alésia - Didot" dans le référentiel IDFM OpenData
-      const url = 'https://data.iledefrance-mobilites.fr/api/explore/v2.1/catalog/datasets/arrets-lignes/records?where=stop_name%20like%20%22Al%C3%A9sia%20-%20Didot%22%20AND%20shortname%3D%2262%22&limit=10';
+      const encodedName = encodeURIComponent(stopCfg.searchName);
+      const url = `https://data.iledefrance-mobilites.fr/api/explore/v2.1/catalog/datasets/arrets-lignes/records?where=stop_name%20like%20%22${encodedName}%22%20AND%20shortname%3D%2262%22&limit=12`;
       const res = await fetch(url);
       if (!res.ok) throw new Error('Référentiel IDFM indisponible');
       const data = await res.json();
@@ -2362,7 +2446,7 @@
       });
 
       if (refs.length > 0) {
-        localStorage.setItem('organiz2a_alesia_refs', JSON.stringify(refs));
+        localStorage.setItem(cacheKey, JSON.stringify(refs));
       }
       return refs;
     }
@@ -2371,21 +2455,22 @@
       const container = document.getElementById('busResultsContainer');
       const updateEl = document.getElementById('busLastUpdate');
       const apiKey = getPrimApiKey();
+      const stopCfg = BUS_STOPS[selectedBusStopKey];
 
       if (!apiKey) {
         container.innerHTML = `
           <div class="empty-msg">
-            🔑 COLLE TON JETON PRIM EN BAS DE CETTE PAGE ET CLIQUE SUR <strong>ENREGISTRER</strong> POUR AFFICHER LES PASSAGES DU BUS 62 À ALÉSIA - DIDOT.
+            🔑 COLLE TON JETON PRIM EN BAS DE CETTE PAGE ET CLIQUE SUR <strong>ENREGISTRER</strong> POUR AFFICHER LES PASSAGES DU BUS 62.
           </div>`;
         return;
       }
 
-      container.innerHTML = `<div class="empty-msg">📡 RECHERCHE DES BUS 62 EN APPROCHE À ALÉSIA - DIDOT...</div>`;
+      container.innerHTML = `<div class="empty-msg">📡 RECHERCHE DES BUS 62 EN APPROCHE À ${stopCfg.searchName.toUpperCase()}...</div>`;
 
       try {
-        const stopRefs = await discoverAlesiaDidotStopRefs();
+        const stopRefs = await discoverStopRefs(selectedBusStopKey);
         if (stopRefs.length === 0) {
-          throw new Error("Impossible d'identifier l'arrêt Alésia - Didot dans le référentiel IDFM.");
+          throw new Error(`Impossible d'identifier l'arrêt ${stopCfg.searchName} dans le référentiel IDFM.`);
         }
 
         const allVisits = [];
@@ -2399,7 +2484,7 @@
           });
           if (!resp.ok) {
             if (resp.status === 401 || resp.status === 403) {
-              throw new Error("Clé API PRIM refusée (vérifie que tu as bien souscrit à 'Prochains passages - requête unitaire').");
+              throw new Error("Clé API PRIM refusée (vérifie ton jeton PRIM).");
             }
             continue;
           }
@@ -2409,7 +2494,6 @@
             (del.MonitoredStopVisit || []).forEach(visit => {
               const mvj = visit.MonitoredVehicleJourney || {};
               const lineRef = mvj.LineRef?.value || '';
-              // Filtre uniquement la ligne 62 (code IDFM C01098 ou 62)
               if (lineRef.includes('C01098') || lineRef.includes(':62:')) {
                 const dest = (mvj.DestinationName && mvj.DestinationName[0]?.value) || 'Direction inconnue';
                 const call = mvj.MonitoredCall || {};
@@ -2441,12 +2525,10 @@
           return;
         }
 
-        // Regroupement par direction (Porte de France vs Porte de Saint-Cloud)
         const byDir = {};
         allVisits.sort((a, b) => a.minutes - b.minutes).forEach(v => {
           const key = v.destination.toUpperCase();
           if (!byDir[key]) byDir[key] = [];
-          // Évite les doublons exacts
           if (!byDir[key].some(existing => existing.timeStr === v.timeStr)) {
             byDir[key].push(v);
           }
