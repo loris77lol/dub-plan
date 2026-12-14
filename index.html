@@ -1,1462 +1,833 @@
 <!DOCTYPE html>
-<html lang="fr" class="dark">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <!-- Optimisation iPhone 15 & Safe Areas iOS -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="DUB/PLAN">
-    <meta name="theme-color" content="#0B0A09">
-    <title>DUB/PLAN // ZINE AGENDA • BTS SIO</title>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Polices Underground Fanzine : Archivo Black, Syne & Space Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        display: ['"Archivo Black"', 'sans-serif'],
-                        syne: ['"Syne"', 'sans-serif'],
-                        mono: ['"Space Mono"', 'monospace'],
-                    },
-                    colors: {
-                        ink: '#0B0A09',
-                        charcoal: '#161412',
-                        paper: '#F2EDE2',
-                        paperdark: '#E5DEC9',
-                        crimson: '#E62828',
-                        dub: '#18B858',
-                        tangerine: '#FF661A',
-                    },
-                    boxShadow: {
-                        'zine': '4px 4px 0px #0B0A09',
-                        'zine-red': '4px 4px 0px #E62828',
-                        'zine-dub': '4px 4px 0px #18B858',
-                        'zine-orange': '4px 4px 0px #FF661A',
-                        'zine-paper': '4px 4px 0px #F2EDE2',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Esthétique Zine / Riso-Print & Safe Areas iPhone 15 */
-        body {
-            background-color: #0B0A09;
-            color: #F2EDE2;
-            font-family: 'Syne', sans-serif;
-            overflow-x: hidden;
-            padding-top: env(safe-area-inset-top);
-            padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
-            -webkit-tap-highlight-color: transparent;
-        }
-        /* Grain papier analogique subtil */
-        .riso-grain {
-            background-image: radial-gradient(rgba(242, 237, 226, 0.06) 1px, transparent 0);
-            background-size: 16px 16px;
-        }
-        /* Repères de coupe d'imprimerie */
-        .crop-marks {
-            position: relative;
-        }
-        .crop-marks::before, .crop-marks::after {
-            content: '+';
-            position: absolute;
-            font-family: 'Space Mono', monospace;
-            font-size: 12px;
-            font-weight: 700;
-            color: #FF661A;
-            pointer-events: none;
-        }
-        .crop-marks::before { top: 4px; left: 6px; }
-        .crop-marks::after { bottom: 4px; right: 6px; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DUB/PLAN" />
+  <title>DUB/PLAN // ZINE AGENDA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0A09;
+      --paper: #F2EDE2;
+      --paper-dark: #E2DBD0;
+      --ink: #0B0A09;
+      --red: #E62828;
+      --green: #18B858;
+      --orange: #FF661A;
+      --muted: #6E685F;
+      --border: 2px solid #0B0A09;
+    }
 
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #0B0A09; }
-        ::-webkit-scrollbar-thumb { background: #E62828; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-        @keyframes pulseHard {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.25; }
-        }
-        .animate-pulse-hard {
-            animation: pulseHard 1.4s steps(2, end) infinite;
-        }
-    </style>
+    body {
+      background-color: var(--bg);
+      color: var(--paper);
+      font-family: 'Space Grotesk', sans-serif;
+      min-height: 100vh;
+      padding: env(safe-area-inset-top, 16px) 14px calc(84px + env(safe-area-inset-bottom, 16px)) 14px;
+      background-image: radial-gradient(rgba(242, 237, 226, 0.06) 1px, transparent 0);
+      background-size: 18px 18px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* HEADER ZINE */
+    header {
+      border: 2px solid var(--paper);
+      background: var(--bg);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      position: relative;
+      box-shadow: 5px 5px 0 var(--red);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(1.5rem, 5vw, 2.2rem);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .brand span.red { color: var(--red); }
+    .brand span.green { color: var(--green); }
+    .brand span.orange { color: var(--orange); }
+
+    .sync-badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      padding: 4px 8px;
+      border: 1.5px solid var(--green);
+      color: var(--green);
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sync-badge.offline {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-block;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      border: 2px solid var(--paper);
+      background: var(--bg);
+      color: var(--paper);
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    button:active {
+      transform: translate(2px, 2px);
+    }
+
+    button.btn-red {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--paper);
+      box-shadow: 3px 3px 0 var(--paper);
+    }
+
+    button.btn-green {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--ink);
+      box-shadow: 3px 3px 0 var(--paper);
+    }
+
+    button.btn-orange {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--ink);
+      box-shadow: 3px 3px 0 var(--paper);
+    }
+
+    /* NEXT COURSE HERO BANNER */
+    .hero-card {
+      background: var(--paper);
+      color: var(--ink);
+      border: 2px solid var(--paper);
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: 6px 6px 0 var(--orange);
+      position: relative;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--green);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .hero-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-title {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(1.25rem, 4vw, 1.7rem);
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .hero-meta {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      margin-top: 6px;
+      font-weight: 700;
+    }
+
+    .room-pill {
+      background: var(--red);
+      color: var(--paper);
+      padding: 2px 8px;
+      display: inline-block;
+      margin-left: 4px;
+    }
+
+    .countdown-box {
+      background: var(--ink);
+      color: var(--orange);
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 1.15rem;
+      padding: 8px 12px;
+      border: 2px solid var(--ink);
+      white-space: nowrap;
+    }
+
+    /* SECTION HEADERS */
+    .section-title {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 22px 0 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      background: var(--paper);
+      opacity: 0.3;
+    }
+
+    /* DAY BLOCKS */
+    .day-card {
+      background: var(--paper);
+      color: var(--ink);
+      border: 2px solid var(--paper);
+      margin-bottom: 16px;
+      box-shadow: 5px 5px 0 var(--green);
+    }
+
+    .day-card.today {
+      box-shadow: 6px 6px 0 var(--red);
+      border-color: var(--red);
+    }
+
+    .day-header {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+    }
+
+    .day-card.today .day-header {
+      background: var(--red);
+      color: var(--paper);
+    }
+
+    .event-list {
+      padding: 8px 12px;
+    }
+
+    .event-item {
+      display: grid;
+      grid-template-columns: 92px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 6px;
+      border-bottom: 1.5px dashed rgba(11, 10, 9, 0.25);
+    }
+
+    .event-item:last-child {
+      border-bottom: none;
+    }
+
+    /* CANCELED / ABSENT STYLING */
+    .event-item.canceled {
+      background: rgba(230, 40, 40, 0.09);
+      border: 1.5px dashed var(--red);
+      margin: 4px 0;
+      padding: 10px 8px;
+      opacity: 0.85;
+    }
+
+    .event-item.canceled .event-subject {
+      text-decoration: line-through;
+      color: var(--red);
+    }
+
+    .event-item.canceled .event-time {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .absent-badge {
+      display: inline-block;
+      background: var(--red);
+      color: var(--paper);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      text-transform: uppercase;
+      margin-top: 4px;
+      letter-spacing: 0.03em;
+    }
+
+    .event-time {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .event-subject {
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .event-sub {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .event-room {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 4px 7px;
+      white-space: nowrap;
+    }
+
+    .event-item.personal .event-room {
+      background: var(--orange);
+      color: var(--ink);
+    }
+
+    .del-btn {
+      background: transparent;
+      border: 1px solid var(--red);
+      color: var(--red);
+      padding: 2px 6px;
+      font-size: 0.7rem;
+      margin-left: 6px;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 10, 9, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--paper);
+      color: var(--ink);
+      border: 2px solid var(--paper);
+      box-shadow: 8px 8px 0 var(--red);
+      width: 100%;
+      max-width: 440px;
+      padding: 18px;
+    }
+
+    .modal h2 {
+      font-family: 'Archivo Black', sans-serif;
+      text-transform: uppercase;
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 2px solid var(--ink);
+      background: #fff;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--ink);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .empty-msg {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      padding: 16px;
+      border: 2px dashed var(--paper);
+      text-align: center;
+      opacity: 0.8;
+    }
+  </style>
 </head>
-<body class="min-h-screen antialiased riso-grain selection:bg-crimson selection:text-paper">
-
-    <!-- =====================================================================
-         EN-TÊTE ZINE / SOUND-SYSTEM
-         ===================================================================== -->
-    <header class="sticky top-0 z-30 bg-ink/95 backdrop-blur border-b-2 border-paper">
-        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-            <!-- Marque Zine -->
-            <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 bg-crimson border-2 border-paper shadow-zine-orange flex items-center justify-center shrink-0 -rotate-2">
-                    <span class="font-display text-paper text-lg leading-none">D/P</span>
-                </div>
-                <div class="truncate">
-                    <div class="flex items-center gap-2">
-                        <span class="font-display tracking-wider text-lg sm:text-xl text-paper uppercase">DUB/PLAN</span>
-                        <span class="text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 bg-dub text-ink border border-paper">BTS SIO</span>
-                    </div>
-                    <p id="header-today-date" class="text-[11px] font-mono text-tangerine uppercase truncate"></p>
-                </div>
-            </div>
-
-            <!-- Actions Header : Sync Pronote + Notifs iPhone + Ajout RDV -->
-            <div class="flex items-center gap-2 shrink-0">
-                <button onclick="fetchPronoteEdt(true)" id="btn-sync-pronote" class="flex items-center gap-1.5 px-2.5 py-2 bg-charcoal hover:bg-dub hover:text-ink border-2 border-dub text-dub font-mono text-[11px] font-bold uppercase transition active:translate-y-0.5" title="Synchroniser avec Pronote">
-                    <i data-lucide="refresh-cw" id="sync-icon" class="w-3.5 h-3.5"></i>
-                    <span class="hidden md:inline">Sync Pronote</span>
-                </button>
-
-                <button onclick="openNotifModal()" class="relative flex items-center gap-1.5 px-2.5 py-2 bg-paper text-ink hover:bg-tangerine hover:text-ink border-2 border-paper font-mono text-[11px] font-bold uppercase shadow-zine-red transition active:translate-y-0.5">
-                    <i data-lucide="bell-ring" class="w-3.5 h-3.5 text-crimson"></i>
-                    <span class="hidden sm:inline">Notifs iOS</span>
-                </button>
-
-                <button onclick="openModal()" class="flex items-center gap-1 bg-crimson hover:bg-tangerine text-paper hover:text-ink font-display text-xs uppercase px-3 py-2 border-2 border-paper shadow-zine-dub transition active:translate-y-0.5 cursor-pointer">
-                    <i data-lucide="plus" class="w-4 h-4 stroke-[3]"></i>
-                    <span>RDV</span>
-                </button>
-            </div>
-        </div>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <div class="brand">DUB<span class="red">/</span>PLAN <span class="green">//</span> <span class="orange">ZINE</span></div>
+        <div id="syncStatus" class="sync-badge offline"><span class="dot"></span> CHARGEMENT...</div>
+      </div>
+      <div class="toolbar">
+        <button class="btn-green" onclick="openAddModal()">+ Ajouter RDV</button>
+        <button class="btn-orange" onclick="openIcsModal()">Notifs iPhone (.ics)</button>
+        <button onclick="loadData(true)">Actualiser EDT</button>
+      </div>
     </header>
 
-    <!-- =====================================================================
-         CONTENU PRINCIPAL
-         ===================================================================== -->
-    <main class="max-w-5xl mx-auto px-4 pt-5 sm:pt-7 space-y-9">
-
-        <!-- BARRE D'ÉTAT PRONOTE LIVE / BASE STATIQUE -->
-        <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 bg-charcoal border-2 border-paper/30 font-mono text-xs">
-            <div class="flex items-center gap-2">
-                <span id="pronote-status-dot" class="w-2.5 h-2.5 bg-tangerine inline-block animate-pulse-hard"></span>
-                <span id="pronote-status-text" class="font-bold uppercase text-tangerine">MODE BASE STATIQUE (HORAIRES OFFICIELS)</span>
-            </div>
-            <div class="flex items-center gap-3 text-[11px] text-paper/70">
-                <span>POITEVINEAU LORIS • LOUIS ARMAND</span>
-                <button onclick="openSetupModal()" class="underline text-dub hover:text-paper font-bold uppercase cursor-pointer">
-                    Config Robot Pronote
-                </button>
-            </div>
+    <div id="heroBanner" class="hero-card">
+      <div class="hero-tag">PROCHAIN CRÉNEAU ACTIF</div>
+      <div class="hero-main">
+        <div>
+          <div id="heroTitle" class="hero-title">Analyse de l'emploi du temps...</div>
+          <div id="heroMeta" class="hero-meta"></div>
         </div>
-
-        <!-- =====================================================================
-             CARTE PAPIER BRUT : PROCHAIN COURS / RDV + COMPTE À REBOURS EN DIRECT
-             ===================================================================== -->
-        <section id="next-event-banner" class="bg-paper text-ink border-2 border-paper shadow-zine-red p-4 sm:p-6 crop-marks">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="space-y-1.5">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-crimson text-paper font-mono text-[11px] font-bold uppercase border border-ink">
-                            <span class="w-2 h-2 bg-paper animate-pulse-hard"></span>
-                            NEXT TRACK // PROCHAIN CRÉNEAU
-                        </span>
-                        <span id="next-event-day-tag" class="font-mono text-xs font-bold uppercase px-2 py-0.5 bg-ink text-paper">
-                            Aujourd'hui
-                        </span>
-                        <span id="next-event-mod-badge" class="hidden font-mono text-[11px] font-bold uppercase px-2 py-0.5 bg-tangerine text-ink border border-ink">
-                            MODIFIÉ
-                        </span>
-                    </div>
-
-                    <h2 id="next-event-title" class="font-display text-xl sm:text-2xl text-ink uppercase tracking-tight leading-tight">
-                        Chargement du planning...
-                    </h2>
-
-                    <div class="flex flex-wrap items-center gap-3 font-mono text-xs sm:text-sm font-bold">
-                        <span id="next-event-time" class="px-2 py-0.5 bg-ink text-dub">--:--</span>
-                        <span id="next-event-room" class="flex items-center gap-1.5 px-2 py-0.5 bg-tangerine text-ink border border-ink">
-                            <i data-lucide="door-open" class="w-4 h-4"></i>
-                            <span>SALLE --</span>
-                        </span>
-                        <span id="next-event-prof" class="text-ink/80 text-xs"></span>
-                    </div>
-                </div>
-
-                <!-- Décompte & Test Alerte -->
-                <div class="flex items-center justify-between sm:justify-end gap-3 pt-3 sm:pt-0 border-t-2 sm:border-t-0 border-ink/20">
-                    <div class="bg-ink text-paper border-2 border-ink shadow-zine-orange px-4 py-2 text-right">
-                        <span class="block font-mono text-[10px] uppercase tracking-widest text-tangerine">DÉPART DANS</span>
-                        <span id="next-event-countdown" class="font-mono font-bold text-lg sm:text-xl text-dub tracking-tight">
-                            --h --m
-                        </span>
-                    </div>
-                    <button onclick="triggerTestNotification()" class="p-3.5 bg-dub hover:bg-crimson text-ink hover:text-paper border-2 border-ink shadow-zine transition active:translate-y-0.5" title="Tester la notification maintenant">
-                        <i data-lucide="bell-ring" class="w-5 h-5"></i>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- =====================================================================
-             SECTION 1 (PREMIÈRE PAGE) : UNIQUEMENT LES JOURS AVEC COURS OU RDV
-             ===================================================================== -->
-        <section id="section-prioritaire" class="space-y-5">
-            <div class="flex flex-col gap-4 border-b-2 border-paper pb-4">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                    <div>
-                        <span class="font-mono text-xs font-bold uppercase tracking-widest text-dub">
-                            /// 01. LINE-UP PRIORITAIRE
-                        </span>
-                        <h1 class="font-display text-2xl sm:text-4xl text-paper uppercase tracking-tight mt-0.5">
-                            JOURS ACTIFS & COURS
-                        </h1>
-                        <p class="font-mono text-xs text-paper/75 mt-1">
-                            Seuls les jours avec cours ou rendez-vous s'affichent ici. Les jours vides sont masqués.
-                        </p>
-                    </div>
-
-                    <!-- Sélecteur Semestre 1 / Semestre 2 (Base statique) -->
-                    <div class="flex items-center bg-charcoal p-1 border-2 border-paper self-start sm:self-auto">
-                        <button onclick="setSemester(1)" id="btn-sem-1" class="px-3 py-1.5 font-mono text-xs font-bold uppercase transition cursor-pointer">
-                            SEM 1
-                        </button>
-                        <button onclick="setSemester(2)" id="btn-sem-2" class="px-3 py-1.5 font-mono text-xs font-bold uppercase transition cursor-pointer">
-                            SEM 2
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Filtres & Sync iPhone -->
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <select id="filter-category" onchange="renderAll()" class="bg-charcoal border-2 border-paper font-mono text-xs font-bold text-paper px-3 py-2 focus:outline-none focus:border-dub cursor-pointer">
-                            <option value="all">TOUT AFFICHER (COURS + RDV)</option>
-                            <option value="cours">COURS BTS UNIQUEMENT</option>
-                            <option value="rdv">MES RDV PERSO UNIQUEMENT</option>
-                            <option value="travail">PROJETS / CODE</option>
-                            <option value="urgent">URGENT / DS</option>
-                        </select>
-
-                        <button onclick="toggleCoursesEnabled()" id="toggle-courses-btn" class="px-3 py-2 bg-dub text-ink border-2 border-paper font-mono text-xs font-bold uppercase flex items-center gap-1.5 transition">
-                            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
-                            <span id="toggle-courses-label">COURS ACTIFS</span>
-                        </button>
-                    </div>
-
-                    <button onclick="exportToAppleCalendar()" class="flex items-center gap-1.5 px-3.5 py-2 bg-tangerine hover:bg-paper text-ink border-2 border-paper shadow-zine-red font-mono text-xs font-bold uppercase transition active:translate-y-0.5">
-                        <i data-lucide="calendar-arrow-up" class="w-4 h-4"></i>
-                        <span>SYNC IPHONE (.ICS)</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Liste des jours contenant au moins 1 événement -->
-            <div id="active-days-container" class="space-y-6">
-                <!-- Généré dynamiquement -->
-            </div>
-        </section>
-
-        <!-- =====================================================================
-             SECTION 2 : CALENDRIER MENSUEL INTERACTIF
-             ===================================================================== -->
-        <section id="section-calendrier" class="pt-6 border-t-2 border-paper space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-tangerine">
-                        /// 02. VUE GLOBALE
-                    </span>
-                    <h2 class="font-display text-2xl sm:text-3xl text-paper uppercase flex items-center gap-2.5 mt-0.5">
-                        <span>CALENDRIER MENSUEL</span>
-                    </h2>
-                </div>
-
-                <!-- Navigation Mois -->
-                <div class="flex items-center gap-1 bg-charcoal p-1 border-2 border-paper self-start sm:self-auto">
-                    <button onclick="changeMonth(-1)" class="p-2 hover:bg-crimson text-paper transition" title="Mois précédent">
-                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                    </button>
-                    <span id="calendar-month-label" class="px-3 font-mono font-bold text-xs sm:text-sm uppercase min-w-[150px] text-center text-paper">
-                        DÉCEMBRE 2026
-                    </span>
-                    <button onclick="changeMonth(1)" class="p-2 hover:bg-crimson text-paper transition" title="Mois suivant">
-                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                    </button>
-                    <button onclick="goToToday()" class="ml-1 px-2.5 py-1.5 bg-dub text-ink font-mono text-xs font-bold uppercase hover:bg-paper transition">
-                        AUJ.
-                    </button>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <!-- Grille Calendrier -->
-                <div class="lg:col-span-7 bg-charcoal border-2 border-paper shadow-zine-orange p-4 sm:p-5">
-                    <div class="grid grid-cols-7 gap-1.5 text-center mb-2 font-mono text-xs font-bold">
-                        <div class="py-1 text-paper">LUN</div>
-                        <div class="py-1 text-paper">MAR</div>
-                        <div class="py-1 text-paper">MER</div>
-                        <div class="py-1 text-paper">JEU</div>
-                        <div class="py-1 text-paper">VEN</div>
-                        <div class="py-1 text-crimson">SAM</div>
-                        <div class="py-1 text-crimson">DIM</div>
-                    </div>
-
-                    <div id="calendar-grid" class="grid grid-cols-7 gap-1.5">
-                        <!-- Cases JS -->
-                    </div>
-
-                    <div class="mt-4 pt-3 border-t border-paper/20 flex flex-wrap items-center gap-4 font-mono text-[11px] text-paper/80">
-                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-dub inline-block"></span> COURS BTS</span>
-                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-crimson inline-block"></span> RDV PERSO</span>
-                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-tangerine inline-block"></span> MODIFIÉ</span>
-                    </div>
-                </div>
-
-                <!-- Détail du jour sélectionné -->
-                <div class="lg:col-span-5 bg-paper text-ink border-2 border-paper shadow-zine-dub p-5 space-y-4">
-                    <div class="flex items-start justify-between gap-2 border-b-2 border-ink pb-3">
-                        <div>
-                            <span class="font-mono text-[11px] font-bold uppercase text-crimson">FOCUS DATE</span>
-                            <h3 id="selected-day-title" class="font-display text-lg text-ink uppercase mt-0.5">
-                                LUNDI 14 DÉCEMBRE
-                            </h3>
-                        </div>
-                        <button onclick="openModalWithSelectedDate()" class="flex items-center gap-1 px-3 py-1.5 bg-ink text-paper hover:bg-crimson font-mono text-xs font-bold uppercase transition shrink-0">
-                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                            <span>RDV</span>
-                        </button>
-                    </div>
-
-                    <div id="selected-day-events" class="space-y-2.5 min-h-[160px]">
-                        <!-- Liste du jour -->
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- =====================================================================
-         BARRE DE NAVIGATION MOBILE BASSE (IPHONE 15)
-         ===================================================================== -->
-    <nav class="fixed bottom-0 inset-x-0 z-30 bg-ink border-t-2 border-paper sm:hidden" style="padding-bottom: env(safe-area-inset-bottom);">
-        <div class="grid grid-cols-4 h-16 font-mono">
-            <button onclick="scrollToSection('section-prioritaire')" class="flex flex-col items-center justify-center gap-1 text-dub font-bold">
-                <i data-lucide="flame" class="w-5 h-5"></i>
-                <span class="text-[10px] uppercase">À VENIR</span>
-            </button>
-            <button onclick="scrollToSection('section-calendrier')" class="flex flex-col items-center justify-center gap-1 text-paper hover:text-tangerine">
-                <i data-lucide="calendar" class="w-5 h-5"></i>
-                <span class="text-[10px] uppercase">MOIS</span>
-            </button>
-            <button onclick="openNotifModal()" class="flex flex-col items-center justify-center gap-1 text-paper hover:text-crimson">
-                <i data-lucide="bell" class="w-5 h-5"></i>
-                <span class="text-[10px] uppercase">NOTIFS</span>
-            </button>
-            <button onclick="openModal()" class="flex flex-col items-center justify-center gap-1 bg-crimson text-paper font-bold">
-                <i data-lucide="plus-square" class="w-5 h-5"></i>
-                <span class="text-[10px] uppercase">+ RDV</span>
-            </button>
-        </div>
-    </nav>
-
-    <!-- =====================================================================
-         MODALE NOTIFICATIONS & EXPORT IPHONE 15
-         ===================================================================== -->
-    <div id="notif-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-black/85 backdrop-blur-sm">
-        <div class="bg-paper text-ink border-2 border-paper shadow-zine-red w-full max-w-lg max-h-[90vh] overflow-y-auto">
-            <div class="sticky top-0 z-10 px-5 py-4 bg-ink text-paper border-b-2 border-paper flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="smartphone" class="w-5 h-5 text-dub"></i>
-                    <h3 class="font-display text-base uppercase">ALERTES COURS • IPHONE 15</h3>
-                </div>
-                <button onclick="closeNotifModal()" class="p-1 text-paper hover:text-crimson transition">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <div class="p-5 space-y-4">
-                <div class="p-4 bg-paperdark border-2 border-ink space-y-2">
-                    <div class="flex items-center justify-between">
-                        <label for="notif-lead-time" class="font-mono text-xs font-bold uppercase">RAPPEL AVANT CHAQUE COURS</label>
-                        <select id="notif-lead-time" onchange="saveNotifSettings()" class="bg-ink text-dub font-mono text-xs font-bold px-3 py-1.5 border border-ink focus:outline-none">
-                            <option value="5">5 MIN AVANT</option>
-                            <option value="10">10 MIN AVANT</option>
-                            <option value="15" selected>15 MIN AVANT</option>
-                            <option value="20">20 MIN AVANT</option>
-                            <option value="30">30 MIN AVANT</option>
-                        </select>
-                    </div>
-                    <p class="font-mono text-[11px] text-ink/80">
-                        Les cours marqués « ANNULÉ » par Pronote sont automatiquement exclus des rappels.
-                    </p>
-                </div>
-
-                <div class="p-4 bg-ink text-paper border-2 border-ink shadow-zine-dub space-y-3">
-                    <span class="inline-block font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-dub text-ink">
-                        100% FIABLE ÉCRAN VERROUILLÉ IPHONE 15
-                    </span>
-                    <h4 class="font-display text-base uppercase">SYNCHRONISER AVEC CALENDRIER APPLE</h4>
-                    <p class="font-mono text-xs text-paper/80 leading-relaxed">
-                        Génère votre emploi du temps avec les alarmes intégrées (nom du cours + salle) jusqu'en juin 2027 pour recevoir les notifications iOS même application fermée.
-                    </p>
-                    <button onclick="exportToAppleCalendar()" class="w-full py-3 bg-crimson hover:bg-tangerine text-paper hover:text-ink font-display text-xs uppercase border-2 border-paper transition flex items-center justify-center gap-2">
-                        <i data-lucide="download" class="w-4 h-4"></i>
-                        <span>TÉLÉCHARGER LE FICHIER .ICS IPHONE</span>
-                    </button>
-                </div>
-
-                <div class="p-4 bg-paperdark border-2 border-ink space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <h4 class="font-mono text-xs font-bold uppercase">TESTER UNE ALERTE EN DIRECT</h4>
-                        <span id="permission-badge" class="font-mono text-[10px] font-bold px-2 py-0.5 bg-tangerine text-ink">PRÊT</span>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button onclick="requestNotificationPermission()" class="py-2 px-3 bg-ink text-paper hover:bg-dub hover:text-ink font-mono text-xs font-bold uppercase transition">
-                            AUTORISER WEB NOTIFS
-                        </button>
-                        <button onclick="triggerTestNotification()" class="py-2 px-3 bg-tangerine text-ink border border-ink font-mono text-xs font-bold uppercase transition">
-                            SIMULER UNE ALERTE
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <div id="heroCountdown" class="countdown-box">--:--</div>
+      </div>
     </div>
 
-    <!-- =====================================================================
-         MODALE CONFIGURATION ROBOT PRONOTE (GITHUB ACTIONS)
-         ===================================================================== -->
-    <div id="setup-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-black/85 backdrop-blur-sm">
-        <div class="bg-paper text-ink border-2 border-paper shadow-zine-dub w-full max-w-lg max-h-[90vh] overflow-y-auto">
-            <div class="sticky top-0 z-10 px-5 py-4 bg-ink text-paper border-b-2 border-paper flex items-center justify-between">
-                <h3 class="font-display text-base uppercase text-dub">Liaison Pronote Automatique</h3>
-                <button onclick="closeSetupModal()" class="p-1 text-paper hover:text-crimson">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <div class="p-5 space-y-3 font-mono text-xs leading-relaxed">
-                <p class="font-bold">Cette application lit automatiquement le fichier <code class="bg-ink text-dub px-1.5 py-0.5">./edt.json</code> à chaque ouverture.</p>
-                <ol class="list-decimal list-inside space-y-2 bg-paperdark p-3.5 border-2 border-ink">
-                    <li>Créez un dépôt GitHub gratuit avec <strong>index.html</strong>, <strong>sync_pronote.py</strong> et <strong>.github/workflows/sync.yml</strong>.</li>
-                    <li>Ajoutez vos identifiants Pronote dans <strong>Settings &gt; Secrets and variables &gt; Actions</strong> (<code class="font-bold">PRONOTE_URL</code>, <code class="font-bold">PRONOTE_USER</code>, <code class="font-bold">PRONOTE_PASS</code>).</li>
-                    <li>Activez <strong>GitHub Pages</strong> sur le dépôt : votre site <code class="font-bold">https://pseudo.github.io/depot</code> mettra à jour <code>edt.json</code> automatiquement toutes les heures !</li>
-                </ol>
-            </div>
+    <div class="section-title">01. JOURS ACTIFS (COURS & RDV)</div>
+    <div id="agendaContainer"></div>
+  </div>
+
+  <!-- MODAL AJOUT RDV -->
+  <div id="addModal" class="modal-backdrop">
+    <div class="modal">
+      <h2>Nouveau Rendez-vous</h2>
+      <div class="form-group">
+        <label>Titre du RDV</label>
+        <input type="text" id="rdvTitle" placeholder="Ex: Dentiste, Studio, Révision..." />
+      </div>
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" id="rdvDate" />
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="form-group">
+          <label>Début</label>
+          <input type="time" id="rdvStart" value="17:00" />
         </div>
-    </div>
-
-    <!-- =====================================================================
-         MODALE AJOUT / MODIFICATION RDV PERSONNEL
-         ===================================================================== -->
-    <div id="event-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-black/85 backdrop-blur-sm">
-        <div class="bg-paper text-ink border-2 border-paper shadow-zine-orange w-full max-w-lg overflow-hidden">
-            <div class="px-5 py-4 bg-ink text-paper border-b-2 border-paper flex items-center justify-between">
-                <h3 id="modal-title" class="font-display text-base uppercase">NOUVEAU RENDEZ-VOUS</h3>
-                <button onclick="closeModal()" class="p-1 text-paper hover:text-crimson transition">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <form id="event-form" onsubmit="handleFormSubmit(event)" class="p-5 space-y-4 font-mono">
-                <input type="hidden" id="event-id">
-
-                <div>
-                    <label for="event-title" class="block text-xs font-bold uppercase mb-1">TITRE DU RDV *</label>
-                    <input type="text" id="event-title" required placeholder="Ex: Session Studio, Révision PPE, Dentiste..."
-                        class="w-full bg-white border-2 border-ink px-3.5 py-2.5 text-sm text-ink font-bold focus:outline-none focus:border-crimson">
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label for="event-date" class="block text-xs font-bold uppercase mb-1">DATE *</label>
-                        <input type="date" id="event-date" required
-                            class="w-full bg-white border-2 border-ink px-3.5 py-2 text-sm text-ink font-bold focus:outline-none focus:border-crimson">
-                    </div>
-                    <div>
-                        <label for="event-category" class="block text-xs font-bold uppercase mb-1">CATÉGORIE</label>
-                        <select id="event-category"
-                            class="w-full bg-white border-2 border-ink px-3.5 py-2 text-sm text-ink font-bold focus:outline-none focus:border-crimson">
-                            <option value="perso">PERSO / SOUND</option>
-                            <option value="travail">PROJET / CODE</option>
-                            <option value="urgent">URGENT / EXAM</option>
-                            <option value="sante">SPORT / SANTÉ</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label for="event-start" class="block text-xs font-bold uppercase mb-1">DÉBUT *</label>
-                        <input type="time" id="event-start" required value="17:30"
-                            class="w-full bg-white border-2 border-ink px-3.5 py-2 text-sm text-ink font-bold focus:outline-none focus:border-crimson">
-                    </div>
-                    <div>
-                        <label for="event-end" class="block text-xs font-bold uppercase mb-1">FIN *</label>
-                        <input type="time" id="event-end" required value="18:30"
-                            class="w-full bg-white border-2 border-ink px-3.5 py-2 text-sm text-ink font-bold focus:outline-none focus:border-crimson">
-                    </div>
-                </div>
-
-                <div>
-                    <label for="event-location" class="block text-xs font-bold uppercase mb-1">SALLE / LIEU</label>
-                    <input type="text" id="event-location" placeholder="Ex: F001-DEV1, CDI, Paris..."
-                        class="w-full bg-white border-2 border-ink px-3.5 py-2.5 text-sm text-ink font-bold focus:outline-none focus:border-crimson">
-                </div>
-
-                <div class="pt-3 flex items-center justify-end gap-2 border-t-2 border-ink/20">
-                    <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs font-bold uppercase hover:bg-ink/10 transition">
-                        ANNULER
-                    </button>
-                    <button type="submit" class="px-5 py-2.5 text-xs font-display uppercase bg-crimson text-paper border-2 border-ink shadow-zine hover:bg-dub hover:text-ink transition">
-                        ENREGISTRER
-                    </button>
-                </div>
-            </form>
+        <div class="form-group">
+          <label>Fin</label>
+          <input type="time" id="rdvEnd" value="18:00" />
         </div>
+      </div>
+      <div class="form-group">
+        <label>Lieu / Note</label>
+        <input type="text" id="rdvRoom" placeholder="Ex: Paris 14e, Maison..." />
+      </div>
+      <div class="modal-actions">
+        <button onclick="closeAddModal()" style="color:var(--ink); border-color:var(--ink);">Annuler</button>
+        <button class="btn-green" onclick="saveRdv()">Enregistrer</button>
+      </div>
     </div>
+  </div>
 
-    <!-- =====================================================================
-         MODALE CONFIRMATION DE SUPPRESSION
-         ===================================================================== -->
-    <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
-        <div class="bg-paper text-ink border-2 border-paper shadow-zine-red w-full max-w-sm p-5 space-y-4">
-            <h3 class="font-display text-lg uppercase text-crimson">SUPPRIMER CE RDV ?</h3>
-            <p id="delete-modal-desc" class="font-mono text-xs text-ink/80">Cette action retirera définitivement cet événement.</p>
-            <div class="flex items-center justify-end gap-2 pt-2 font-mono">
-                <button onclick="closeDeleteModal()" class="px-4 py-2 text-xs font-bold uppercase hover:bg-ink/10">
-                    GARDER
-                </button>
-                <button id="confirm-delete-btn" class="px-4 py-2 text-xs font-bold uppercase bg-crimson text-paper border-2 border-ink">
-                    SUPPRIMER
-                </button>
-            </div>
-        </div>
+  <!-- MODAL EXPORT ICS IPHONE -->
+  <div id="icsModal" class="modal-backdrop">
+    <div class="modal">
+      <h2>Alertes iPhone 15 (.ics)</h2>
+      <p style="font-size:0.85rem; margin-bottom:12px; line-height:1.4;">
+        Exporte uniquement tes <strong>cours maintenus</strong> (les profs absents sont ignorés) et tes RDV vers l'app <strong>Calendrier Apple</strong> avec notification sur l'écran verrouillé.
+      </p>
+      <div class="form-group">
+        <label>Rappel avant chaque cours</label>
+        <select id="alarmMinutes">
+          <option value="10">10 minutes avant</option>
+          <option value="15" selected>15 minutes avant</option>
+          <option value="30">30 minutes avant</option>
+          <option value="60">1 heure avant</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button onclick="closeIcsModal()" style="color:var(--ink); border-color:var(--ink);">Fermer</button>
+        <button class="btn-orange" onclick="downloadICS()">Télécharger .ics</button>
+      </div>
     </div>
+  </div>
 
-    <!-- Bannière Alerte Notification Intégrée -->
-    <div id="inapp-alert" class="fixed top-20 inset-x-4 sm:inset-x-auto sm:right-5 sm:w-96 z-50 -translate-y-44 opacity-0 pointer-events-none transition-all duration-300">
-        <div class="bg-paper text-ink border-2 border-ink shadow-zine-red p-4 flex items-start gap-3">
-            <div class="w-10 h-10 bg-crimson text-paper border border-ink flex items-center justify-center shrink-0">
-                <i data-lucide="bell-ring" class="w-5 h-5"></i>
-            </div>
-            <div class="flex-1 min-w-0 font-mono">
-                <div class="flex items-center justify-between">
-                    <span class="text-[10px] font-bold uppercase bg-dub text-ink px-1.5">ALERTE COURS</span>
-                    <button onclick="hideInAppAlert()" class="text-ink hover:text-crimson pointer-events-auto">
-                        <i data-lucide="x" class="w-4 h-4"></i>
-                    </button>
-                </div>
-                <h4 id="inapp-alert-title" class="font-display text-sm uppercase mt-1 truncate">MATHEMATIQUES</h4>
-                <p id="inapp-alert-body" class="text-xs font-bold mt-0.5">Début à 11h20 • Salle F003</p>
-            </div>
-        </div>
-    </div>
+  <script>
+    // Grille de secours BTS SIO Lycée Louis Armand si edt.json indisponible
+    const FALLBACK_WEEK = {
+      1: [
+        { start: "09:05", end: "10:05", subject: "AT. PROFESSIONNALIS.", room: "F001-DEV1", teacher: "SIMON M." },
+        { start: "10:20", end: "13:30", subject: "BLOC B1", room: "F001-DEV1", teacher: "GILLOT A." },
+        { start: "14:30", end: "15:40", subject: "CULTURE GENE. ET EXPR.", room: "A107", teacher: "BRUHIER A." },
+        { start: "15:40", end: "16:40", subject: "ACCOMPAGNEMT. PERSO.", room: "A107", teacher: "BRUHIER A." }
+      ],
+      2: [
+        { start: "09:05", end: "12:20", subject: "BLOC B1", room: "E010-RES1", teacher: "MARTEL E." },
+        { start: "12:20", end: "13:30", subject: "CULT. ECO JUR. MANAG.", room: "A315", teacher: "GARRACH B." },
+        { start: "14:30", end: "16:40", subject: "BLOC B1", room: "E010-RES1", teacher: "IZI A." },
+        { start: "16:40", end: "17:40", subject: "CULT. ECO JUR. MANAG.", room: "A318-TDSI", teacher: "GARRACH B." }
+      ],
+      3: [
+        { start: "08:05", end: "09:05", subject: "PARC. CERTIF. COMPL.", room: "A318-TDSI", teacher: "MARTEL E." },
+        { start: "09:05", end: "10:05", subject: "CULTURE GENE. ET EXPR.", room: "A101", teacher: "BRUHIER A." },
+        { start: "10:20", end: "11:20", subject: "MATHEMATIQUES", room: "F003", teacher: "PHAM A." },
+        { start: "11:20", end: "12:20", subject: "CULTURE GENE. ET EXPR.", room: "A101", teacher: "BRUHIER A." },
+        { start: "13:30", end: "15:40", subject: "ANGLAIS LV1", room: "A103", teacher: "RAYSON K." },
+        { start: "15:40", end: "17:40", subject: "BLOC B3", room: "F001-DEV1", teacher: "GILLOT A." }
+      ],
+      4: [
+        { start: "09:05", end: "11:20", subject: "BLOC B3", room: "F001-DEV1", teacher: "GILLOT A." },
+        { start: "11:20", end: "13:30", subject: "BLOC B1", room: "E010-RES1", teacher: "MARTEL E." },
+        { start: "14:30", end: "17:40", subject: "AT. PROFESSIONNALIS.", room: "F001-DEV1", teacher: "SIMON M." },
+        { start: "17:40", end: "18:30", subject: "MATHEMATIQUES", room: "A318-TDSI", teacher: "PHAM A." }
+      ],
+      5: [
+        { start: "10:20", end: "13:30", subject: "CULT. ECO JUR. MANAG.", room: "A318-TDSI", teacher: "GARRACH B." },
+        { start: "14:30", end: "15:40", subject: "MATHEMATIQUES", room: "A315", teacher: "PHAM A." },
+        { start: "15:40", end: "16:40", subject: "ANGLAIS LV1", room: "A315", teacher: "RAYSON K." }
+      ]
+    };
 
-    <!-- Toast discret -->
-    <div id="toast" class="fixed bottom-20 sm:bottom-5 right-5 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
-        <div class="bg-ink text-paper border-2 border-dub shadow-zine-dub px-4 py-3 font-mono text-xs font-bold flex items-center gap-2.5">
-            <span class="w-2.5 h-2.5 bg-dub inline-block"></span>
-            <span id="toast-message">OK</span>
-        </div>
-    </div>
+    let allEvents = [];
 
-    <!-- =====================================================================
-         JAVASCRIPT : EMPLOI DU TEMPS EXACT + FUSION PRONOTE LIVE + EXPORT .ICS
-         ===================================================================== -->
-    <script>
-        const STORAGE_KEY = 'dubplan_rdv_loris_v3';
-        const SETTINGS_KEY = 'dubplan_settings_loris_v3';
+    function toDateStr(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
 
-        // =====================================================================
-        // EMPLOI DU TEMPS OFFICIEL CALIBRÉ À LA MINUTE PRÈS (CAPTURE GRILLE)
-        // =====================================================================
-        const WEEKLY_TIMETABLE = [
-            // --- LUNDI (1) ---
-            { id: 'c-lun-1', dayOfWeek: 1, startTime: '09:05', endTime: '10:05', title: 'AT. PROFESSIONNALIS.', prof: 'SIMON M.', room: 'F001-DEV1', semester: 1 },
-            { id: 'c-lun-2', dayOfWeek: 1, startTime: '10:20', endTime: '13:30', title: 'B1 (Bloc 1)', prof: 'GILLOT A.', room: 'F001-DEV1', semester: 1 },
-            { id: 'c-lun-3', dayOfWeek: 1, startTime: '14:30', endTime: '15:40', title: 'CULTURE GENE. ET EXPR', prof: 'BRUHIER A.', room: 'A107', semester: 0 },
-            { id: 'c-lun-4', dayOfWeek: 1, startTime: '15:40', endTime: '16:40', title: 'ACCOMPAGNEMT. PERSO.', prof: 'BRUHIER A.', room: 'A107', semester: 0 },
+    function getPersonalRdvs() {
+      try {
+        return JSON.parse(localStorage.getItem('dubplan_rdvs') || '[]');
+      } catch { return []; }
+    }
 
-            // --- MARDI (2) ---
-            { id: 'c-mar-1', dayOfWeek: 2, startTime: '09:05', endTime: '12:20', title: 'B1 (Bloc 1)', prof: 'MARTEL E.', room: 'E010-RES1', semester: 0 },
-            { id: 'c-mar-2', dayOfWeek: 2, startTime: '12:20', endTime: '13:30', title: 'CULT. ECO JUR. MANAG.', prof: 'GARRACH B.', room: 'A315', semester: 0 },
-            { id: 'c-mar-3a', dayOfWeek: 2, startTime: '14:30', endTime: '16:40', title: 'B1 (Bloc 1)', prof: 'MARTEL E.', room: 'E010-RES1', semester: 1 },
-            { id: 'c-mar-3b', dayOfWeek: 2, startTime: '14:30', endTime: '16:40', title: 'B1 (Bloc 1)', prof: 'IZI A.', room: 'E010-RES1', semester: 2 },
-            { id: 'c-mar-4', dayOfWeek: 2, startTime: '16:40', endTime: '17:40', title: 'CULT. ECO JUR. MANAG.', prof: 'GARRACH B.', room: 'A318-TDSI', semester: 0 },
+    function savePersonalRdvs(list) {
+      localStorage.setItem('dubplan_rdvs', JSON.stringify(list));
+    }
 
-            // --- MERCREDI (3) ---
-            { id: 'c-mer-1', dayOfWeek: 3, startTime: '08:05', endTime: '09:05', title: 'PARC. CERTIF. COMPL.', prof: 'MARTEL E.', room: 'A318-TDSI', semester: 0 },
-            { id: 'c-mer-2', dayOfWeek: 3, startTime: '09:05', endTime: '10:05', title: 'CULTURE GENE. ET EXPR', prof: 'BRUHIER A.', room: 'A101', semester: 0 },
-            { id: 'c-mer-3', dayOfWeek: 3, startTime: '10:20', endTime: '11:20', title: 'MATHEMATIQUES', prof: 'PHAM A.', room: 'F003', semester: 0 },
-            { id: 'c-mer-4', dayOfWeek: 3, startTime: '11:20', endTime: '12:20', title: 'CULTURE GENE. ET EXPR', prof: 'BRUHIER A.', room: 'A101', semester: 0 },
-            { id: 'c-mer-5', dayOfWeek: 3, startTime: '13:30', endTime: '15:40', title: 'ANGLAIS LV1', prof: 'RAYSON K.', room: 'A103', semester: 0 },
-            { id: 'c-mer-6', dayOfWeek: 3, startTime: '15:40', endTime: '17:40', title: 'B3 (Cybersécurité)', prof: 'GILLOT A.', room: 'F001-DEV1', semester: 0 },
-
-            // --- JEUDI (4) ---
-            { id: 'c-jeu-1', dayOfWeek: 4, startTime: '09:05', endTime: '11:20', title: 'B3 (Cybersécurité)', prof: 'GILLOT A.', room: 'F001-DEV1', semester: 1 },
-            { id: 'c-jeu-2', dayOfWeek: 4, startTime: '11:20', endTime: '13:30', title: 'B1 (Bloc 1)', prof: 'MARTEL E.', room: 'E010-RES1', semester: 1 },
-            { id: 'c-jeu-3', dayOfWeek: 4, startTime: '14:30', endTime: '17:40', title: 'AT. PROFESSIONNALIS.', prof: 'SIMON M.', room: 'F001-DEV1', semester: 1 },
-            { id: 'c-jeu-4', dayOfWeek: 4, startTime: '17:40', endTime: '18:30', title: 'MATHEMATIQUES', prof: 'PHAM A.', room: 'A318-TDSI', semester: 1 },
-
-            // --- VENDREDI (5) ---
-            { id: 'c-ven-1', dayOfWeek: 5, startTime: '10:20', endTime: '13:30', title: 'CULT. ECO JUR. MANAG.', prof: 'GARRACH B.', room: 'A318-TDSI', semester: 0 },
-            { id: 'c-ven-2', dayOfWeek: 5, startTime: '14:30', endTime: '15:40', title: 'MATHEMATIQUES', prof: 'PHAM A.', room: 'A315', semester: 0 },
-            { id: 'c-ven-3', dayOfWeek: 5, startTime: '15:40', endTime: '16:40', title: 'ANGLAIS LV1', prof: 'RAYSON K.', room: 'A315', semester: 0 }
-        ];
-
-        const CATEGORIES = {
-            cours:   { label: 'COURS BTS', badgeClass: 'bg-dub text-ink border-ink', barClass: 'bg-dub' },
-            travail: { label: 'PROJET / CODE', badgeClass: 'bg-tangerine text-ink border-ink', barClass: 'bg-tangerine' },
-            urgent:  { label: 'URGENT / DS', badgeClass: 'bg-crimson text-paper border-ink', barClass: 'bg-crimson' },
-            perso:   { label: 'PERSO / SOUND', badgeClass: 'bg-ink text-paper border-ink', barClass: 'bg-ink' },
-            sante:   { label: 'SPORT / SANTÉ', badgeClass: 'bg-dub text-ink border-ink', barClass: 'bg-dub' }
-        };
-
-        // État Pronote Live (chargé depuis ./edt.json)
-        let pronoteData = null; // { updated_at, range_start, range_end, lessons: [...] }
-        let pronoteLessonsByDate = {}; // { "YYYY-MM-DD": [...] }
-
-        function formatDateISO(dateObj) {
-            const y = dateObj.getFullYear();
-            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-            const d = String(dateObj.getDate()).padStart(2, '0');
-            return `${y}-${m}-${d}`;
-        }
-
-        function addDays(dateObj, days) {
-            const copy = new Date(dateObj);
-            copy.setDate(copy.getDate() + days);
-            return copy;
-        }
-
-        function parseISODate(isoStr) {
-            const [y, m, d] = isoStr.split('-').map(Number);
-            return new Date(y, m - 1, d);
-        }
-
-        const todayObj = new Date();
-        const todayISO = formatDateISO(todayObj);
-
-        let customAppointments = [];
-        let settings = {
-            semester: 1,
-            coursesEnabled: true,
-            leadTimeMinutes: 15
-        };
-
-        let currentMonthDate = new Date(todayObj.getFullYear(), todayObj.getMonth(), 1);
-        let selectedDateISO = todayISO;
-        let pendingDeleteId = null;
-        let notifiedEventKeys = new Set();
-
-        // =====================================================================
-        // SYNCHRONISATION AUTOMATIQUE AVEC ./edt.json (GÉNÉRÉ PAR GITHUB ACTIONS)
-        // =====================================================================
-        async function fetchPronoteEdt(manual = false) {
-            const icon = document.getElementById('sync-icon');
-            const dot = document.getElementById('pronote-status-dot');
-            const statusText = document.getElementById('pronote-status-text');
-
-            if (icon) icon.classList.add('animate-spin');
-
-            try {
-                const response = await fetch(`./edt.json?t=${Date.now()}`, { cache: 'no-store' });
-                if (!response.ok) throw new Error('edt.json introuvable');
-                const data = await response.json();
-
-                if (data && Array.isArray(data.lessons)) {
-                    pronoteData = data;
-                    pronoteLessonsByDate = {};
-
-                    data.lessons.forEach(lesson => {
-                        if (!pronoteLessonsByDate[lesson.date]) {
-                            pronoteLessonsByDate[lesson.date] = [];
-                        }
-                        pronoteLessonsByDate[lesson.date].push({
-                            id: lesson.id || `prn-${lesson.date}-${lesson.startTime}`,
-                            isCourse: true,
-                            isFromPronote: true,
-                            title: lesson.title,
-                            date: lesson.date,
-                            startTime: lesson.startTime,
-                            endTime: lesson.endTime,
-                            location: lesson.room || '',
-                            prof: lesson.prof || '',
-                            canceled: Boolean(lesson.canceled),
-                            status: lesson.status || '',
-                            category: 'cours'
-                        });
-                    });
-
-                    dot.className = 'w-2.5 h-2.5 bg-dub inline-block';
-                    const updatedLabel = data.updated_at ? ` • MAJ ${data.updated_at}` : '';
-                    statusText.className = 'font-bold uppercase text-dub';
-                    statusText.textContent = `PRONOTE LIVE CONNECTÉ${updatedLabel}`;
-
-                    if (manual) showToast('Synchronisation Pronote effectuée !');
-                }
-            } catch (err) {
-                // Bascule transparente sur l'emploi du temps officiel intégré
-                dot.className = 'w-2.5 h-2.5 bg-tangerine inline-block animate-pulse-hard';
-                statusText.className = 'font-bold uppercase text-tangerine';
-                statusText.textContent = 'MODE BASE STATIQUE (HORAIRES OFFICIELS BTS SIO)';
-                if (manual) showToast('edt.json non détecté — Base officielle active');
-            } finally {
-                if (icon) icon.classList.remove('animate-spin');
-                renderAll();
-            }
-        }
-
-        // Chargement / Sauvegarde localStorage
-        function loadState() {
-            try {
-                const rawRdv = localStorage.getItem(STORAGE_KEY);
-                if (rawRdv) customAppointments = JSON.parse(rawRdv);
-                const rawSettings = localStorage.getItem(SETTINGS_KEY);
-                if (rawSettings) settings = { ...settings, ...JSON.parse(rawSettings) };
-            } catch (e) {
-                console.error(e);
-            }
-            document.getElementById('notif-lead-time').value = String(settings.leadTimeMinutes);
-            updateSemesterButtons();
-            updateCoursesToggleUI();
-        }
-
-        function saveAppointments() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(customAppointments));
-        }
-
-        function saveSettings() {
-            localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-        }
-
-        function saveNotifSettings() {
-            settings.leadTimeMinutes = parseInt(document.getElementById('notif-lead-time').value, 10) || 15;
-            saveSettings();
-            showToast(`Rappel réglé à ${settings.leadTimeMinutes} min avant chaque cours`);
-        }
-
-        function setSemester(sem) {
-            settings.semester = sem;
-            saveSettings();
-            updateSemesterButtons();
-            renderAll();
-            showToast(`Semestre ${sem} sélectionné`);
-        }
-
-        function updateSemesterButtons() {
-            const b1 = document.getElementById('btn-sem-1');
-            const b2 = document.getElementById('btn-sem-2');
-            if (settings.semester === 1) {
-                b1.className = 'px-3 py-1.5 font-mono text-xs font-bold uppercase bg-crimson text-paper transition cursor-pointer';
-                b2.className = 'px-3 py-1.5 font-mono text-xs font-bold uppercase text-paper/70 hover:text-paper transition cursor-pointer';
-            } else {
-                b2.className = 'px-3 py-1.5 font-mono text-xs font-bold uppercase bg-crimson text-paper transition cursor-pointer';
-                b1.className = 'px-3 py-1.5 font-mono text-xs font-bold uppercase text-paper/70 hover:text-paper transition cursor-pointer';
-            }
-        }
-
-        function toggleCoursesEnabled() {
-            settings.coursesEnabled = !settings.coursesEnabled;
-            saveSettings();
-            updateCoursesToggleUI();
-            renderAll();
-        }
-
-        function updateCoursesToggleUI() {
-            const btn = document.getElementById('toggle-courses-btn');
-            const label = document.getElementById('toggle-courses-label');
-            if (settings.coursesEnabled) {
-                btn.className = 'px-3 py-2 bg-dub text-ink border-2 border-paper font-mono text-xs font-bold uppercase flex items-center gap-1.5 transition';
-                label.textContent = 'COURS ACTIFS';
-            } else {
-                btn.className = 'px-3 py-2 bg-charcoal text-paper/60 border-2 border-paper/40 font-mono text-xs font-bold uppercase flex items-center gap-1.5 transition';
-                label.textContent = 'COURS MASQUÉS';
-            }
-        }
-
-        // Récupère les événements d'un jour (Pronote Live prioritaire si dans la plage, sinon grille statique + RDV perso)
-        function getEventsForDate(isoDate) {
-            const dObj = parseISODate(isoDate);
-            const dayOfWeek = dObj.getDay();
-            const list = [];
-
-            if (settings.coursesEnabled) {
-                const isCoveredByPronote = pronoteData &&
-                    pronoteData.range_start &&
-                    pronoteData.range_end &&
-                    isoDate >= pronoteData.range_start &&
-                    isoDate <= pronoteData.range_end;
-
-                if (isCoveredByPronote) {
-                    const prnList = pronoteLessonsByDate[isoDate] || [];
-                    list.push(...prnList);
-                } else if (dayOfWeek >= 1 && dayOfWeek <= 5) {
-                    WEEKLY_TIMETABLE.forEach(course => {
-                        if (course.dayOfWeek === dayOfWeek && (course.semester === 0 || course.semester === settings.semester)) {
-                            list.push({
-                                id: `${course.id}-${isoDate}`,
-                                isCourse: true,
-                                isFromPronote: false,
-                                title: course.title,
-                                date: isoDate,
-                                startTime: course.startTime,
-                                endTime: course.endTime,
-                                location: course.room,
-                                prof: course.prof,
-                                canceled: false,
-                                status: '',
-                                category: 'cours'
-                            });
-                        }
-                    });
-                }
-            }
-
-            // Rendez-vous personnels
-            customAppointments.forEach(rdv => {
-                if (rdv.date === isoDate) {
-                    list.push({ ...rdv, isCourse: false, canceled: false, status: '' });
-                }
+    function buildFallbackEvents() {
+      const list = [];
+      const now = new Date();
+      for (let i = 0; i < 14; i++) {
+        const d = new Date(now);
+        d.setDate(now.getDate() + i);
+        const dow = d.getDay();
+        if (FALLBACK_WEEK[dow]) {
+          const ds = toDateStr(d);
+          FALLBACK_WEEK[dow].forEach(c => {
+            list.push({
+              date: ds,
+              start: c.start,
+              end: c.end,
+              subject: c.subject,
+              room: c.room,
+              teacher: c.teacher,
+              canceled: false,
+              status: "",
+              type: "course"
             });
-
-            return list.sort((a, b) => a.startTime.localeCompare(b.startTime));
+          });
         }
+      }
+      return list;
+    }
 
-        function getHumanDateLabel(isoDate) {
-            const target = parseISODate(isoDate);
-            const tomorrowISO = formatDateISO(addDays(todayObj, 1));
-            const dayAfterISO = formatDateISO(addDays(todayObj, 2));
-
-            const fullFormatted = target.toLocaleDateString('fr-FR', {
-                weekday: 'long',
-                day: 'numeric',
-                month: 'long'
-            });
-
-            if (isoDate === todayISO) return { badge: "AUJOURD'HUI", main: fullFormatted, isToday: true };
-            if (isoDate === tomorrowISO) return { badge: "DEMAIN", main: fullFormatted, isToday: false };
-            if (isoDate === dayAfterISO) return { badge: "APRÈS-DEMAIN", main: fullFormatted, isToday: false };
-
-            const diffTime = target.setHours(0,0,0,0) - new Date(todayObj).setHours(0,0,0,0);
-            const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
-            return { badge: `J+${diffDays}`, main: fullFormatted, isToday: false };
+    async function loadData(forceRefresh = false) {
+      const statusEl = document.getElementById('syncStatus');
+      let courses = [];
+      try {
+        const res = await fetch(`./edt.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (Array.isArray(data.courses) && data.courses.length > 0) {
+          courses = data.courses.map(c => {
+            const st = (c.status || '').trim();
+            const canceled = Boolean(c.canceled) || /absent|annul|libér|supprim/i.test(st);
+            return {
+              date: c.date,
+              start: c.start,
+              end: c.end,
+              subject: c.subject || 'Cours',
+              room: c.room || 'Salle ?',
+              teacher: c.teacher || '',
+              canceled: canceled,
+              status: st || (canceled ? 'Cours annulé' : ''),
+              type: 'course'
+            };
+          });
+          statusEl.className = 'sync-badge';
+          statusEl.innerHTML = `<span class="dot"></span> PRONOTE SYNC (${data.updated_at || 'OK'})`;
+        } else {
+          throw new Error('Vide');
         }
+      } catch (err) {
+        courses = buildFallbackEvents();
+        statusEl.className = 'sync-badge offline';
+        statusEl.innerHTML = `<span class="dot"></span> GRILLE BTS SIO (SECOURS)`;
+      }
 
-        // =====================================================================
-        // RENDU 1 : VUE PRIORITAIRE (JOURS AVEC COURS OU RDV UNIQUEMENT)
-        // =====================================================================
-        function renderActiveDays() {
-            const container = document.getElementById('active-days-container');
-            const filterCat = document.getElementById('filter-category').value;
+      const personal = getPersonalRdvs().map(r => ({ ...r, type: 'personal', canceled: false }));
+      allEvents = [...courses, ...personal].sort((a, b) => {
+        if (a.date !== b.date) return a.date.localeCompare(b.date);
+        return a.start.localeCompare(b.start);
+      });
 
-            const activeDays = [];
-            for (let i = 0; i < 21; i++) {
-                const dateObj = addDays(todayObj, i);
-                const iso = formatDateISO(dateObj);
-                let events = getEventsForDate(iso);
+      renderAgenda();
+      updateHero();
+    }
 
-                if (filterCat === 'cours') events = events.filter(e => e.isCourse);
-                else if (filterCat === 'rdv') events = events.filter(e => !e.isCourse);
-                else if (filterCat !== 'all') events = events.filter(e => e.category === filterCat);
+    function formatFrenchDate(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+    }
 
-                if (events.length > 0) activeDays.push({ iso, events });
-            }
+    function renderAgenda() {
+      const container = document.getElementById('agendaContainer');
+      const todayStr = toDateStr(new Date());
 
-            if (activeDays.length === 0) {
-                container.innerHTML = `
-                    <div class="bg-charcoal border-2 border-dashed border-paper/40 p-8 text-center space-y-3">
-                        <p class="font-display text-base uppercase text-paper">AUCUN CRÉNEAU TROUVÉ POUR CE FILTRE.</p>
-                        <button onclick="openModal()" class="inline-flex items-center gap-2 px-4 py-2 bg-crimson text-paper border-2 border-paper font-mono text-xs font-bold uppercase">
-                            <i data-lucide="plus" class="w-4 h-4"></i>
-                            <span>AJOUTER UN RDV</span>
-                        </button>
-                    </div>
-                `;
-                lucide.createIcons();
-                return;
-            }
+      // Ne garder que les jours >= aujourd'hui ayant au moins un événement
+      const futureEvents = allEvents.filter(ev => ev.date >= todayStr);
+      const grouped = {};
+      futureEvents.forEach(ev => {
+        if (!grouped[ev.date]) grouped[ev.date] = [];
+        grouped[ev.date].push(ev);
+      });
 
-            container.innerHTML = activeDays.map(({ iso, events }, dayIdx) => {
-                const info = getHumanDateLabel(iso);
-                const shadowClass = info.isToday ? 'shadow-zine-red' : (dayIdx % 2 === 0 ? 'shadow-zine-dub' : 'shadow-zine-orange');
-                const trackNum = String(dayIdx + 1).padStart(2, '0');
+      const dates = Object.keys(grouped).sort();
+      if (dates.length === 0) {
+        container.innerHTML = `<div class="empty-msg">AUCUN COURS OU RDV À VENIR.</div>`;
+        return;
+      }
 
-                const eventsHTML = events.map(ev => {
-                    const cat = CATEGORIES[ev.category] || CATEGORIES.travail;
-                    const isCanceled = Boolean(ev.canceled);
-                    const isModified = !isCanceled && Boolean(ev.status);
+      container.innerHTML = dates.map((dateStr, idx) => {
+        const isToday = dateStr === todayStr;
+        const itemsHtml = grouped[dateStr].map(ev => {
+          const canceledClass = ev.canceled ? 'canceled' : '';
+          const personalClass = ev.type === 'personal' ? 'personal' : '';
+          const absentTag = ev.canceled
+            ? `<div class="absent-badge">⚠ ${ev.status || 'PROF ABSENT / ANNULÉ'}</div>`
+            : (ev.status ? `<div class="event-sub" style="color:var(--orange);font-weight:700;">• ${ev.status}</div>` : '');
+          const delAction = ev.type === 'personal'
+            ? `<button class="del-btn" onclick="deleteRdv('${ev.id}')">X</button>`
+            : '';
 
-                    return `
-                        <div class="relative flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 sm:p-3.5 border-2 ${isCanceled ? 'bg-crimson/10 border-crimson opacity-80' : 'bg-white border-ink'} transition-all">
-                            <div class="absolute left-0 top-0 bottom-0 w-2 ${isCanceled ? 'bg-crimson' : (isModified ? 'bg-tangerine' : cat.barClass)}"></div>
+          return `
+            <div class="event-item ${canceledClass} ${personalClass}">
+              <div class="event-time">${ev.start}<br/><span style="opacity:0.65">${ev.end}</span></div>
+              <div>
+                <div class="event-subject">${ev.subject}</div>
+                <div class="event-sub">${ev.teacher || (ev.type === 'personal' ? 'RDV Personnel' : '')}</div>
+                ${absentTag}
+              </div>
+              <div style="text-align:right;">
+                <span class="event-room">${ev.room}</span>
+                ${delAction}
+              </div>
+            </div>
+          `;
+        }).join('');
 
-                            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 pl-2.5">
-                                <!-- Horaires -->
-                                <div class="flex items-center gap-2 sm:flex-col sm:items-start sm:gap-0 min-w-[95px] font-mono">
-                                    <span class="font-bold text-sm sm:text-base ${isCanceled ? 'line-through text-crimson' : 'text-ink'}">${ev.startTime}</span>
-                                    <span class="text-xs text-ink/60">→ ${ev.endTime}</span>
-                                </div>
+        return `
+          <div class="day-card ${isToday ? 'today' : ''}">
+            <div class="day-header">
+              <span>0${idx + 1}. ${formatFrenchDate(dateStr)}</span>
+              <span>${isToday ? '★ AUJOURD\'HUI' : `${grouped[dateStr].length} CRÉNEAU(X)`}</span>
+            </div>
+            <div class="event-list">${itemsHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
 
-                                <!-- Matière / Titre + Salle -->
-                                <div class="space-y-1">
-                                    <div class="flex flex-wrap items-center gap-2">
-                                        <h4 class="font-display text-sm sm:text-base uppercase ${isCanceled ? 'line-through text-crimson' : 'text-ink'}">
-                                            ${escapeHTML(ev.title)}
-                                        </h4>
+    function updateHero() {
+      const now = new Date();
+      const todayStr = toDateStr(now);
+      const nowMins = now.getHours() * 60 + now.getMinutes();
 
-                                        ${isCanceled ? `
-                                            <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-crimson text-paper border border-ink">
-                                                ${escapeHTML(ev.status || 'COURS ANNULÉ')}
-                                            </span>
-                                        ` : ''}
-
-                                        ${isModified ? `
-                                            <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-tangerine text-ink border border-ink">
-                                                ${escapeHTML(ev.status)}
-                                            </span>
-                                        ` : ''}
-
-                                        ${ev.location && !isCanceled ? `
-                                            <span class="inline-flex items-center gap-1 font-mono text-xs font-bold px-2 py-0.5 bg-ink text-paper">
-                                                <i data-lucide="door-open" class="w-3 h-3 text-dub"></i>
-                                                ${escapeHTML(ev.location)}
-                                            </span>
-                                        ` : ''}
-
-                                        <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 border ${cat.badgeClass}">
-                                            ${cat.label}
-                                        </span>
-                                    </div>
-                                    ${ev.prof ? `
-                                        <p class="font-mono text-[11px] text-ink/70">
-                                            PROF : ${escapeHTML(ev.prof)}
-                                        </p>
-                                    ` : ''}
-                                </div>
-                            </div>
-
-                            <!-- Actions -->
-                            <div class="flex items-center gap-1.5 self-end sm:self-center pl-2 font-mono">
-                                ${ev.isCourse && !isCanceled ? `
-                                    <button onclick="previewCourseNotif('${escapeHTML(ev.title).replace(/'/g, "\\'")}', '${escapeHTML(ev.location)}', '${ev.startTime}')" class="px-2.5 py-1.5 bg-paperdark hover:bg-dub text-ink border border-ink text-[11px] font-bold uppercase flex items-center gap-1 transition" title="Tester l'alerte de ce cours">
-                                        <i data-lucide="bell" class="w-3.5 h-3.5"></i>
-                                        <span class="hidden sm:inline">ALERTE</span>
-                                    </button>
-                                ` : ''}
-                                ${!ev.isCourse ? `
-                                    <button onclick="editEvent('${ev.id}')" class="p-1.5 bg-paperdark hover:bg-tangerine text-ink border border-ink transition" title="Modifier">
-                                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                                    </button>
-                                    <button onclick="askDeleteEvent('${ev.id}', '${escapeHTML(ev.title).replace(/'/g, "\\'")}')" class="p-1.5 bg-paperdark hover:bg-crimson text-ink hover:text-paper border border-ink transition" title="Supprimer">
-                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                                    </button>
-                                ` : ''}
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-
-                return `
-                    <article class="bg-paper text-ink border-2 border-paper ${shadowClass} p-4 sm:p-5">
-                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b-2 border-ink">
-                            <div class="flex items-center gap-2.5">
-                                <span class="font-display text-lg text-crimson">${trackNum}.</span>
-                                <span class="px-2.5 py-0.5 font-mono text-xs font-bold uppercase border border-ink ${info.isToday ? 'bg-crimson text-paper' : 'bg-dub text-ink'}">
-                                    ${info.badge}
-                                </span>
-                                <h3 class="font-display text-base sm:text-lg text-ink uppercase">
-                                    ${info.main}
-                                </h3>
-                            </div>
-                            <button onclick="openModal('${iso}')" class="px-2.5 py-1 bg-ink text-paper hover:bg-tangerine hover:text-ink font-mono text-xs font-bold uppercase flex items-center gap-1 transition">
-                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                                <span>RDV</span>
-                            </button>
-                        </div>
-
-                        <div class="space-y-2.5">
-                            ${eventsHTML}
-                        </div>
-                    </article>
-                `;
-            }).join('');
-
-            lucide.createIcons();
+      // Trouver le prochain créneau NON ANNULÉ
+      const nextEv = allEvents.find(ev => {
+        if (ev.canceled) return false;
+        if (ev.date > todayStr) return true;
+        if (ev.date === todayStr) {
+          const [sh, sm] = ev.start.split(':').map(Number);
+          const [eh, em] = ev.end.split(':').map(Number);
+          return (eh * 60 + em) > nowMins;
         }
-
-        // =====================================================================
-        // RENDU 2 : COMPTE À REBOURS EN DIRECT (IGNORE LES COURS ANNULÉS)
-        // =====================================================================
-        function updateCountdownAndCheckAlerts() {
-            const now = new Date();
-            const nowMinutes = now.getHours() * 60 + now.getMinutes();
-            const nowSeconds = now.getSeconds();
-
-            let nextEvent = null;
-            let daysOffset = 0;
-
-            for (let offset = 0; offset < 14; offset++) {
-                const checkDate = addDays(now, offset);
-                const iso = formatDateISO(checkDate);
-                // Exclure les cours annulés du compte à rebours
-                const dayEvents = getEventsForDate(iso).filter(e => !e.canceled);
-
-                for (const ev of dayEvents) {
-                    const [h, m] = ev.startTime.split(':').map(Number);
-                    const evStartMins = h * 60 + m;
-
-                    if (offset > 0 || evStartMins > nowMinutes) {
-                        nextEvent = ev;
-                        daysOffset = offset;
-                        break;
-                    }
-                }
-                if (nextEvent) break;
-            }
-
-            const titleEl = document.getElementById('next-event-title');
-            const timeEl = document.getElementById('next-event-time');
-            const roomEl = document.getElementById('next-event-room');
-            const profEl = document.getElementById('next-event-prof');
-            const dayTagEl = document.getElementById('next-event-day-tag');
-            const modBadgeEl = document.getElementById('next-event-mod-badge');
-            const countdownEl = document.getElementById('next-event-countdown');
-
-            if (!nextEvent) {
-                titleEl.textContent = 'AUCUN COURS OU RDV À VENIR';
-                timeEl.textContent = '--:--';
-                roomEl.innerHTML = '';
-                profEl.textContent = '';
-                modBadgeEl.classList.add('hidden');
-                countdownEl.textContent = 'LIBRE';
-                return;
-            }
-
-            const info = getHumanDateLabel(nextEvent.date);
-            dayTagEl.textContent = info.badge;
-            titleEl.textContent = nextEvent.title;
-            timeEl.textContent = `${nextEvent.startTime} → ${nextEvent.endTime}`;
-            roomEl.innerHTML = nextEvent.location
-                ? `<i data-lucide="door-open" class="w-4 h-4"></i><span>SALLE ${escapeHTML(nextEvent.location)}</span>`
-                : '';
-            profEl.textContent = nextEvent.prof ? `// ${nextEvent.prof}` : '';
-
-            if (nextEvent.status) {
-                modBadgeEl.textContent = nextEvent.status;
-                modBadgeEl.classList.remove('hidden');
-            } else {
-                modBadgeEl.classList.add('hidden');
-            }
-
-            const [sh, sm] = nextEvent.startTime.split(':').map(Number);
-            const targetDate = parseISODate(nextEvent.date);
-            targetDate.setHours(sh, sm, 0, 0);
-
-            const diffMs = targetDate.getTime() - now.getTime();
-            const totalMins = Math.max(0, Math.floor(diffMs / 60000));
-            const days = Math.floor(totalMins / (60 * 24));
-            const hours = Math.floor((totalMins % (60 * 24)) / 60);
-            const mins = totalMins % 60;
-            const secs = 59 - nowSeconds;
-
-            if (days > 0) countdownEl.textContent = `${days}J ${hours}H ${String(mins).padStart(2, '0')}M`;
-            else if (hours > 0) countdownEl.textContent = `${hours}H ${String(mins).padStart(2, '0')}M`;
-            else countdownEl.textContent = `${mins}M ${String(secs).padStart(2, '0')}S`;
-
-            // Alerte automatique si le délai est atteint
-            if (daysOffset === 0 && totalMins === settings.leadTimeMinutes) {
-                const uniqueNotifKey = `${nextEvent.id}-${settings.leadTimeMinutes}`;
-                if (!notifiedEventKeys.has(uniqueNotifKey)) {
-                    notifiedEventKeys.add(uniqueNotifKey);
-                    fireCourseNotification(nextEvent, settings.leadTimeMinutes);
-                }
-            }
-        }
-
-        // =====================================================================
-        // RENDU 3 : CALENDRIER MENSUEL INTERACTIF
-        // =====================================================================
-        function renderCalendar() {
-            const grid = document.getElementById('calendar-grid');
-            const monthLabel = document.getElementById('calendar-month-label');
-
-            const year = currentMonthDate.getFullYear();
-            const month = currentMonthDate.getMonth();
-
-            monthLabel.textContent = currentMonthDate.toLocaleDateString('fr-FR', {
-                month: 'long',
-                year: 'numeric'
-            }).toUpperCase();
-
-            const firstDayIndex = (new Date(year, month, 1).getDay() + 6) % 7;
-            const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-            let cellsHTML = '';
-            for (let i = 0; i < firstDayIndex; i++) {
-                cellsHTML += `<div class="aspect-square bg-ink/40 border border-paper/10"></div>`;
-            }
-
-            for (let day = 1; day <= daysInMonth; day++) {
-                const dateObj = new Date(year, month, day);
-                const iso = formatDateISO(dateObj);
-                const dayEvents = getEventsForDate(iso);
-                const hasCourses = dayEvents.some(e => e.isCourse && !e.canceled);
-                const hasRdv = dayEvents.some(e => !e.isCourse);
-                const hasMod = dayEvents.some(e => e.canceled || e.status);
-                const isToday = iso === todayISO;
-                const isSelected = iso === selectedDateISO;
-
-                let btnClasses = 'relative aspect-square p-1 flex flex-col items-center justify-between border-2 font-mono transition-all cursor-pointer select-none ';
-
-                if (isSelected) {
-                    btnClasses += 'bg-paper text-ink border-crimson shadow-zine-red z-10';
-                } else if (hasRdv || hasCourses) {
-                    btnClasses += 'bg-ink text-paper border-paper/60 hover:border-dub';
-                } else {
-                    btnClasses += 'bg-ink/60 text-paper/40 border-paper/15 hover:text-paper';
-                }
-
-                cellsHTML += `
-                    <button type="button" onclick="selectCalendarDate('${iso}')" class="${btnClasses}">
-                        <span class="text-xs sm:text-sm font-bold ${isToday ? 'px-1.5 bg-crimson text-paper' : ''}">
-                            ${day}
-                        </span>
-                        <div class="flex items-center gap-1 h-2">
-                            ${hasCourses ? '<span class="w-2 h-2 bg-dub"></span>' : ''}
-                            ${hasRdv ? '<span class="w-2 h-2 bg-crimson"></span>' : ''}
-                            ${hasMod ? '<span class="w-2 h-2 bg-tangerine"></span>' : ''}
-                        </div>
-                    </button>
-                `;
-            }
-
-            grid.innerHTML = cellsHTML;
-            renderSelectedDayPanel();
-        }
-
-        function renderSelectedDayPanel() {
-            const titleEl = document.getElementById('selected-day-title');
-            const listEl = document.getElementById('selected-day-events');
-
-            const dObj = parseISODate(selectedDateISO);
-            titleEl.textContent = dObj.toLocaleDateString('fr-FR', {
-                weekday: 'long',
-                day: 'numeric',
-                month: 'long'
-            }).toUpperCase();
-
-            const dayEvents = getEventsForDate(selectedDateISO);
-
-            if (dayEvents.length === 0) {
-                listEl.innerHTML = `
-                    <div class="h-40 flex flex-col items-center justify-center text-center p-4 bg-paperdark border-2 border-dashed border-ink/40 font-mono">
-                        <p class="text-xs font-bold text-ink/70">AUCUN COURS NI RDV CE JOUR.</p>
-                        <button onclick="openModalWithSelectedDate()" class="mt-2 px-3 py-1.5 bg-ink text-paper text-xs font-bold uppercase hover:bg-crimson transition">
-                            + AJOUTER UN RDV
-                        </button>
-                    </div>
-                `;
-                return;
-            }
-
-            listEl.innerHTML = dayEvents.map(ev => {
-                const isCanceled = Boolean(ev.canceled);
-                return `
-                    <div class="p-3 border-2 ${isCanceled ? 'bg-crimson/10 border-crimson' : 'bg-white border-ink'} flex items-start justify-between gap-2 font-mono">
-                        <div class="space-y-0.5">
-                            <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold">
-                                <span class="${isCanceled ? 'line-through text-crimson' : 'text-ink'}">${ev.startTime} - ${ev.endTime}</span>
-                                ${ev.location && !isCanceled ? `<span class="px-1.5 bg-ink text-dub">${escapeHTML(ev.location)}</span>` : ''}
-                                ${isCanceled ? `<span class="px-1.5 bg-crimson text-paper text-[10px]">ANNULÉ</span>` : ''}
-                            </div>
-                            <h4 class="font-display text-xs sm:text-sm uppercase ${isCanceled ? 'line-through text-crimson' : 'text-ink'}">${escapeHTML(ev.title)}</h4>
-                            ${ev.prof ? `<p class="text-[11px] text-ink/70">${escapeHTML(ev.prof)}</p>` : ''}
-                        </div>
-                        ${!ev.isCourse ? `
-                            <div class="flex items-center gap-1">
-                                <button onclick="editEvent('${ev.id}')" class="p-1 bg-paperdark border border-ink hover:bg-tangerine">
-                                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                                </button>
-                                <button onclick="askDeleteEvent('${ev.id}', '${escapeHTML(ev.title).replace(/'/g, "\\'")}')" class="p-1 bg-paperdark border border-ink hover:bg-crimson hover:text-paper">
-                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                                </button>
-                            </div>
-                        ` : ''}
-                    </div>
-                `;
-            }).join('');
-
-            lucide.createIcons();
-        }
-
-        function selectCalendarDate(iso) { selectedDateISO = iso; renderCalendar(); }
-        function changeMonth(delta) { currentMonthDate = new Date(currentMonthDate.getFullYear(), currentMonthDate.getMonth() + delta, 1); renderCalendar(); }
-        function goToToday() { currentMonthDate = new Date(todayObj.getFullYear(), todayObj.getMonth(), 1); selectedDateISO = todayISO; renderCalendar(); }
-
-        // =====================================================================
-        // NOTIFICATIONS & EXPORT .ICS IPHONE 15 (EXCLUANT LES COURS ANNULÉS)
-        // =====================================================================
-        function updatePermissionUI() {
-            const badge = document.getElementById('permission-badge');
-            if (!('Notification' in window)) { badge.textContent = 'UTILISER .ICS'; return; }
-            if (Notification.permission === 'granted') {
-                badge.textContent = 'ACTIVÉES';
-                badge.className = 'font-mono text-[10px] font-bold px-2 py-0.5 bg-dub text-ink';
-            } else if (Notification.permission === 'denied') {
-                badge.textContent = 'BLOQUÉES';
-                badge.className = 'font-mono text-[10px] font-bold px-2 py-0.5 bg-crimson text-paper';
-            }
-        }
-
-        async function requestNotificationPermission() {
-            if (!('Notification' in window)) { showToast('Utilisez le téléchargement .ics sur iPhone'); return; }
-            try {
-                const perm = await Notification.requestPermission();
-                updatePermissionUI();
-                if (perm === 'granted') { showToast('Notifications autorisées !'); triggerTestNotification(); }
-            } catch (e) { showToast('Utilisez le téléchargement .ics sur iPhone'); }
-        }
-
-        function fireCourseNotification(ev, minsBefore) {
-            const title = `DANS ${minsBefore} MIN : ${ev.title}`;
-            const body = `SALLE ${ev.location || 'NON PRÉCISÉE'} • DÉBUT À ${ev.startTime}`;
-            showInAppAlert(title, body);
-            if ('Notification' in window && Notification.permission === 'granted') {
-                try { new Notification(title, { body, tag: ev.id }); } catch (e) {}
-            }
-        }
-
-        function previewCourseNotif(title, room, startTime) {
-            fireCourseNotification({ title, location: room, startTime, id: 'preview-' + Date.now() }, settings.leadTimeMinutes);
-        }
-
-        function triggerTestNotification() {
-            const now = new Date();
-            let sample = null;
-            for (let i = 0; i < 7; i++) {
-                const evs = getEventsForDate(formatDateISO(addDays(now, i))).filter(e => e.isCourse && !e.canceled);
-                if (evs.length > 0) { sample = evs[0]; break; }
-            }
-            if (sample) fireCourseNotification(sample, settings.leadTimeMinutes);
-            else fireCourseNotification({ title: 'MATHEMATIQUES', location: 'F003', startTime: '10:20', id: 'test' }, settings.leadTimeMinutes);
-        }
-
-        function showInAppAlert(title, body) {
-            const el = document.getElementById('inapp-alert');
-            document.getElementById('inapp-alert-title').textContent = title;
-            document.getElementById('inapp-alert-body').textContent = body;
-            el.classList.remove('-translate-y-44', 'opacity-0');
-            setTimeout(() => hideInAppAlert(), 6500);
-        }
-
-        function hideInAppAlert() {
-            document.getElementById('inapp-alert').classList.add('-translate-y-44', 'opacity-0');
-        }
-
-        function exportToAppleCalendar() {
-            const leadMins = settings.leadTimeMinutes || 15;
-            const lines = [
-                'BEGIN:VCALENDAR',
-                'VERSION:2.0',
-                'PRODID:-//DUB/PLAN//BTS SIO Louis Armand//FR',
-                'CALSCALE:GREGORIAN',
-                'METHOD:PUBLISH',
-                'X-WR-CALNAME:DUB/PLAN - Cours BTS SIO'
-            ];
-
-            // Export jusqu'au 30 juin 2027 en excluant les cours annulés
-            const endYearDate = new Date(2027, 5, 30);
-            const totalDays = Math.max(60, Math.ceil((endYearDate - todayObj) / (1000 * 60 * 60 * 24)));
-
-            for (let i = 0; i <= totalDays; i++) {
-                const dateObj = addDays(todayObj, i);
-                const iso = formatDateISO(dateObj);
-                const events = getEventsForDate(iso).filter(e => !e.canceled);
-
-                events.forEach(ev => {
-                    const ymd = iso.replace(/-/g, '');
-                    const startClean = ev.startTime.replace(':', '') + '00';
-                    const endClean = ev.endTime.replace(':', '') + '00';
-                    const summary = ev.isCourse
-                        ? `Cours : ${ev.title} (${ev.location})`
-                        : `${ev.title}${ev.location ? ' (' + ev.location + ')' : ''}`;
-                    const desc = ev.prof ? `Professeur : ${ev.prof} - Lycée Louis Armand` : 'RDV DUB/PLAN';
-
-                    lines.push(
-                        'BEGIN:VEVENT',
-                        `UID:${ev.id}-${ymd}@dubplan.local`,
-                        `DTSTAMP:${ymd}T080000Z`,
-                        `DTSTART;TZID=Europe/Paris:${ymd}T${startClean}`,
-                        `DTEND;TZID=Europe/Paris:${ymd}T${endClean}`,
-                        `SUMMARY:${summary}`,
-                        `LOCATION:${ev.location || ''}`,
-                        `DESCRIPTION:${desc}`,
-                        'BEGIN:VALARM',
-                        'ACTION:DISPLAY',
-                        `DESCRIPTION:${summary}`,
-                        `TRIGGER:-PT${leadMins}M`,
-                        'END:VALARM',
-                        'END:VEVENT'
-                    );
-                });
-            }
-
-            lines.push('END:VCALENDAR');
-            const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `DUBPLAN_BTS_SIO_2026_2027.ics`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-
-            showToast(`Fichier .ics prêt (alertes ${leadMins} min avant chaque cours) !`);
-        }
-
-        // =====================================================================
-        // MODALES & UTILITAIRES
-        // =====================================================================
-        function openNotifModal() { updatePermissionUI(); const m = document.getElementById('notif-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
-        function closeNotifModal() { const m = document.getElementById('notif-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-        function openSetupModal() { const m = document.getElementById('setup-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
-        function closeSetupModal() { const m = document.getElementById('setup-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-
-        function openModal(prefillDate = null) {
-            const modal = document.getElementById('event-modal');
-            document.getElementById('event-form').reset();
-            document.getElementById('event-id').value = '';
-            document.getElementById('event-date').value = prefillDate || todayISO;
-            document.getElementById('event-start').value = '17:30';
-            document.getElementById('event-end').value = '18:30';
-            document.getElementById('modal-title').textContent = 'NOUVEAU RENDEZ-VOUS';
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function openModalWithSelectedDate() { openModal(selectedDateISO); }
-
-        function editEvent(id) {
-            const ev = customAppointments.find(item => item.id === id);
-            if (!ev) return;
-            document.getElementById('modal-title').textContent = 'MODIFIER LE RENDEZ-VOUS';
-            document.getElementById('event-id').value = ev.id;
-            document.getElementById('event-title').value = ev.title;
-            document.getElementById('event-date').value = ev.date;
-            document.getElementById('event-start').value = ev.startTime;
-            document.getElementById('event-end').value = ev.endTime;
-            document.getElementById('event-location').value = ev.location || '';
-            document.getElementById('event-category').value = ev.category || 'perso';
-            const modal = document.getElementById('event-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeModal() { const m = document.getElementById('event-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-
-        function handleFormSubmit(e) {
-            e.preventDefault();
-            const id = document.getElementById('event-id').value;
-            const title = document.getElementById('event-title').value.trim();
-            const date = document.getElementById('event-date').value;
-            const startTime = document.getElementById('event-start').value;
-            const endTime = document.getElementById('event-end').value;
-            const location = document.getElementById('event-location').value.trim();
-            const category = document.getElementById('event-category').value;
-
-            if (!title || !date) return;
-
-            if (id) {
-                const idx = customAppointments.findIndex(item => item.id === id);
-                if (idx !== -1) customAppointments[idx] = { id, title, date, startTime, endTime, location, category };
-                showToast('RDV MIS À JOUR');
-            } else {
-                customAppointments.push({ id: 'rdv-' + Date.now(), title, date, startTime, endTime, location, category });
-                showToast('RDV ENREGISTRÉ');
-            }
-
-            selectedDateISO = date;
-            const parsed = parseISODate(date);
-            currentMonthDate = new Date(parsed.getFullYear(), parsed.getMonth(), 1);
-            saveAppointments();
-            closeModal();
-            renderAll();
-        }
-
-        function askDeleteEvent(id, title) {
-            pendingDeleteId = id;
-            document.getElementById('delete-modal-desc').textContent = `Supprimer « ${title} » ?`;
-            const modal = document.getElementById('delete-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeDeleteModal() {
-            pendingDeleteId = null;
-            const modal = document.getElementById('delete-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        document.getElementById('confirm-delete-btn').addEventListener('click', () => {
-            if (!pendingDeleteId) return;
-            customAppointments = customAppointments.filter(ev => ev.id !== pendingDeleteId);
-            saveAppointments();
-            closeDeleteModal();
-            renderAll();
-            showToast('RDV SUPPRIMÉ');
-        });
-
-        function scrollToSection(id) {
-            const el = document.getElementById(id);
-            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-message').textContent = msg;
-            toast.classList.remove('translate-y-24', 'opacity-0');
-            setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 3500);
-        }
-
-        function escapeHTML(str) {
-            if (!str) return '';
-            return str.replace(/[&<>"']/g, match => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            }[match]));
-        }
-
-        function renderAll() {
-            renderActiveDays();
-            renderCalendar();
-            updateCountdownAndCheckAlerts();
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            document.getElementById('header-today-date').textContent = todayObj.toLocaleDateString('fr-FR', {
-                weekday: 'long',
-                day: 'numeric',
-                month: 'long'
-            });
-
-            loadState();
-            updatePermissionUI();
-            renderAll();
-            lucide.createIcons();
-
-            // Tentative de chargement automatique de ./edt.json (Pronote Live)
-            fetchPronoteEdt(false);
-
-            // Mise à jour du compte à rebours toutes les secondes
-            setInterval(updateCountdownAndCheckAlerts, 1000);
-        });
-    </script>
+        return false;
+      });
+
+      const titleEl = document.getElementById('heroTitle');
+      const metaEl = document.getElementById('heroMeta');
+      const cdEl = document.getElementById('heroCountdown');
+
+      if (!nextEv) {
+        titleEl.textContent = "Aucun cours maintenu à venir";
+        metaEl.textContent = "Tu es libre sur la période synchronisée.";
+        cdEl.textContent = "LIBRE";
+        return;
+      }
+
+      titleEl.textContent = nextEv.subject;
+      const dayLabel = nextEv.date === todayStr ? "Aujourd'hui" : formatFrenchDate(nextEv.date);
+      metaEl.innerHTML = `${dayLabel} • ${nextEv.start}–${nextEv.end} <span class="room-pill">${nextEv.room}</span>`;
+
+      const [y, m, d] = nextEv.date.split('-').map(Number);
+      const [sh, sm] = nextEv.start.split(':').map(Number);
+      const startDt = new Date(y, m - 1, d, sh, sm, 0);
+      const diffMs = startDt - now;
+
+      if (diffMs <= 0) {
+        cdEl.textContent = "EN COURS";
+      } else {
+        const totalMin = Math.floor(diffMs / 60000);
+        const h = Math.floor(totalMin / 60);
+        const min = totalMin % 60;
+        cdEl.textContent = h > 24 ? `J-${Math.floor(h / 24)}` : `DANS ${h}H${String(min).padStart(2, '0')}`;
+      }
+    }
+
+    function openAddModal() {
+      document.getElementById('rdvDate').value = toDateStr(new Date());
+      document.getElementById('addModal').classList.add('open');
+    }
+
+    function closeAddModal() {
+      document.getElementById('addModal').classList.remove('open');
+    }
+
+    function saveRdv() {
+      const title = document.getElementById('rdvTitle').value.trim();
+      const date = document.getElementById('rdvDate').value;
+      const start = document.getElementById('rdvStart').value;
+      const end = document.getElementById('rdvEnd').value;
+      const room = document.getElementById('rdvRoom').value.trim() || 'Perso';
+      if (!title || !date || !start || !end) return;
+
+      const list = getPersonalRdvs();
+      list.push({ id: String(Date.now()), subject: title, date, start, end, room });
+      savePersonalRdvs(list);
+      closeAddModal();
+      document.getElementById('rdvTitle').value = '';
+      loadData();
+    }
+
+    function deleteRdv(id) {
+      const list = getPersonalRdvs().filter(r => r.id !== id);
+      savePersonalRdvs(list);
+      loadData();
+    }
+
+    function openIcsModal() {
+      document.getElementById('icsModal').classList.add('open');
+    }
+
+    function closeIcsModal() {
+      document.getElementById('icsModal').classList.remove('open');
+    }
+
+    function downloadICS() {
+      const alarmMin = parseInt(document.getElementById('alarmMinutes').value, 10) || 15;
+      const todayStr = toDateStr(new Date());
+      const activeFuture = allEvents.filter(ev => !ev.canceled && ev.date >= todayStr);
+
+      let lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//DUB-PLAN//BTS SIO//FR',
+        'CALSCALE:GREGORIAN'
+      ];
+
+      activeFuture.forEach((ev, i) => {
+        const dtClean = ev.date.replace(/-/g, '');
+        const sClean = ev.start.replace(':', '') + '00';
+        const eClean = ev.end.replace(':', '') + '00';
+        lines.push(
+          'BEGIN:VEVENT',
+          `UID:dubplan-${dtClean}-${sClean}-${i}@dubplan.app`,
+          `DTSTART:${dtClean}T${sClean}`,
+          `DTEND:${dtClean}T${eClean}`,
+          `SUMMARY:${ev.subject} (${ev.room})`,
+          `LOCATION:${ev.room}`,
+          `DESCRIPTION:Salle ${ev.room}${ev.teacher ? ' - ' + ev.teacher : ''}`,
+          'BEGIN:VALARM',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:${ev.subject} en salle ${ev.room}`,
+          `TRIGGER:-PT${alarmMin}M`,
+          'END:VALARM',
+          'END:VEVENT'
+        );
+      });
+
+      lines.push('END:VCALENDAR');
+      const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'dub-plan-cours.ics';
+      a.click();
+      URL.revokeObjectURL(url);
+      closeIcsModal();
+    }
+
+    loadData();
+    setInterval(updateHero, 30000);
+  </script>
 </body>
 </html>
