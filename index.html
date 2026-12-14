@@ -317,23 +317,30 @@
     }
 
     .week-bar {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-bottom: 14px;
-      overflow-x: auto;
-      padding-bottom: 4px;
     }
 
     .week-btn {
       font-family: 'Courier Prime', monospace;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      padding: 7px 12px;
+      padding: 8px 6px;
       border: 2px solid var(--paper);
       background: var(--surface);
       color: var(--paper);
-      white-space: nowrap;
+      text-align: center;
+      line-height: 1.2;
       opacity: 0.75;
+    }
+
+    .week-btn span {
+      display: block;
+      font-size: 0.65rem;
+      opacity: 0.85;
+      margin-top: 2px;
     }
 
     .week-btn.active {
@@ -653,7 +660,7 @@
       </div>
     </div>
 
-    <!-- SÉLECTEUR DE SEMAINES -->
+    <!-- SÉLECTEUR DE SEMAINES (CETTE SEMAINE / +1 / +2) -->
     <div class="week-bar-label">// CHOIX DE LA SEMAINE</div>
     <div id="weekBar" class="week-bar"></div>
 
@@ -744,7 +751,7 @@
 
     let allEvents = [];
     let activeFilter = 'all';
-    let selectedWeekKey = 'all';
+    let selectedWeekOffset = 0; // 0 = cette semaine, 1 = semaine +1, 2 = semaine +2
     let scheduledTimers = [];
 
     function toDateStr(d) {
@@ -754,18 +761,26 @@
       return `${y}-${m}-${day}`;
     }
 
-    function getMondayStr(dateStr) {
-      const [y, m, d] = dateStr.split('-').map(Number);
-      const dt = new Date(y, m - 1, d);
+    function getMondayDate(baseDate) {
+      const dt = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
       const day = dt.getDay();
       const diff = day === 0 ? -6 : 1 - day;
       dt.setDate(dt.getDate() + diff);
-      return toDateStr(dt);
+      return dt;
     }
 
-    function formatShortDay(dateStr) {
+    function getMondayStr(dateStr) {
       const [y, m, d] = dateStr.split('-').map(Number);
-      const dt = new Date(y, m - 1, d);
+      return toDateStr(getMondayDate(new Date(y, m - 1, d)));
+    }
+
+    function getWeekMondayByOffset(offset) {
+      const mon = getMondayDate(new Date());
+      mon.setDate(mon.getDate() + offset * 7);
+      return mon;
+    }
+
+    function formatShortDay(dt) {
       return dt.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' });
     }
 
@@ -873,12 +888,11 @@
       });
     }
 
-    function buildFallbackEvents() {
+    function buildFallbackEventsForMonday(mondayDt, isBackupTag = true) {
       const list = [];
-      const now = new Date();
-      for (let i = 0; i < 21; i++) {
-        const d = new Date(now);
-        d.setDate(now.getDate() + i);
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(mondayDt);
+        d.setDate(mondayDt.getDate() + i);
         const dow = d.getDay();
         if (FALLBACK_WEEK[dow]) {
           const ds = toDateStr(d);
@@ -891,7 +905,7 @@
               room: c.room,
               teacher: c.teacher,
               canceled: false,
-              status: "",
+              status: isBackupTag ? "Grille type" : "",
               type: "course"
             });
           });
@@ -902,42 +916,24 @@
 
     function renderWeekSelector() {
       const bar = document.getElementById('weekBar');
-      const todayStr = toDateStr(new Date());
-      const currentMonday = getMondayStr(todayStr);
+      const labels = ['CETTE SEMAINE', 'SEMAINE +1', 'SEMAINE +2'];
 
-      const weekSet = new Set([currentMonday]);
-      allEvents.forEach(ev => {
-        if (ev.date >= todayStr) {
-          weekSet.add(getMondayStr(ev.date));
-        }
-      });
-
-      const mondays = Array.from(weekSet).sort();
-      if (selectedWeekKey !== 'all' && !mondays.includes(selectedWeekKey)) {
-        selectedWeekKey = 'all';
-      }
-
-      const buttons = [
-        `<button class="week-btn ${selectedWeekKey === 'all' ? 'active' : ''}" onclick="setWeek('all')">TOUTES LES SEMAINES</button>`
-      ];
-
-      mondays.forEach((monStr, idx) => {
-        const [y, m, d] = monStr.split('-').map(Number);
-        const sun = new Date(y, m - 1, d + 6);
-        const sunStr = toDateStr(sun);
-        const label = idx === 0
-          ? `CETTE SEMAINE (${formatShortDay(monStr)})`
-          : `SEM. +${idx} (${formatShortDay(monStr)} → ${formatShortDay(sunStr)})`;
-        buttons.push(
-          `<button class="week-btn ${selectedWeekKey === monStr ? 'active' : ''}" onclick="setWeek('${monStr}')">${label}</button>`
-        );
-      });
-
-      bar.innerHTML = buttons.join('');
+      bar.innerHTML = [0, 1, 2].map(offset => {
+        const mon = getWeekMondayByOffset(offset);
+        const sun = new Date(mon);
+        sun.setDate(mon.getDate() + 6);
+        const rangeStr = `${formatShortDay(mon)} → ${formatShortDay(sun)}`;
+        return `
+          <button class="week-btn ${selectedWeekOffset === offset ? 'active' : ''}" onclick="setWeek(${offset})">
+            ${labels[offset]}
+            <span>${rangeStr}</span>
+          </button>
+        `;
+      }).join('');
     }
 
-    function setWeek(weekKey) {
-      selectedWeekKey = weekKey;
+    function setWeek(offset) {
+      selectedWeekOffset = offset;
       renderWeekSelector();
       updateFilterCounts();
       renderAgenda();
@@ -962,10 +958,11 @@
 
     function getScopeEvents() {
       const todayStr = toDateStr(new Date());
+      const targetMondayStr = toDateStr(getWeekMondayByOffset(selectedWeekOffset));
+
       return allEvents.filter(ev => {
         if (ev.date < todayStr) return false;
-        if (selectedWeekKey !== 'all' && getMondayStr(ev.date) !== selectedWeekKey) return false;
-        return true;
+        return getMondayStr(ev.date) === targetMondayStr;
       });
     }
 
@@ -982,6 +979,8 @@
     async function loadData(forceRefresh = false) {
       const statusEl = document.getElementById('syncStatus');
       let courses = [];
+      let isLive = false;
+
       try {
         const res = await fetch(`./edt.json?t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -1002,16 +1001,26 @@
               type: 'course'
             };
           });
+          isLive = true;
           statusEl.className = 'sync-pill';
           statusEl.innerHTML = `<span class="pulse-sq"></span> LIVE (${data.updated_at || 'OK'})`;
         } else {
           throw new Error('Vide');
         }
       } catch (err) {
-        courses = buildFallbackEvents();
         statusEl.className = 'sync-pill offline';
         statusEl.innerHTML = `<span class="pulse-sq"></span> BACKUP`;
       }
+
+      // Garantir que les 3 semaines (0, +1, +2) ont des données même si edt.json ne couvre qu'une semaine
+      const existingMondays = new Set(courses.map(c => getMondayStr(c.date)));
+      [0, 1, 2].forEach(offset => {
+        const monDt = getWeekMondayByOffset(offset);
+        const monStr = toDateStr(monDt);
+        if (!existingMondays.has(monStr)) {
+          courses = courses.concat(buildFallbackEventsForMonday(monDt, isLive));
+        }
+      });
 
       const personal = getPersonalRdvs().map(r => ({ ...r, type: 'personal', canceled: false }));
       allEvents = [...courses, ...personal].sort((a, b) => {
@@ -1053,11 +1062,11 @@
         if (activeFilter === 'personal') {
           container.innerHTML = `
             <div class="empty-msg">
-              AUCUN RDV PERSONNEL SUR CETTE PÉRIODE.<br/><br/>
+              AUCUN RDV PERSONNEL SUR CETTE SEMAINE.<br/><br/>
               <button class="btn-flame" onclick="openAddModal()">+ Noter un RDV</button>
             </div>`;
         } else {
-          container.innerHTML = `<div class="empty-msg">RIEN SUR CETTE PISTE POUR CETTE SEMAINE.</div>`;
+          container.innerHTML = `<div class="empty-msg">AUCUN COURS SUR CETTE SEMAINE (VACANCES / FÉRIÉ).</div>`;
         }
         return;
       }
