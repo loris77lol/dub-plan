@@ -30,7 +30,7 @@
       color: var(--paper);
       font-family: 'Space Grotesk', sans-serif;
       min-height: 100vh;
-      padding: env(safe-area-inset-top, 14px) 14px calc(84px + env(safe-area-inset-bottom, 16px)) 14px;
+      padding: env(safe-area-inset-top, 14px) 14px calc(92px + env(safe-area-inset-bottom, 16px)) 14px;
       position: relative;
       overflow-x: hidden;
     }
@@ -62,9 +62,9 @@
       z-index: 2;
     }
 
-    /* HEADER COMPACT + MENU 3 PAGES */
+    /* HEADER COMPACT */
     .minimal-header {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .logo-row {
@@ -72,7 +72,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .logo-mark {
@@ -106,12 +106,6 @@
       margin-left: 2px;
     }
 
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
     .sync-pill {
       font-family: 'Courier Prime', monospace;
       font-weight: 700;
@@ -139,61 +133,82 @@
       display: inline-block;
     }
 
-    /* BARRE DE NAVIGATION PRINCIPALE (COURS / AGENDA / DEVOIRS) */
-    .main-nav {
+    /* BARRE DE NAVIGATION FIXE EN BAS (POUCE iPHONE 15) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: #0B0B0F;
+      border-top: 3px solid var(--paper);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)) 10px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 10px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
     }
 
     .nav-tab {
       font-family: 'Anton', sans-serif;
-      font-size: 1.05rem;
-      letter-spacing: 0.06em;
-      padding: 10px 8px;
-      border: 2.5px solid var(--paper);
+      font-size: 0.92rem;
+      letter-spacing: 0.05em;
+      padding: 8px 4px;
+      border: 2px solid rgba(239, 236, 230, 0.45);
       background: var(--surface);
       color: var(--paper);
       text-align: center;
       cursor: pointer;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 2px;
       transition: transform 0.1s ease;
     }
 
-    .nav-tab:active { transform: translate(2px, 2px); }
+    .nav-tab:active { transform: translate(1px, 1px); }
+
+    .nav-tab-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
 
     .nav-tab.active[data-page="courses"] {
       background: var(--lime);
       color: var(--ink);
       border-color: var(--ink);
-      box-shadow: 4px 4px 0 var(--flame);
+      box-shadow: 0 -2px 0 var(--flame);
     }
 
     .nav-tab.active[data-page="agenda"] {
       background: var(--purple);
       color: var(--paper);
       border-color: var(--paper);
-      box-shadow: 4px 4px 0 var(--lime);
+      box-shadow: 0 -2px 0 var(--lime);
     }
 
     .nav-tab.active[data-page="homework"] {
       background: var(--flame);
       color: var(--ink);
       border-color: var(--ink);
-      box-shadow: 4px 4px 0 var(--paper);
+      box-shadow: 0 -2px 0 var(--paper);
+    }
+
+    .nav-tab.active[data-page="grades"] {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--ink);
+      box-shadow: 0 -2px 0 var(--lime);
     }
 
     .nav-badge {
       font-family: 'Courier Prime', monospace;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
       background: var(--ink);
       color: var(--paper);
-      padding: 1px 5px;
+      padding: 0 4px;
     }
 
     .utility-bar {
@@ -794,6 +809,201 @@
       white-space: pre-line;
     }
 
+    /* ================= PAGE 4 : NOTES & SIMULATEUR ================= */
+    .avg-banner {
+      background: var(--paper);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      box-shadow: 7px 7px 0 var(--lime);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .avg-score-box {
+      background: var(--ink);
+      color: var(--lime);
+      font-family: 'Anton', sans-serif;
+      font-size: 1.9rem;
+      letter-spacing: 0.04em;
+      padding: 6px 14px;
+      border: 2px solid var(--ink);
+      line-height: 1;
+    }
+
+    .avg-sim-delta {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 5px;
+    }
+
+    .sim-box {
+      background: var(--surface);
+      border: 2.5px solid var(--purple);
+      box-shadow: 6px 6px 0 var(--purple);
+      padding: 14px;
+      margin-bottom: 22px;
+    }
+
+    .sim-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.05em;
+      color: var(--lime);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .sim-row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .sim-field label {
+      display: block;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--paper);
+      margin-bottom: 3px;
+      text-transform: uppercase;
+    }
+
+    .sim-field select,
+    .sim-field input {
+      width: 100%;
+      padding: 8px 9px;
+      border: 2px solid var(--paper);
+      background: var(--bg);
+      color: var(--paper);
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .sim-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .sim-tag {
+      background: var(--purple);
+      color: var(--paper);
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border: 1.5px solid var(--paper);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sim-tag button {
+      padding: 0 4px;
+      font-size: 0.72rem;
+      border: none;
+      background: var(--ink);
+      color: var(--flame);
+    }
+
+    .subject-grade-card {
+      background: var(--paper);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--purple);
+      margin-bottom: 16px;
+    }
+
+    .subject-grade-header {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .subject-grade-name {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.02rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .subject-avg-pill {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.05rem;
+      padding: 2px 9px;
+      background: var(--lime);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .subject-avg-pill.low {
+      background: var(--flame);
+      color: var(--paper);
+    }
+
+    .grade-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 9px 12px;
+      border-bottom: 1.5px solid rgba(6, 6, 8, 0.18);
+    }
+
+    .grade-item:last-child { border-bottom: none; }
+
+    .grade-item.simulated {
+      background: rgba(140, 43, 255, 0.12);
+    }
+
+    .grade-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.25;
+    }
+
+    .grade-meta {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .grade-val-box {
+      text-align: right;
+      font-family: 'Anton', sans-serif;
+      font-size: 1.15rem;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 4px 9px;
+      white-space: nowrap;
+    }
+
+    .grade-val-box span {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.72rem;
+      opacity: 0.8;
+    }
+
     /* MODALE AJOUT RDV */
     .modal-backdrop {
       position: fixed;
@@ -866,29 +1076,14 @@
 </head>
 <body>
   <div class="container">
-    <!-- HEADER COMPACT + NAVIGATION 3 PAGES -->
+    <!-- HEADER COMPACT -->
     <header class="minimal-header">
       <div class="logo-row">
         <div class="logo-mark" onclick="switchPage('courses')" aria-label="ORGANIZ2A">
           <span class="logo-word">ORGANIZ</span><span class="logo-2a">2A</span>
         </div>
-        <div class="header-right">
-          <div id="syncStatus" class="sync-pill offline"><span class="pulse-sq"></span> SYNC...</div>
-        </div>
+        <div id="syncStatus" class="sync-pill offline"><span class="pulse-sq"></span> SYNC...</div>
       </div>
-
-      <!-- MENU DES 3 PAGES -->
-      <nav class="main-nav">
-        <button class="nav-tab active" data-page="courses" onclick="switchPage('courses')">
-          COURS
-        </button>
-        <button class="nav-tab" data-page="agenda" onclick="switchPage('agenda')">
-          AGENDA <span id="navAgendaBadge" class="nav-badge">0</span>
-        </button>
-        <button class="nav-tab" data-page="homework" onclick="switchPage('homework')">
-          DEVOIRS <span id="navHwBadge" class="nav-badge">0</span>
-        </button>
-      </nav>
 
       <!-- BARRE SYNCHRO & NOTIFS iOS -->
       <div class="utility-bar">
@@ -970,9 +1165,75 @@
 
       <div id="homeworkContainer"></div>
     </section>
+
+    <!-- ==================== PAGE 4 : NOTES & SIMULATEUR ==================== -->
+    <section id="page-grades" class="page-view">
+      <div class="section-title">NOTES &amp; MOYENNES</div>
+
+      <div class="avg-banner">
+        <div>
+          <div style="font-family:'Courier Prime',monospace; font-size:0.74rem; font-weight:700; color:var(--muted);" id="periodLabel">
+            PÉRIODE EN COURS
+          </div>
+          <div style="font-family:'Anton',sans-serif; font-size:1.3rem; text-transform:uppercase; letter-spacing:0.03em;">
+            MOYENNE GÉNÉRALE
+          </div>
+          <div id="avgSimDelta" class="avg-sim-delta"></div>
+        </div>
+        <div id="globalAvgValue" class="avg-score-box">-- / 20</div>
+      </div>
+
+      <!-- SIMULATEUR DE NOTE -->
+      <div class="sim-box">
+        <div class="sim-title">⚡ SIMULATEUR DE PROCHAIN DS</div>
+        <div class="sim-grid">
+          <div class="sim-field">
+            <label>Matière</label>
+            <select id="simSubject"></select>
+          </div>
+          <div class="sim-row-3">
+            <div class="sim-field">
+              <label>Note visée</label>
+              <input type="number" id="simGradeVal" step="0.25" min="0" max="100" value="14" />
+            </div>
+            <div class="sim-field">
+              <label>Sur (/)</label>
+              <input type="number" id="simOutOf" step="1" min="1" max="100" value="20" />
+            </div>
+            <div class="sim-field">
+              <label>Coeff</label>
+              <input type="number" id="simCoeff" step="0.5" min="0.5" max="20" value="1" />
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:4px;">
+            <button class="btn-lime" style="flex:1;" onclick="addSimulatedGrade()">+ Simuler cette note</button>
+            <button id="clearSimBtn" style="display:none; border-color:var(--flame); color:var(--flame);" onclick="clearSimulatedGrades()">Reset</button>
+          </div>
+        </div>
+        <div id="simTagsContainer" class="sim-tags"></div>
+      </div>
+
+      <div id="gradesBySubjectContainer"></div>
+    </section>
   </div>
 
-  <!-- MODAL AJOUT RDV (SUR LA PAGE AGENDA) -->
+  <!-- NAVIGATION FIXE EN BAS DE L'ÉCRAN -->
+  <nav class="bottom-nav">
+    <button class="nav-tab active" data-page="courses" onclick="switchPage('courses')">
+      <span class="nav-tab-top">COURS</span>
+    </button>
+    <button class="nav-tab" data-page="agenda" onclick="switchPage('agenda')">
+      <span class="nav-tab-top">AGENDA <span id="navAgendaBadge" class="nav-badge">0</span></span>
+    </button>
+    <button class="nav-tab" data-page="homework" onclick="switchPage('homework')">
+      <span class="nav-tab-top">DEVOIRS <span id="navHwBadge" class="nav-badge">0</span></span>
+    </button>
+    <button class="nav-tab" data-page="grades" onclick="switchPage('grades')">
+      <span class="nav-tab-top">NOTES <span id="navGradesBadge" class="nav-badge">--</span></span>
+    </button>
+  </nav>
+
+  <!-- MODAL AJOUT RDV -->
   <div id="addModal" class="modal-backdrop">
     <div class="modal">
       <h2>Nouveau Rendez-vous</h2>
@@ -1045,16 +1306,17 @@
 
     let allCourses = [];
     let allHomeworks = [];
+    let allGrades = [];
+    let periodName = "PÉRIODE EN COURS";
+    let simulatedGrades = [];
+
     let selectedWeekOffset = 0;
     let currentPage = 'courses';
     let scheduledTimers = [];
 
-    // État Calendrier / Agenda
     let calYear = new Date().getFullYear();
     let calMonth = new Date().getMonth();
     let selectedCalDate = null;
-
-    // État Devoirs
     let hwFilter = 'todo';
 
     function toDateStr(d) {
@@ -1088,12 +1350,13 @@
     }
 
     function formatFrenchDate(dateStr) {
+      if (!dateStr) return '';
       const [y, m, d] = dateStr.split('-').map(Number);
       const dt = new Date(y, m - 1, d);
       return dt.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
     }
 
-    /* ================= NAVIGATION ENTRE LES 3 PAGES ================= */
+    /* ================= NAVIGATION ENTRE LES 4 PAGES ================= */
     function switchPage(pageName) {
       currentPage = pageName;
       document.querySelectorAll('.nav-tab').forEach(btn => {
@@ -1108,10 +1371,13 @@
         renderRdvList();
       } else if (pageName === 'homework') {
         renderHomeworks();
+      } else if (pageName === 'grades') {
+        renderGradesPage();
       }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /* ================= STOCKAGE LOCAL (RDV & DEVOIRS COCHÉS) ================= */
+    /* ================= STOCKAGE LOCAL ================= */
     function getPersonalRdvs() {
       try {
         return JSON.parse(localStorage.getItem('organiz2a_rdvs') || '[]');
@@ -1142,9 +1408,12 @@
       const doneMap = getDoneHomeworkMap();
       const todoCount = allHomeworks.filter(hw => !doneMap[hw.id]).length;
       document.getElementById('navHwBadge').textContent = todoCount;
+
+      const stats = computeAverages(allGrades, []);
+      document.getElementById('navGradesBadge').textContent = stats.globalAvg !== null ? stats.globalAvg.toFixed(1) : '--';
     }
 
-    /* ================= NOTIFICATIONS iOS (15 MIN COURS / 2H RDV) ================= */
+    /* ================= NOTIFICATIONS iOS ================= */
     function showNotifFeedback(msg, isError = false) {
       const el = document.getElementById('notifFeedback');
       el.style.display = 'block';
@@ -1169,7 +1438,7 @@
 
     async function enableNotifications() {
       if (!('Notification' in window)) {
-        showNotifFeedback('⚠ Ouvre ORGANIZ2A depuis l\'icône sur ton écran d\'accueil iPhone pour activer les notifs.', true);
+        showNotifFeedback('⚠ Ouvre ORGANIZ2A depuis l\'icône sur ton écran d\'accueil iPhone.', true);
         return;
       }
       try {
@@ -1219,7 +1488,6 @@
       const now = Date.now();
       const maxWindow = 48 * 60 * 60 * 1000;
 
-      // 1. Notifications 15 min avant chaque cours maintenu
       const courseLeadMs = 15 * 60 * 1000;
       allCourses.forEach(ev => {
         if (ev.canceled) return;
@@ -1239,7 +1507,6 @@
         }
       });
 
-      // 2. Notifications 2 heures avant chaque RDV Agenda
       const rdvLeadMs = 2 * 60 * 60 * 1000;
       getPersonalRdvs().forEach(rdv => {
         const [y, m, d] = rdv.date.split('-').map(Number);
@@ -1259,7 +1526,7 @@
       });
     }
 
-    /* ================= CHARGEMENT DONNÉES PRONOTE (COURS + DEVOIRS) ================= */
+    /* ================= CHARGEMENT DONNÉES PRONOTE ================= */
     function buildFallbackEventsForMonday(mondayDt, isBackupTag = true) {
       const list = [];
       for (let i = 0; i < 7; i++) {
@@ -1289,12 +1556,15 @@
       const statusEl = document.getElementById('syncStatus');
       let courses = [];
       let homeworks = [];
+      let grades = [];
       let isLive = false;
 
       try {
         const res = await fetch(`./edt.json?t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
+
+        if (data.period_name) periodName = data.period_name;
 
         if (Array.isArray(data.courses) && data.courses.length > 0) {
           courses = data.courses.map(c => {
@@ -1322,7 +1592,6 @@
           const doneMap = getDoneHomeworkMap();
           homeworks = data.homework.map((hw, idx) => {
             const id = hw.id || `${hw.date}_${hw.subject}_${idx}`;
-            // Si l'utilisateur n'a pas encore touché la case localement, on reprend l'état Pronote
             if (doneMap[id] === undefined && hw.done_pronote) {
               doneMap[id] = true;
             }
@@ -1334,6 +1603,10 @@
             };
           });
           saveDoneHomeworkMap(doneMap);
+        }
+
+        if (Array.isArray(data.grades)) {
+          grades = data.grades;
         }
       } catch (err) {
         statusEl.className = 'sync-pill offline';
@@ -1355,13 +1628,16 @@
       });
 
       allHomeworks = homeworks.sort((a, b) => a.date.localeCompare(b.date));
+      allGrades = grades;
 
+      populateSimulatorSubjects();
       renderWeekSelector();
       renderCoursesAgenda();
       updateHero();
       renderCalendar();
       renderRdvList();
       renderHomeworks();
+      renderGradesPage();
       updateBadges();
       scheduleAllNotifications();
     }
@@ -1678,7 +1954,7 @@
         container.innerHTML = `
           <div class="empty-msg">
             AUCUN DEVOIR SYNCHRONISÉ POUR LE MOMENT.<br/>
-            Vérifie que <code>sync_pronote.py</code> est bien à jour et lance ton workflow GitHub Actions.
+            Lance ton workflow GitHub Actions puis clique sur <strong>Sync Pronote</strong>.
           </div>`;
         return;
       }
@@ -1702,6 +1978,185 @@
               </div>
               <div class="hw-desc">${hw.description || 'Aucune consigne détaillée.'}</div>
             </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ================= RENDU PAGE 4 : NOTES & SIMULATEUR ================= */
+    function populateSimulatorSubjects() {
+      const select = document.getElementById('simSubject');
+      const subjectsSet = new Set();
+      allGrades.forEach(g => subjectsSet.add(g.subject));
+      allCourses.forEach(c => subjectsSet.add(c.subject));
+      const subjects = Array.from(subjectsSet).sort();
+
+      select.innerHTML = subjects.map(s => `<option value="${s}">${s}</option>`).join('');
+    }
+
+    function addSimulatedGrade() {
+      const subject = document.getElementById('simSubject').value;
+      const val = parseFloat(document.getElementById('simGradeVal').value);
+      const outOf = parseFloat(document.getElementById('simOutOf').value) || 20;
+      const coeff = parseFloat(document.getElementById('simCoeff').value) || 1;
+      if (!subject || isNaN(val) || val < 0 || outOf <= 0 || coeff <= 0) return;
+
+      simulatedGrades.push({
+        id: String(Date.now() + Math.random()),
+        date: toDateStr(new Date()),
+        subject,
+        title: `DS SIMULÉ (${val}/${outOf})`,
+        display_grade: String(val).replace('.', ','),
+        out_of: outOf,
+        value: val,
+        coefficient: coeff,
+        is_numeric: true,
+        is_bonus: false,
+        is_optionnal: false,
+        is_simulated: true
+      });
+      renderGradesPage();
+    }
+
+    function removeSimulatedGrade(id) {
+      simulatedGrades = simulatedGrades.filter(s => s.id !== id);
+      renderGradesPage();
+    }
+
+    function clearSimulatedGrades() {
+      simulatedGrades = [];
+      renderGradesPage();
+    }
+
+    function computeAverages(realGrades, simGrades) {
+      const combined = [...realGrades, ...simGrades];
+      const bySubject = {};
+
+      combined.forEach(g => {
+        if (!bySubject[g.subject]) {
+          bySubject[g.subject] = { items: [], weightedSum: 0, coeffSum: 0 };
+        }
+        bySubject[g.subject].items.push(g);
+
+        if (g.is_numeric && g.value !== null && !g.is_optionnal) {
+          const on20 = (g.value / (g.out_of || 20)) * 20;
+          const c = g.coefficient || 1;
+          if (g.is_bonus) {
+            if (on20 > 10) {
+              bySubject[g.subject].weightedSum += (on20 - 10) * c;
+            }
+          } else {
+            bySubject[g.subject].weightedSum += on20 * c;
+            bySubject[g.subject].coeffSum += c;
+          }
+        }
+      });
+
+      const subjectAvgs = {};
+      let globalSum = 0;
+      let globalCount = 0;
+
+      Object.keys(bySubject).forEach(subj => {
+        const entry = bySubject[subj];
+        if (entry.coeffSum > 0) {
+          const avg = entry.weightedSum / entry.coeffSum;
+          subjectAvgs[subj] = avg;
+          globalSum += avg;
+          globalCount += 1;
+        } else {
+          subjectAvgs[subj] = null;
+        }
+      });
+
+      return {
+        bySubject,
+        subjectAvgs,
+        globalAvg: globalCount > 0 ? (globalSum / globalCount) : null
+      };
+    }
+
+    function renderGradesPage() {
+      document.getElementById('periodLabel').textContent = periodName.toUpperCase();
+
+      const realStats = computeAverages(allGrades, []);
+      const simStats = computeAverages(allGrades, simulatedGrades);
+
+      const globalEl = document.getElementById('globalAvgValue');
+      const deltaEl = document.getElementById('avgSimDelta');
+      const tagsEl = document.getElementById('simTagsContainer');
+      const clearBtn = document.getElementById('clearSimBtn');
+
+      if (simStats.globalAvg === null) {
+        globalEl.textContent = '-- / 20';
+        deltaEl.textContent = '';
+      } else {
+        globalEl.textContent = `${simStats.globalAvg.toFixed(2)} / 20`;
+        if (simulatedGrades.length > 0 && realStats.globalAvg !== null) {
+          const diff = simStats.globalAvg - realStats.globalAvg;
+          const sign = diff >= 0 ? '+' : '';
+          deltaEl.style.color = diff >= 0 ? '#1F6E00' : 'var(--flame)';
+          deltaEl.textContent = `RÉELLE : ${realStats.globalAvg.toFixed(2)}/20 (${sign}${diff.toFixed(2)} pts avec simulation)`;
+        } else if (simulatedGrades.length > 0) {
+          deltaEl.style.color = 'var(--purple)';
+          deltaEl.textContent = 'MOYENNE BASÉE SUR TES NOTES SIMULÉES';
+        } else {
+          deltaEl.textContent = '';
+        }
+      }
+
+      clearBtn.style.display = simulatedGrades.length > 0 ? 'inline-block' : 'none';
+      tagsEl.innerHTML = simulatedGrades.map(sg => `
+        <span class="sim-tag">
+          ${sg.subject}: ${sg.display_grade}/${sg.out_of} (c.${sg.coefficient})
+          <button onclick="removeSimulatedGrade('${sg.id}')">✕</button>
+        </span>
+      `).join('');
+
+      const container = document.getElementById('gradesBySubjectContainer');
+      const subjects = Object.keys(simStats.bySubject).sort();
+
+      if (subjects.length === 0) {
+        container.innerHTML = `
+          <div class="empty-msg">
+            AUCUNE NOTE SYNCHRONISÉE POUR LE MOMENT.<br/>
+            Mets à jour <code>sync_pronote.py</code>, lance ton workflow GitHub Actions, ou teste déjà le simulateur ci-dessus !
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = subjects.map(subj => {
+        const avg = simStats.subjectAvgs[subj];
+        const realAvg = realStats.subjectAvgs[subj];
+        const isLow = avg !== null && avg < 10;
+
+        let avgBadgeText = avg !== null ? `${avg.toFixed(2)} / 20` : 'N/A';
+        if (avg !== null && realAvg !== null && Math.abs(avg - realAvg) >= 0.005) {
+          const d = avg - realAvg;
+          avgBadgeText += ` (${d >= 0 ? '+' : ''}${d.toFixed(2)})`;
+        }
+
+        const itemsHtml = simStats.bySubject[subj].items.map(g => `
+          <div class="grade-item ${g.is_simulated ? 'simulated' : ''}">
+            <div>
+              <div class="grade-title">${g.is_simulated ? '⚡ ' : ''}${g.title}</div>
+              <div class="grade-meta">
+                ${g.date ? formatFrenchDate(g.date) : ''} • Coeff ${g.coefficient}
+                ${g.is_bonus ? ' • BONUS' : ''}
+              </div>
+            </div>
+            <div class="grade-val-box">
+              ${g.display_grade}<span>/${g.out_of}</span>
+            </div>
+          </div>
+        `).join('');
+
+        return `
+          <div class="subject-grade-card">
+            <div class="subject-grade-header">
+              <span class="subject-grade-name">${subj}</span>
+              <span class="subject-avg-pill ${isLow ? 'low' : ''}">${avgBadgeText}</span>
+            </div>
+            <div>${itemsHtml}</div>
           </div>
         `;
       }).join('');
