@@ -91,4 +91,36 @@ output = {
 with open("edt.json", "w", encoding="utf-8") as f:
     json.dump(output, f, ensure_ascii=False, indent=2)
 
-print(f"Synchronisation réussie : {len(courses_data)} créneaux et {len(homework_data)} devoirs exportés.")
+# 3. Calcul automatique du réveil pour DEMAIN (1h30 avant le 1er cours maintenu)
+tomorrow_str = (today + timedelta(days=1)).strftime("%Y-%m-%d")
+tomorrow_active = [
+    c for c in courses_data
+    if c["date"] == tomorrow_str and not c["canceled"]
+]
+
+if tomorrow_active:
+    first_course = tomorrow_active[0]
+    first_dt = datetime.strptime(f"{tomorrow_str} {first_course['start']}", "%Y-%m-%d %H:%M")
+    alarm_dt = first_dt - timedelta(minutes=90)  # 1h30 avant le premier cours
+    alarm_payload = {
+        "has_alarm": True,
+        "date": tomorrow_str,
+        "alarm_time": alarm_dt.strftime("%H:%M"),
+        "first_course_time": first_course["start"],
+        "first_course_subject": first_course["subject"],
+        "label": "ORGANIZ2A"
+    }
+else:
+    alarm_payload = {
+        "has_alarm": False,
+        "date": tomorrow_str,
+        "alarm_time": "",
+        "first_course_time": "",
+        "first_course_subject": "",
+        "label": "ORGANIZ2A"
+    }
+
+with open("alarm.json", "w", encoding="utf-8") as f:
+    json.dump(alarm_payload, f, ensure_ascii=False, indent=2)
+
+print(f"Sync OK : {len(courses_data)} cours, {len(homework_data)} devoirs | Réveil demain : {alarm_payload['alarm_time'] or 'Aucun'}")
