@@ -1,5 +1,5 @@
 {
-  "updated_at": "14/12 20:16",
+  "updated_at": "15/12 15:11",
   "period_name": "Semestre 1",
   "official_overall": 16.25,
   "official_averages": {
@@ -11,56 +11,6 @@
     "MATHEMATIQUES": 18.0
   },
   "courses": [
-    {
-      "date": "2026-12-14",
-      "start": "09:05",
-      "end": "10:05",
-      "subject": "AT. PROFESSIONNALIS.",
-      "room": "F001- DEV1",
-      "teacher": "SIMON M.",
-      "canceled": false,
-      "status": ""
-    },
-    {
-      "date": "2026-12-14",
-      "start": "10:20",
-      "end": "13:30",
-      "subject": "B1",
-      "room": "F001- DEV1",
-      "teacher": "MARTEL E.",
-      "canceled": false,
-      "status": "Exceptionnel"
-    },
-    {
-      "date": "2026-12-14",
-      "start": "10:20",
-      "end": "13:30",
-      "subject": "B1",
-      "room": "F001- DEV1",
-      "teacher": "GILLOT A.",
-      "canceled": true,
-      "status": "Prof. absent"
-    },
-    {
-      "date": "2026-12-14",
-      "start": "14:30",
-      "end": "15:30",
-      "subject": "CULTURE GENE.ET EXPR",
-      "room": "A107",
-      "teacher": "BRUHIER A.",
-      "canceled": true,
-      "status": "Prof. absent"
-    },
-    {
-      "date": "2026-12-14",
-      "start": "15:40",
-      "end": "16:40",
-      "subject": "ACCOMPAGNEMT. PERSO.",
-      "room": "A107",
-      "teacher": "BRUHIER A.",
-      "canceled": true,
-      "status": "Prof. absent"
-    },
     {
       "date": "2026-12-15",
       "start": "09:05",
@@ -88,8 +38,8 @@
       "subject": "B1",
       "room": "E010- RES1",
       "teacher": "IZI A.",
-      "canceled": false,
-      "status": ""
+      "canceled": true,
+      "status": "Prof./pers. absent"
     },
     {
       "date": "2026-12-15",
@@ -250,6 +200,46 @@
       "teacher": "RAYSON K.",
       "canceled": false,
       "status": ""
+    },
+    {
+      "date": "2027-01-04",
+      "start": "09:05",
+      "end": "10:05",
+      "subject": "AT. PROFESSIONNALIS.",
+      "room": "F001- DEV1",
+      "teacher": "SIMON M.",
+      "canceled": false,
+      "status": ""
+    },
+    {
+      "date": "2027-01-04",
+      "start": "10:20",
+      "end": "13:30",
+      "subject": "B1",
+      "room": "F001- DEV1",
+      "teacher": "GILLOT A.",
+      "canceled": false,
+      "status": ""
+    },
+    {
+      "date": "2027-01-04",
+      "start": "14:30",
+      "end": "15:30",
+      "subject": "CULTURE GENE.ET EXPR",
+      "room": "A107",
+      "teacher": "BRUHIER A.",
+      "canceled": false,
+      "status": ""
+    },
+    {
+      "date": "2027-01-04",
+      "start": "15:40",
+      "end": "16:40",
+      "subject": "ACCOMPAGNEMT. PERSO.",
+      "room": "A107",
+      "teacher": "BRUHIER A.",
+      "canceled": false,
+      "status": ""
     }
   ],
   "homework": [
@@ -265,7 +255,7 @@
       "date": "2026-12-15",
       "subject": "B1",
       "description": "Finir les activités PT précédentes\nFaire les activités 12, 13 et 14",
-      "done_pronote": false
+      "done_pronote": true
     }
   ],
   "grades": [
