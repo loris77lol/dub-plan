@@ -1,5 +1,5 @@
 {
-  "updated_at": "15/12 15:11",
+  "updated_at": "16/12 07:35",
   "period_name": "Semestre 1",
   "official_overall": 16.25,
   "official_averages": {
@@ -11,46 +11,6 @@
     "MATHEMATIQUES": 18.0
   },
   "courses": [
-    {
-      "date": "2026-12-15",
-      "start": "09:05",
-      "end": "12:20",
-      "subject": "B1",
-      "room": "E010- RES1",
-      "teacher": "MARTEL E.",
-      "canceled": false,
-      "status": ""
-    },
-    {
-      "date": "2026-12-15",
-      "start": "12:20",
-      "end": "13:30",
-      "subject": "CULT.ECO JUR. MANAG.",
-      "room": "A315",
-      "teacher": "GARRACH B.",
-      "canceled": false,
-      "status": ""
-    },
-    {
-      "date": "2026-12-15",
-      "start": "14:30",
-      "end": "16:40",
-      "subject": "B1",
-      "room": "E010- RES1",
-      "teacher": "IZI A.",
-      "canceled": true,
-      "status": "Prof./pers. absent"
-    },
-    {
-      "date": "2026-12-15",
-      "start": "16:40",
-      "end": "17:40",
-      "subject": "CULT.ECO JUR. MANAG.",
-      "room": "A318- TDSI",
-      "teacher": "GARRACH B.",
-      "canceled": true,
-      "status": "Cours annulé"
-    },
     {
       "date": "2026-12-16",
       "start": "08:05",
@@ -238,6 +198,46 @@
       "subject": "ACCOMPAGNEMT. PERSO.",
       "room": "A107",
       "teacher": "BRUHIER A.",
+      "canceled": false,
+      "status": ""
+    },
+    {
+      "date": "2027-01-05",
+      "start": "09:05",
+      "end": "12:20",
+      "subject": "B1",
+      "room": "E010- RES1",
+      "teacher": "MARTEL E.",
+      "canceled": false,
+      "status": ""
+    },
+    {
+      "date": "2027-01-05",
+      "start": "12:20",
+      "end": "13:30",
+      "subject": "CULT.ECO JUR. MANAG.",
+      "room": "A315",
+      "teacher": "GARRACH B.",
+      "canceled": false,
+      "status": ""
+    },
+    {
+      "date": "2027-01-05",
+      "start": "14:30",
+      "end": "16:40",
+      "subject": "B1",
+      "room": "E010- RES1",
+      "teacher": "IZI A.",
+      "canceled": false,
+      "status": ""
+    },
+    {
+      "date": "2027-01-05",
+      "start": "16:40",
+      "end": "17:40",
+      "subject": "CULT.ECO JUR. MANAG.",
+      "room": "A318- TDSI",
+      "teacher": "GARRACH B.",
       "canceled": false,
       "status": ""
     }
