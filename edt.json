@@ -1,5 +1,5 @@
 {
-  "updated_at": "16/12 07:35",
+  "updated_at": "16/12 18:33",
   "period_name": "Semestre 1",
   "official_overall": 16.25,
   "official_averages": {
@@ -256,6 +256,13 @@
       "subject": "B1",
       "description": "Finir les activités PT précédentes\nFaire les activités 12, 13 et 14",
       "done_pronote": true
+    },
+    {
+      "id": "2026-12-18_ANGLAIS LV1_2",
+      "date": "2026-12-18",
+      "subject": "ANGLAIS LV1",
+      "description": "terminez la rédaction du dialogue et l'apprendre",
+      "done_pronote": false
     }
   ],
   "grades": [
