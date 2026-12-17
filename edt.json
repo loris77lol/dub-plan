@@ -1,5 +1,5 @@
 {
-  "updated_at": "17/12 06:48",
+  "updated_at": "17/12 13:55",
   "period_name": "Semestre 1",
   "official_overall": 16.25,
   "official_averages": {
@@ -78,8 +78,8 @@
       "subject": "MATHEMATIQUES",
       "room": "A315",
       "teacher": "PHAM A.",
-      "canceled": false,
-      "status": ""
+      "canceled": true,
+      "status": "Sortie pédagogique"
     },
     {
       "date": "2026-12-18",
@@ -88,8 +88,8 @@
       "subject": "ANGLAIS LV1",
       "room": "A315",
       "teacher": "RAYSON K.",
-      "canceled": false,
-      "status": ""
+      "canceled": true,
+      "status": "Sortie pédagogique"
     },
     {
       "date": "2027-01-04",
