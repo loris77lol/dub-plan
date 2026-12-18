@@ -1,8 +1,8 @@
 {
-  "has_alarm": true,
-  "date": "2026-12-18",
-  "alarm_time": "07:35",
-  "first_course_time": "09:05",
-  "first_course_subject": "CULT.ECO JUR. MANAG.",
+  "has_alarm": false,
+  "date": "2026-12-19",
+  "alarm_time": "",
+  "first_course_time": "",
+  "first_course_subject": "",
   "label": "ORGANIZ2A"
 }
