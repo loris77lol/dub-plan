@@ -1,5 +1,5 @@
 {
-  "updated_at": "18/12 23:15",
+  "updated_at": "19/12 03:18",
   "period_name": "Semestre 1",
   "official_overall": 16.25,
   "official_averages": {
@@ -11,46 +11,6 @@
     "MATHEMATIQUES": 18.0
   },
   "courses": [
-    {
-      "date": "2026-12-18",
-      "start": "09:05",
-      "end": "10:05",
-      "subject": "CULT.ECO JUR. MANAG.",
-      "room": "A318- TDSI",
-      "teacher": "GARRACH B.",
-      "canceled": false,
-      "status": "Cours déplacé"
-    },
-    {
-      "date": "2026-12-18",
-      "start": "10:20",
-      "end": "13:30",
-      "subject": "CULT.ECO JUR. MANAG.",
-      "room": "A318- TDSI",
-      "teacher": "GARRACH B.",
-      "canceled": false,
-      "status": ""
-    },
-    {
-      "date": "2026-12-18",
-      "start": "14:30",
-      "end": "15:30",
-      "subject": "MATHEMATIQUES",
-      "room": "A315",
-      "teacher": "PHAM A.",
-      "canceled": true,
-      "status": "Sortie pédagogique"
-    },
-    {
-      "date": "2026-12-18",
-      "start": "15:40",
-      "end": "16:40",
-      "subject": "ANGLAIS LV1",
-      "room": "A315",
-      "teacher": "RAYSON K.",
-      "canceled": true,
-      "status": "Sortie pédagogique"
-    },
     {
       "date": "2027-01-04",
       "start": "09:05",
@@ -228,6 +188,36 @@
       "subject": "MATHEMATIQUES",
       "room": "A318- TDSI",
       "teacher": "PHAM A.",
+      "canceled": false,
+      "status": ""
+    },
+    {
+      "date": "2027-01-08",
+      "start": "10:20",
+      "end": "13:30",
+      "subject": "CULT.ECO JUR. MANAG.",
+      "room": "A318- TDSI",
+      "teacher": "GARRACH B.",
+      "canceled": false,
+      "status": ""
+    },
+    {
+      "date": "2027-01-08",
+      "start": "14:30",
+      "end": "15:30",
+      "subject": "MATHEMATIQUES",
+      "room": "A315",
+      "teacher": "PHAM A.",
+      "canceled": false,
+      "status": ""
+    },
+    {
+      "date": "2027-01-08",
+      "start": "15:40",
+      "end": "16:40",
+      "subject": "ANGLAIS LV1",
+      "room": "A315",
+      "teacher": "RAYSON K.",
       "canceled": false,
       "status": ""
     }
